@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/tempest-theme.v1.schema.json",
+  "schemaVersion": 1,
+  "id": "youjo-senki",
+  "name": "Youjo Senki",
+  "version": "1.0.0",
+  "author": "Tempest",
+  "mode": "dark",
+  "builtIn": true,
+  "colors": {
+    "primary": "#FEC931",
+    "onPrimary": "#1A1200",
+    "secondary": "#FF5449",
+    "onSecondary": "#0B0514",
+    "accent": "#FDE68A",
+    "danger": "#FF5449",
+    "onDanger": "#0B0514",
+    "success": "#34D399",
+    "warning": "#FEC931",
+    "background": "#0A0807",
+    "surfaceLowest": "#0C0A09",
+    "surfaceLow": "#0F0C0BEB",
+    "surface": "#161210E0",
+    "surfaceHigh": "#25211E",
+    "surfaceHighest": "#302C29",
+    "onSurface": "#EDE9DD",
+    "onSurfaceVariant": "#C6C2B8",
+    "outline": "#938F87",
+    "border": "#FEC93173"
+  },
+  "shape": {
+    "roundness": 2,
+    "borderWidth": 1
+  },
+  "typography": {
+    "heading": "grenze",
+    "body": "ubuntu"
+  },
+  "motif": {
+    "file": "motif.svg",
+    "label": "Elinium Type-95 Seal & Imperial Slime",
+    "opacity": 0.65
+  }
+}

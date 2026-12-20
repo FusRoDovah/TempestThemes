@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" fill="none">
+  <defs>
+    <radialGradient id="saintsSlimeBody" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#E9D5FF" stop-opacity="0.58"></stop>
+      <stop offset="48%" stop-color="#C084FC" stop-opacity="0.44"></stop>
+      <stop offset="100%" stop-color="#3B0764" stop-opacity="0.36"></stop>
+    </radialGradient>
+    <radialGradient id="saintsKinzieSlime" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#C3F5FF" stop-opacity="0.56"></stop>
+      <stop offset="55%" stop-color="#00F0FF" stop-opacity="0.34"></stop>
+      <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0.32"></stop>
+    </radialGradient>
+  </defs>
+  <!-- Virtual Steelport Matrix Rain, Wireframe Skyline & Digital Grid -->
+  <rect class="tm-scanline" x="0" y="0" width="1280" height="5" fill="#00F0FF" fill-opacity="0.18"></rect>
+  <g stroke="#00F0FF" stroke-width="1.3" stroke-opacity="0.38">
+    <line x1="180" y1="50" x2="180" y2="290" stroke-dasharray="10 8"></line>
+    <line x1="460" y1="110" x2="460" y2="390" stroke-dasharray="14 6"></line>
+    <line x1="810" y1="40" x2="810" y2="320" stroke-dasharray="8 10"></line>
+    <line x1="1200" y1="90" x2="1200" y2="410" stroke-dasharray="12 8"></line>
+    <!-- Wireframe Steelport Skyline -->
+    <rect x="60" y="450" width="54" height="130" fill="#130924" fill-opacity="0.65" stroke="#C084FC"></rect>
+    <rect x="128" y="410" width="68" height="170" fill="#130924" fill-opacity="0.65" stroke="#00F0FF"></rect>
+    <rect x="210" y="475" width="48" height="105" fill="#130924" fill-opacity="0.65" stroke="#C084FC"></rect>
+    <rect x="1080" y="430" width="64" height="150" fill="#130924" fill-opacity="0.65" stroke="#00F0FF"></rect>
+    <rect x="1158" y="465" width="56" height="115" fill="#130924" fill-opacity="0.65" stroke="#C084FC"></rect>
+    <!-- Digital Simulation Grid Floor -->
+    <line x1="0" y1="580" x2="1280" y2="580" stroke="#C084FC" stroke-width="2" stroke-opacity="0.7"></line>
+    <line class="tm-grid-line" x1="0" y1="582" x2="1280" y2="582" stroke="#00F0FF"></line>
+    <line class="tm-grid-line tm-grid-d3" x1="0" y1="582" x2="1280" y2="582" stroke="#C084FC"></line>
+    <line class="tm-grid-line tm-grid-d6" x1="0" y1="582" x2="1280" y2="582" stroke="#00F0FF"></line>
+  </g>
+  <!-- Third Street Saints Fleur-de-Lis Crest & Dubstep Rings (Top-Right) -->
+  <g transform="translate(1035, 215)">
+    <circle class="tm-spin" cx="0" cy="0" r="205" stroke="#C084FC" stroke-width="1.6" stroke-dasharray="14 8" stroke-opacity="0.58"></circle>
+    <circle class="tm-spin-ccw" cx="0" cy="0" r="158" stroke="#00F0FF" stroke-width="1.5" stroke-dasharray="6 10" stroke-opacity="0.55"></circle>
+    <circle class="tm-wings" cx="0" cy="0" r="122" stroke="#FACC15" stroke-width="1.2" stroke-opacity="0.35"></circle>
+    <g class="tm-shard" fill="#C084FC" fill-opacity="0.38" stroke="#FACC15" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M0,-128 C28,-80 28,-25 12,18 L-12,18 C-28,-25 -28,-80 0,-128 Z"></path>
+      <path d="M-14,18 C-80,-18 -106,-68 -74,-86 C-50,-98 -34,-54 -14,18 Z"></path>
+      <path d="M14,18 C80,-18 106,-68 74,-86 C50,-98 34,-54 14,18 Z"></path>
+      <rect x="-58" y="18" width="116" height="14" rx="4" fill="#FACC15" fill-opacity="0.8"></rect>
+      <polygon points="-18,32 18,32 28,76 0,96 -28,76"></polygon>
+    </g>
+  </g>
+  <!-- Saints Boss Slime (Royal Purple, Crown, Shades & Glitch Cubes) -->
+  <g transform="translate(35, 640)">
+    <g class="tm-slime">
+      <ellipse cx="145" cy="204" rx="112" ry="15" fill="#C084FC" fill-opacity="0.26"></ellipse>
+      <!-- Holographic Glitch Cubes -->
+      <rect x="24" y="64" width="14" height="14" fill="#00F0FF" fill-opacity="0.45" stroke="#00F0FF" stroke-width="1.2"></rect>
+      <rect x="252" y="88" width="12" height="12" fill="#FACC15" fill-opacity="0.45" stroke="#FACC15" stroke-width="1.2"></rect>
+      <polygon points="104,24 116,-4 130,14 145,-12 160,14 174,-4 186,24" fill="#FACC15" fill-opacity="0.7" stroke="#FACC15" stroke-width="2.2" stroke-linejoin="round"></polygon>
+      <path d="M36 146C24 84 82 18 145 18C208 18 266 84 254 146C243 196 196 204 145 204C94 204 47 196 36 146Z" fill="url(#saintsSlimeBody)" stroke="#00F0FF" stroke-width="2.4" stroke-opacity="0.88"></path>
+      <polygon points="82,102 136,102 130,126 88,126" fill="#0B0516" stroke="#FACC15" stroke-width="2.2"></polygon>
+      <polygon points="154,102 208,102 202,126 160,126" fill="#0B0516" stroke="#FACC15" stroke-width="2.2"></polygon>
+      <line x1="136" y1="110" x2="154" y2="110" stroke="#FACC15" stroke-width="2.6"></line>
+      <line x1="92" y1="112" x2="124" y2="112" stroke="#00F0FF" stroke-width="2"></line>
+      <line x1="164" y1="112" x2="196" y2="112" stroke="#00F0FF" stroke-width="2"></line>
+      <path d="M130 144 Q145 152 160 144" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"></path>
+    </g>
+  </g>
+  <!-- Companion Cyber-Hacker Slime (Bottom-Right) -->
+  <g transform="translate(1055, 705)">
+    <g class="tm-slime-slow">
+      <ellipse cx="80" cy="112" rx="56" ry="9" fill="#00F0FF" fill-opacity="0.22"></ellipse>
+      <path d="M26 82C20 48 48 16 80 16C112 16 140 48 134 82C128 106 106 112 80 112C54 112 32 106 26 82Z" fill="url(#saintsKinzieSlime)" stroke="#C084FC" stroke-width="2.2"></path>
+      <rect x="44" y="54" width="30" height="18" rx="3" fill="#0B0516" stroke="#00F0FF" stroke-width="1.8"></rect>
+      <rect x="86" y="54" width="30" height="18" rx="3" fill="#0B0516" stroke="#00F0FF" stroke-width="1.8"></rect>
+      <line x1="74" y1="62" x2="86" y2="62" stroke="#00F0FF" stroke-width="1.8"></line>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/tempest-theme.v1.schema.json",
+  "schemaVersion": 1,
+  "id": "skyrim",
+  "name": "Skyrim: Dovahkiin",
+  "version": "1.0.0",
+  "author": "Tempest",
+  "mode": "dark",
+  "builtIn": true,
+  "colors": {
+    "primary": "#93C5FD",
+    "onPrimary": "#0B1624",
+    "secondary": "#D4AF37",
+    "onSecondary": "#1B1400",
+    "accent": "#E2E8F0",
+    "danger": "#FF5449",
+    "onDanger": "#0B0514",
+    "success": "#34D399",
+    "warning": "#FEC931",
+    "background": "#06090C",
+    "surfaceLowest": "#080B0F",
+    "surfaceLow": "#0A0E13EB",
+    "surface": "#0F141BE0",
+    "surfaceHigh": "#1E232A",
+    "surfaceHighest": "#292E34",
+    "onSurface": "#E5E9ED",
+    "onSurfaceVariant": "#BEC3C7",
+    "outline": "#8B9095",
+    "border": "#93C5FD6B"
+  },
+  "shape": {
+    "roundness": 3,
+    "borderWidth": 1
+  },
+  "typography": {
+    "heading": "cinzel",
+    "body": "alegreya-sans"
+  },
+  "motif": {
+    "file": "motif.svg",
+    "label": "Imperial Dragon Seal, Throat Of The World & Dovah Slimes",
+    "opacity": 0.65
+  }
+}

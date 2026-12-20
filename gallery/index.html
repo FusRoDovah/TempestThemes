@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tempest Themes — Gallery</title>
+<link rel="stylesheet" href="../web/fonts.css">
+<link rel="stylesheet" href="../web/tempest-theme.css">
+<link rel="stylesheet" href="../motifs/animations.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { font-size: 14px; line-height: 20px; }
+  button, input, select { font: inherit; }
+  .shell { position: relative; min-height: 100vh; display: flex; }
+  .layer { position: relative; z-index: 1; }
+  aside { width: 240px; flex-shrink: 0; padding: 16px; display: flex; flex-direction: column; gap: 16px;
+          background: rgb(var(--t-surface-lowest-rgb) / 0.92); border-right: var(--t-border-width) solid var(--t-border); }
+  .brand { display: flex; gap: 8px; align-items: center; }
+  .brand-mark { width: 36px; height: 36px; border-radius: var(--t-radius-md); display: grid; place-items: center;
+                background: var(--t-surface-high); border: var(--t-border-width) solid var(--t-primary); color: var(--t-primary); font-weight: 700; }
+  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .nav button { text-align: left; padding: 7px 12px; border-radius: var(--t-radius); border: 0; background: transparent;
+                color: var(--t-on-surface-variant); cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+  .nav button:hover { background: var(--t-surface); color: var(--t-on-surface); }
+  .nav button[aria-current="true"] { background: rgb(var(--t-primary-rgb) / 0.16); color: var(--t-primary); font-weight: 600; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; align-self: center; flex-shrink: 0; }
+  .side-foot { margin-top: auto; padding: 8px; font-size: 11px; line-height: 16px; }
+  main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  header { padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+           background: rgb(var(--t-surface-lowest-rgb) / 0.88); border-bottom: var(--t-border-width) solid var(--t-border); }
+  h1 { margin: 0; font-size: 24px; line-height: 30px; }
+  h2 { margin: 0 0 12px; font-size: 18px; line-height: 24px; }
+  h3 { margin: 0; font-size: 15px; }
+  .sub { font-size: 11px; }
+  .content { padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-content: start; }
+  .card { padding: 16px; }
+  .wide { grid-column: 1 / -1; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn { padding: 7px 14px; font-weight: 500; }
+  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .field label { font-size: 12px; color: var(--t-on-surface-variant); }
+  .t-input { padding: 7px 10px; width: 100%; }
+  ul.list { list-style: none; margin: 0; padding: 0; }
+  ul.list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgb(var(--t-outline-rgb) / 0.25); }
+  ul.list li:last-child { border-bottom: 0; }
+  .check { width: 16px; height: 16px; border-radius: var(--t-radius-sm); border: var(--t-border-width) solid var(--t-outline); flex-shrink: 0; }
+  .check.on { background: var(--t-primary); border-color: var(--t-primary); }
+  .done { text-decoration: line-through; color: var(--t-outline); }
+  .chip { padding: 1px 8px; border-radius: 999px; font-size: 11px; font-family: var(--t-font-mono); border: 1px solid currentColor; }
+  .bar { height: 8px; border-radius: 999px; background: var(--t-surface-highest); overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--t-primary), var(--t-accent)); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgb(var(--t-outline-rgb) / 0.25); }
+  th { color: var(--t-on-surface-variant); font-weight: 500; font-size: 12px; }
+  .toast { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: var(--t-radius-md);
+           background: var(--t-surface-high); border-left: 4px solid var(--t-success); margin-bottom: 8px; }
+  .toast.warn { border-left-color: var(--t-warning); }
+  .toast.err { border-left-color: var(--t-danger); }
+  .dialog { background: var(--t-surface-high); border: var(--t-border-width) solid var(--t-border); border-radius: var(--t-radius-xl);
+            padding: 20px; box-shadow: 0 20px 50px rgb(0 0 0 / 0.5); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .sw { display: flex; gap: 8px; align-items: center; font-size: 11px; line-height: 14px; }
+  .sw span:first-child { width: 32px; height: 32px; border-radius: var(--t-radius); border: 1px solid rgb(255 255 255 / 0.15); flex-shrink: 0; }
+  .ok { color: var(--t-success); } .bad { color: var(--t-danger); }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 13px; align-content: start; margin: 0; }
+  .kv dt { color: var(--t-on-surface-variant); }
+  .kv dd { margin: 0; }
+  .toggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; background: none; border: 0; color: inherit; padding: 0; }
+  .toggle .track { width: 36px; height: 20px; border-radius: 999px; background: var(--t-surface-highest); position: relative; }
+  .toggle .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--t-on-surface-variant); transition: left 120ms; }
+  .toggle[aria-pressed="true"] .track { background: var(--t-primary); }
+  .toggle[aria-pressed="true"] .track::after { left: 18px; background: var(--t-on-primary); }
+</style>
+</head>
+<body class="t-root">
+<div class="shell">
+  <div class="t-motif" id="motif"></div>
+
+  <aside class="layer">
+    <div class="brand">
+      <div class="brand-mark t-heading">T</div>
+      <div><div class="t-heading" style="font-size:15px">Tempest Themes</div><div class="t-mono sub t-text-primary">GALLERY · 12 BUILT-IN</div></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Themes"></nav>
+    <div class="side-foot t-card-low t-mono t-text-muted">Use ↑ / ↓ to switch themes.<br>Everything here is local: no network.</div>
+  </aside>
+
+  <main class="layer">
+    <header>
+      <div>
+        <h1 class="t-heading" id="title"></h1>
+        <div class="t-mono sub t-text-primary" id="motif-label"></div>
+      </div>
+      <div class="row">
+        <button type="button" class="toggle" id="art-toggle" aria-pressed="false"><span class="track"></span><span class="sub t-mono">ART ONLY</span></button>
+        <button type="button" class="toggle" id="anim-toggle" aria-pressed="true"><span class="track"></span><span class="sub t-mono">ANIMATION</span></button>
+        <span class="chip t-text-secondary" id="meta-chip"></span>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="card t-card">
+        <h2 class="t-heading">Today's Tasks</h2>
+        <ul class="list">
+          <li><span class="check on"></span><span class="done">Back up music library</span></li>
+          <li><span class="check"></span><span>Finish theme approval</span><span class="chip t-text-primary" style="margin-left:auto">HIGH</span></li>
+          <li><span class="check"></span><span>Plan weekend reading</span><span class="chip t-text-secondary" style="margin-left:auto">LOW</span></li>
+          <li><span class="check"></span><span>Pay electricity bill</span><span class="chip" style="margin-left:auto;color:var(--t-danger)">OVERDUE</span></li>
+        </ul>
+      </section>
+
+      <section class="card t-card">
+        <h2 class="t-heading">Buttons &amp; Inputs</h2>
+        <div class="row" style="margin-bottom:12px">
+          <button class="btn t-btn-primary">Primary</button>
+          <button class="btn t-btn-secondary">Secondary</button>
+          <button class="btn t-btn-outline">Outline</button>
+          <button class="btn t-btn-danger">Delete</button>
+        </div>
+        <div class="field"><label for="f1">Task name</label><input id="f1" class="t-input" placeholder="What needs doing?"></div>
+        <div class="field"><label for="f2">Module</label>
+          <select id="f2" class="t-input"><option>Calendar &amp; Tasks</option><option>Finance</option><option>Learning</option></select></div>
+      </section>
+
+      <section class="card t-card">
+        <h2 class="t-heading">Reading Progress</h2>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div><div class="row" style="justify-content:space-between"><span>Current novel</span><span class="t-mono sub t-text-muted">68%</span></div><div class="bar"><span style="width:68%"></span></div></div>
+          <div><div class="row" style="justify-content:space-between"><span>Manga volume 12</span><span class="t-mono sub t-text-muted">31%</span></div><div class="bar"><span style="width:31%"></span></div></div>
+          <div><div class="row" style="justify-content:space-between"><span>Study notes</span><span class="t-mono sub t-text-muted">90%</span></div><div class="bar"><span style="width:90%"></span></div></div>
+        </div>
+      </section>
+
+      <section class="card t-card-low">
+        <h2 class="t-heading">Notifications</h2>
+        <div class="toast"><span class="ok">●</span><div><strong>Saved</strong><div class="sub t-text-muted">Dashboard layout stored locally.</div></div></div>
+        <div class="toast warn"><span style="color:var(--t-warning)">●</span><div><strong>Reminder</strong><div class="sub t-text-muted">Dentist appointment in 1 hour.</div></div></div>
+        <div class="toast err"><span class="bad">●</span><div><strong>TempestPlayer not found</strong><div class="sub t-text-muted">Media widgets are hidden.</div></div></div>
+      </section>
+
+      <section class="card t-card">
+        <h2 class="t-heading">Finance — December</h2>
+        <table>
+          <thead><tr><th>Category</th><th>Budget</th><th>Spent</th></tr></thead>
+          <tbody>
+            <tr><td>Groceries</td><td class="t-mono">300.00</td><td class="t-mono">212.40</td></tr>
+            <tr><td>Games</td><td class="t-mono">60.00</td><td class="t-mono" style="color:var(--t-danger)">74.99</td></tr>
+            <tr><td>Books</td><td class="t-mono">40.00</td><td class="t-mono">18.50</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="dialog">
+        <h2 class="t-heading">Apply theme to all apps?</h2>
+        <p class="t-text-muted" style="margin:0 0 16px">TempestPlayer and TempestDL will switch. TempestRead keeps its own override.</p>
+        <div class="row" style="justify-content:flex-end"><button class="btn t-btn-outline">Cancel</button><button class="btn t-btn-primary">Apply globally</button></div>
+      </section>
+
+      <section class="card t-card wide">
+        <h2 class="t-heading">Theme details</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
+          <dl class="kv" id="details"></dl>
+          <div><table id="contrast"><thead><tr><th>Readability check</th><th>Ratio</th><th>Needs</th><th></th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <h3 class="t-heading" style="margin:16px 0 8px">Colors</h3>
+        <div class="swatches" id="swatches"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="../web/tempest-theme.data.js"></script>
+<script src="../web/tempest-theme.js"></script>
+<script src="themes.js"></script>
+<script>
+(function () {
+  "use strict";
+  var items = window.GALLERY_THEMES, current = 0;
+  var nav = document.getElementById("nav"), motifHost = document.getElementById("motif");
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  items.forEach(function (item, i) {
+    var b = el("button", { type: "button" });
+    b.appendChild(el("span", {}, item.theme.name));
+    var dot = el("span", { "class": "dot" }); dot.style.background = item.theme.colors.primary;
+    b.appendChild(dot);
+    b.addEventListener("click", function () { show(i); });
+    nav.appendChild(b);
+  });
+
+  function show(i) {
+    current = i;
+    var item = items[i], t = item.theme;
+    var res = TempestTheme.apply(t, { motifSvg: item.motif, motifHost: motifHost });
+    if (res.problems.length) console.warn(t.id, res.problems);
+    Array.prototype.forEach.call(nav.children, function (b, j) { b.setAttribute("aria-current", String(j === i)); });
+    document.getElementById("title").textContent = t.name;
+    document.getElementById("motif-label").textContent = "MOTIF // " + ((t.motif && t.motif.label) || "none").toUpperCase();
+    document.getElementById("meta-chip").textContent = t.mode.toUpperCase() + " · v" + t.version;
+    var fonts = window.TempestThemeData.fonts;
+
+    var details = document.getElementById("details"); details.textContent = "";
+    [["Id", t.id], ["Heading font", fonts[t.typography.heading].family], ["Body font", fonts[t.typography.body].family],
+     ["Roundness", t.shape.roundness + "px"], ["Border width", t.shape.borderWidth + "px"],
+     ["Background opacity", String(t.motif ? t.motif.opacity : "–")]].forEach(function (kv) {
+      details.appendChild(el("dt", {}, kv[0])); details.appendChild(el("dd", {}, kv[1]));
+    });
+
+    var tbody = document.querySelector("#contrast tbody"); tbody.textContent = "";
+    item.contrast.forEach(function (c) {
+      var tr = el("tr");
+      tr.appendChild(el("td", {}, c.label));
+      tr.appendChild(el("td", { "class": "t-mono" }, c.ratio.toFixed(2)));
+      tr.appendChild(el("td", { "class": "t-mono t-text-muted" }, c.minimum.toFixed(1)));
+      tr.appendChild(el("td", { "class": c.ok ? "ok" : "bad" }, c.ok ? "✓" : "✗"));
+      tbody.appendChild(tr);
+    });
+
+    var sw = document.getElementById("swatches"); sw.textContent = "";
+    Object.keys(t.colors).forEach(function (k) {
+      var d = el("div", { "class": "sw" });
+      var chip = el("span"); chip.style.background = "var(--t-" + k.replace(/[A-Z]/g, function (m) { return "-" + m.toLowerCase(); }) + ")";
+      d.appendChild(chip);
+      var label = el("span"); label.appendChild(el("strong", {}, k)); label.appendChild(el("br")); label.appendChild(document.createTextNode(t.colors[k]));
+      label.className = "t-mono"; d.appendChild(label);
+      sw.appendChild(d);
+    });
+    if (location.hash !== "#" + t.id) history.replaceState(null, "", "#" + t.id);
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.target.matches("input, select")) return;
+    if (e.key === "ArrowDown") { show((current + 1) % items.length); e.preventDefault(); }
+    if (e.key === "ArrowUp") { show((current - 1 + items.length) % items.length); e.preventDefault(); }
+  });
+
+  var toggle = document.getElementById("anim-toggle");
+  toggle.addEventListener("click", function () {
+    var on = toggle.getAttribute("aria-pressed") === "true";
+    toggle.setAttribute("aria-pressed", String(!on));
+    motifHost.classList.toggle("bg-paused", on);
+  });
+
+  var art = document.getElementById("art-toggle"), content = document.querySelector(".content");
+  art.addEventListener("click", function () {
+    var on = art.getAttribute("aria-pressed") !== "true";
+    art.setAttribute("aria-pressed", String(on));
+    content.style.visibility = on ? "hidden" : "";
+    motifHost.style.setProperty("--t-motif-opacity", on ? "1" : "");
+  });
+
+  var start = items.findIndex(function (it) { return "#" + it.theme.id === location.hash; });
+  show(start >= 0 ? start : 0);
+})();
+</script>
+</body>
+</html>

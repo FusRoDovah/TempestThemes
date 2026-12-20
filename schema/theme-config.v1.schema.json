@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FusRoDovah/TempestThemes/schema/theme-config.v1.schema.json",
+  "title": "Tempest shared theme configuration (version 1)",
+  "description": "Lives at %APPDATA%\\Tempest\\theme-config.json. Any Tempest app may read and write it; none owns it. Precedence: explicit app override > global theme > app default (the bundled 'default' theme).",
+  "type": "object",
+  "required": ["configVersion", "mode", "global", "apps"],
+  "properties": {
+    "configVersion": { "const": 1 },
+    "mode": {
+      "enum": ["global-with-overrides", "global", "individual"],
+      "description": "global: every app uses 'global'. individual: every app uses its own 'theme' (or the default). global-with-overrides: apps with override=true use their own theme, the rest use 'global'."
+    },
+    "global": { "$ref": "#/$defs/themeId" },
+    "apps": {
+      "type": "object",
+      "description": "Per-app settings. Kept when the mode changes, so switching back restores them.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "theme": { "$ref": "#/$defs/themeId" },
+          "override": { "type": "boolean" }
+        }
+      }
+    },
+    "recent": { "type": "array", "items": { "$ref": "#/$defs/themeId" }, "maxItems": 20 },
+    "favorites": { "type": "array", "items": { "$ref": "#/$defs/themeId" }, "maxItems": 200 },
+    "updatedAt": { "type": "string" },
+    "updatedBy": { "type": "string" }
+  },
+  "$defs": {
+    "themeId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" }
+  }
+}

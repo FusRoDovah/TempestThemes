@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" fill="none">
+  <g stroke="#FF5449" stroke-width="1.2" stroke-opacity="0.48">
+    <polygon points="120,640 340,470 540,640" fill="#FF5449" fill-opacity="0.12"></polygon>
+    <polygon points="540,640 760,440 940,640" fill="#FF5449" fill-opacity="0.14"></polygon>
+    <polygon points="940,640 1120,460 1280,640" fill="#FF5449" fill-opacity="0.12"></polygon>
+    <line x1="0" y1="640" x2="1280" y2="640"></line>
+    <line x1="640" y1="620" x2="120" y2="900"></line>
+    <line x1="640" y1="620" x2="1160" y2="900"></line>
+  </g>
+  <g transform="translate(1030, 210)">
+    <g class="tm-wings" stroke="#FEC931" stroke-width="1.5" stroke-linejoin="round">
+      <polygon points="0,-10 210,-150 155,-60" fill="#FEC931" fill-opacity="0.14"></polygon>
+      <polygon points="0,10 220,-75 160,-5" fill="#FEC931" fill-opacity="0.12"></polygon>
+      <polygon points="0,30 200,15 145,60" fill="#FEC931" fill-opacity="0.14"></polygon>
+      <polygon points="0,-10 -210,-150 -155,-60" fill="#FEC931" fill-opacity="0.14"></polygon>
+      <polygon points="0,10 -220,-75 -160,-5" fill="#FEC931" fill-opacity="0.12"></polygon>
+      <polygon points="0,30 -200,15 -145,60" fill="#FEC931" fill-opacity="0.14"></polygon>
+      <polygon points="0,-24 30,-6 22,34 0,46 -22,34 -30,-6" fill="#00E5FF" fill-opacity="0.24" stroke="#00E5FF" stroke-width="2"></polygon>
+    </g>
+  </g>
+  <g transform="translate(1000, 685)">
+    <g class="tm-slime" stroke-linejoin="round">
+      <polygon points="34,152 114,138 194,152 114,166" fill="#FF5449" fill-opacity="0.22"></polygon>
+      <polygon points="44,96 4,62 22,108" fill="#FEC931" fill-opacity="0.28" stroke="#FEC931" stroke-width="1.6"></polygon>
+      <polygon points="184,96 224,62 206,108" fill="#FEC931" fill-opacity="0.28" stroke="#FEC931" stroke-width="1.6"></polygon>
+      <polygon points="114,26 64,48 114,72" fill="#00E5FF" fill-opacity="0.38" stroke="#00E5FF" stroke-width="1.2"></polygon>
+      <polygon points="114,26 164,48 114,72" fill="#00E5FF" fill-opacity="0.22" stroke="#00E5FF" stroke-width="1.2"></polygon>
+      <polygon points="64,48 38,94 82,98" fill="#00E5FF" fill-opacity="0.32" stroke="#00E5FF" stroke-width="1.2"></polygon>
+      <polygon points="64,48 114,72 82,98" fill="#00E5FF" fill-opacity="0.2" stroke="#00E5FF" stroke-width="1.2"></polygon>
+      <polygon points="164,48 190,94 146,98" fill="#00E5FF" fill-opacity="0.16" stroke="#00E5FF" stroke-width="1.2"></polygon>
+      <polygon points="164,48 114,72 146,98" fill="#00E5FF" fill-opacity="0.28" stroke="#00E5FF" stroke-width="1.2"></polygon>
+      <polygon points="114,72 82,98 146,98" fill="#00E5FF" fill-opacity="0.14" stroke="#00E5FF" stroke-width="1.2"></polygon>
+      <polygon points="38,94 58,136 114,144 82,98" fill="#00E5FF" fill-opacity="0.24" stroke="#00E5FF" stroke-width="1.2"></polygon>
+      <polygon points="82,98 114,144 146,98" fill="#00E5FF" fill-opacity="0.18" stroke="#00E5FF" stroke-width="1.2"></polygon>
+      <polygon points="190,94 170,136 114,144 146,98" fill="#00E5FF" fill-opacity="0.12" stroke="#00E5FF" stroke-width="1.2"></polygon>
+      <polygon points="114,26 164,48 190,94 170,136 114,144 58,136 38,94 64,48" fill="none" stroke="#FF5449" stroke-width="2.2"></polygon>
+      <polygon points="114,76 130,85 130,103 114,112 98,103 98,85" fill="#FEC931" fill-opacity="0.9" stroke="#FF5449" stroke-width="1.8"></polygon>
+      <polygon points="114,82 122,94 114,106 106,94" fill="#FFFFFF" fill-opacity="0.7"></polygon>
+    </g>
+  </g>
+</svg>

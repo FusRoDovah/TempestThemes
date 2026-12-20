@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" fill="none">
+  <defs>
+    <radialGradient id="cielSlimeBody" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#C3F5FF" stop-opacity="0.55"></stop>
+      <stop offset="45%" stop-color="#00E5FF" stop-opacity="0.32"></stop>
+      <stop offset="100%" stop-color="#005577" stop-opacity="0.28"></stop>
+    </radialGradient>
+    <radialGradient id="cielSlimeCore" cx="50%" cy="55%" r="45%">
+      <stop offset="0%" stop-color="#C084FC" stop-opacity="0.5"></stop>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id="cielMiniSlime" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#E9D5FF" stop-opacity="0.55"></stop>
+      <stop offset="55%" stop-color="#C084FC" stop-opacity="0.3"></stop>
+      <stop offset="100%" stop-color="#3B0764" stop-opacity="0.25"></stop>
+    </radialGradient>
+  </defs>
+  <path d="M220 760 C460 660, 680 420, 1080 180" stroke="#00E5FF" stroke-width="1.6" stroke-dasharray="8 8" stroke-opacity="0.5"></path>
+  <path d="M260 790 C520 690, 740 460, 1120 220" stroke="#C084FC" stroke-width="1.4" stroke-opacity="0.45"></path>
+  <g transform="translate(1060, 190)">
+    <g class="tm-spin" stroke="#00E5FF" stroke-width="1.3">
+      <circle cx="0" cy="0" r="220" stroke-dasharray="14 8" stroke-opacity="0.5"></circle>
+      <polygon points="0,-200 173,100 -173,100" stroke-opacity="0.35"></polygon>
+      <polygon points="0,200 -173,-100 173,-100" stroke="#C084FC" stroke-opacity="0.35"></polygon>
+    </g>
+    <g class="tm-spin-ccw" stroke="#C084FC" stroke-width="1.2">
+      <circle cx="0" cy="0" r="155" stroke-dasharray="6 10" stroke-opacity="0.6"></circle>
+      <ellipse cx="0" cy="0" rx="185" ry="60" transform="rotate(-30)" stroke-opacity="0.4"></ellipse>
+      <ellipse cx="0" cy="0" rx="185" ry="60" transform="rotate(30)" stroke="#00E5FF" stroke-opacity="0.4"></ellipse>
+    </g>
+    <circle class="tm-shard" cx="0" cy="0" r="12" fill="#C3F5FF" fill-opacity="0.6"></circle>
+  </g>
+  <g transform="translate(35, 645)">
+    <g class="tm-slime">
+      <ellipse cx="145" cy="202" rx="112" ry="16" fill="#00E5FF" fill-opacity="0.16"></ellipse>
+      <ellipse cx="145" cy="202" rx="76" ry="9" fill="#C084FC" fill-opacity="0.18"></ellipse>
+      <path d="M36 146C24 84 82 18 145 18C208 18 266 84 254 146C243 196 196 204 145 204C94 204 47 196 36 146Z" fill="url(#cielSlimeBody)" stroke="#00E5FF" stroke-width="2.4" stroke-opacity="0.85"></path>
+      <ellipse cx="145" cy="130" rx="82" ry="56" fill="url(#cielSlimeCore)"></ellipse>
+      <path d="M56 164C76 188 214 188 234 164" stroke="#C3F5FF" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"></path>
+      <path d="M74 72C86 48 112 34 140 32" stroke="#C3F5FF" stroke-width="5" stroke-linecap="round" stroke-opacity="0.7"></path>
+      <circle cx="64" cy="88" r="4.5" fill="#C3F5FF" fill-opacity="0.75"></circle>
+      <path d="M96 116C105 104 119 104 128 116" stroke="#C3F5FF" stroke-width="3.6" stroke-linecap="round"></path>
+      <path d="M162 116C171 104 185 104 194 116" stroke="#C3F5FF" stroke-width="3.6" stroke-linecap="round"></path>
+      <ellipse cx="86" cy="130" rx="10" ry="5" fill="#C084FC" fill-opacity="0.35"></ellipse>
+      <ellipse cx="204" cy="130" rx="10" ry="5" fill="#C084FC" fill-opacity="0.35"></ellipse>
+      <polygon points="145,46 153,58 145,70 137,58" fill="#C084FC" fill-opacity="0.85" stroke="#C3F5FF" stroke-width="1.2"></polygon>
+    </g>
+  </g>
+  <g transform="translate(1065, 705)">
+    <g class="tm-slime-slow">
+      <ellipse cx="80" cy="112" rx="56" ry="9" fill="#C084FC" fill-opacity="0.16"></ellipse>
+      <path d="M26 82C20 48 48 16 80 16C112 16 140 48 134 82C128 106 106 112 80 112C54 112 32 106 26 82Z" fill="url(#cielMiniSlime)" stroke="#C084FC" stroke-width="1.8" stroke-opacity="0.8"></path>
+      <path d="M46 42C54 30 66 24 78 24" stroke="#C3F5FF" stroke-width="3" stroke-linecap="round" stroke-opacity="0.65"></path>
+      <circle cx="62" cy="68" r="3.5" fill="#C3F5FF"></circle>
+      <circle cx="98" cy="68" r="3.5" fill="#C3F5FF"></circle>
+    </g>
+  </g>
+</svg>

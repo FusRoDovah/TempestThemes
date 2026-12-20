@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" fill="none">
+  <defs>
+    <radialGradient id="skyrimSlimeBody" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.56"></stop>
+      <stop offset="50%" stop-color="#93C5FD" stop-opacity="0.34"></stop>
+      <stop offset="100%" stop-color="#1E293B" stop-opacity="0.36"></stop>
+    </radialGradient>
+    <radialGradient id="skyrimDragonSlime" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.5"></stop>
+      <stop offset="50%" stop-color="#D4AF37" stop-opacity="0.32"></stop>
+      <stop offset="100%" stop-color="#451A03" stop-opacity="0.32"></stop>
+    </radialGradient>
+    <linearGradient id="skyrimAurora" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.22"></stop>
+      <stop offset="50%" stop-color="#93C5FD" stop-opacity="0.3"></stop>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.18"></stop>
+    </linearGradient>
+  </defs>
+  <!-- Aurora Borealis Ribbons & Throat of the World Mountains -->
+  <path d="M0,180 Q320,90 640,175 T1280,130 L1280,220 Q960,250 640,210 T0,240 Z" fill="url(#skyrimAurora)"></path>
+  <g stroke="#93C5FD" stroke-width="1.3" stroke-opacity="0.4" stroke-linejoin="round">
+    <polygon points="0,560 190,410 350,560" fill="#1E293B" fill-opacity="0.35"></polygon>
+    <polygon points="280,560 490,340 690,560" fill="#0F172A" fill-opacity="0.45"></polygon>
+    <polygon points="490,340 545,410 475,425" fill="#E2E8F0" fill-opacity="0.25"></polygon>
+    <polygon points="610,560 830,385 1030,560" fill="#1E293B" fill-opacity="0.38"></polygon>
+    <line x1="0" y1="560" x2="1280" y2="560" stroke-dasharray="16 8" stroke-opacity="0.5"></line>
+  </g>
+  <!-- Word Wall Runes & Imperial Dragon Seal (Top-Right) -->
+  <g transform="translate(1035, 225)">
+    <circle class="tm-spin" cx="0" cy="0" r="220" stroke="#93C5FD" stroke-width="1.4" stroke-dasharray="16 8" stroke-opacity="0.5"></circle>
+    <circle class="tm-spin-ccw" cx="0" cy="0" r="176" stroke="#D4AF37" stroke-width="1.8" stroke-dasharray="8 6 2 6" stroke-opacity="0.58"></circle>
+    <circle cx="0" cy="0" r="142" stroke="#E2E8F0" stroke-width="1" stroke-opacity="0.28"></circle>
+    <!-- Dovahzul Runic Ticks -->
+    <g stroke="#93C5FD" stroke-width="2" stroke-opacity="0.6">
+      <line x1="-195" y1="-15" x2="-195" y2="15"></line><line x1="-202" y1="-8" x2="-188" y2="8"></line>
+      <line x1="195" y1="-15" x2="195" y2="15"></line><line x1="188" y1="-8" x2="202" y2="8"></line>
+      <line x1="-15" y1="-195" x2="15" y2="-195"></line><line x1="-8" y1="-202" x2="8" y2="-188"></line>
+    </g>
+    <g class="tm-wings" stroke="#E2E8F0" stroke-width="2" stroke-linejoin="round">
+      <polygon points="0,-138 26,-74 118,-88 68,-32 108,-12 52,8 84,58 26,42 0,148 -26,42 -84,58 -52,8 -108,-12 -68,-32 -118,-88 -26,-74" fill="#93C5FD" fill-opacity="0.16"></polygon>
+      <polygon points="0,-96 18,-42 0,110 -18,-42" fill="#D4AF37" fill-opacity="0.35" stroke="#D4AF37" stroke-width="1.6"></polygon>
+      <polygon points="-26,-74 0,-116 26,-74 0,-54" fill="#93C5FD" fill-opacity="0.32"></polygon>
+      <circle cx="0" cy="-22" r="7" fill="#93C5FD"></circle>
+    </g>
+  </g>
+  <!-- Dovahkiin Iron-Horned Helmet Slime & Nordic Shield (Bottom-Left) -->
+  <g transform="translate(35, 640)">
+    <g class="tm-slime">
+      <ellipse cx="145" cy="206" rx="115" ry="15" fill="#93C5FD" fill-opacity="0.2"></ellipse>
+      <!-- Nordic Round Shield Behind -->
+      <circle cx="242" cy="148" r="36" fill="#334155" stroke="#D4AF37" stroke-width="3"></circle>
+      <circle cx="242" cy="148" r="12" fill="#94A3B8" stroke="#E2E8F0" stroke-width="1.5"></circle>
+      <!-- Jelly Body -->
+      <path d="M36 146C24 84 82 18 145 18C208 18 266 84 254 146C243 196 196 204 145 204C94 204 47 196 36 146Z" fill="url(#skyrimSlimeBody)" stroke="#93C5FD" stroke-width="2.4" stroke-opacity="0.88"></path>
+      <!-- Curved Nordic Iron Horns -->
+      <path d="M88 46 C50 24 34 -8 54 -22 C64 -6 76 14 104 28 Z" fill="#E2E8F0" fill-opacity="0.9" stroke="#475569" stroke-width="1.8"></path>
+      <path d="M202 46 C240 24 256 -8 236 -22 C226 -6 214 14 186 28 Z" fill="#E2E8F0" fill-opacity="0.9" stroke="#475569" stroke-width="1.8"></path>
+      <!-- Riveted Iron Helmet Band & Nasal Guard -->
+      <path d="M66 74 Q145 46 224 74 L218 96 Q145 72 72 96 Z" fill="#334155" stroke="#D4AF37" stroke-width="2"></path>
+      <circle cx="88" cy="82" r="2.5" fill="#E2E8F0"></circle><circle cx="202" cy="82" r="2.5" fill="#E2E8F0"></circle>
+      <rect x="139" y="72" width="12" height="48" rx="2" fill="#475569" stroke="#D4AF37" stroke-width="1.5"></rect>
+      <!-- Glowing Thu'um Eyes & Frost Breath -->
+      <polygon points="94,114 126,118 118,128 96,124" fill="#93C5FD"></polygon>
+      <polygon points="196,114 164,118 172,128 194,124" fill="#93C5FD"></polygon>
+      <path d="M74 62C88 44 112 34 136 32" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.65"></path>
+    </g>
+  </g>
+  <!-- Companion Mini Dragon Slime (Bottom-Right) -->
+  <g transform="translate(1035, 695)">
+    <g class="tm-slime-slow">
+      <ellipse cx="90" cy="122" rx="62" ry="10" fill="#D4AF37" fill-opacity="0.18"></ellipse>
+      <polygon points="44,72 6,42 26,86" fill="#D4AF37" fill-opacity="0.35" stroke="#D4AF37" stroke-width="1.8"></polygon>
+      <polygon points="136,72 174,42 154,86" fill="#D4AF37" fill-opacity="0.35" stroke="#D4AF37" stroke-width="1.8"></polygon>
+      <path d="M32 88C26 52 54 18 90 18C126 18 154 52 148 88C142 114 118 120 90 120C62 120 38 114 32 88Z" fill="url(#skyrimDragonSlime)" stroke="#D4AF37" stroke-width="2"></path>
+      <polygon points="62,64 78,68 74,74 62,72" fill="#93C5FD"></polygon>
+      <polygon points="118,64 102,68 106,74 118,72" fill="#93C5FD"></polygon>
+    </g>
+  </g>
+</svg>

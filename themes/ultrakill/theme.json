@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/tempest-theme.v1.schema.json",
+  "schemaVersion": 1,
+  "id": "ultrakill",
+  "name": "ULTRAKILL",
+  "version": "1.0.0",
+  "author": "Tempest",
+  "mode": "dark",
+  "builtIn": true,
+  "colors": {
+    "primary": "#FF5449",
+    "onPrimary": "#0B0514",
+    "secondary": "#FEC931",
+    "onSecondary": "#1A1200",
+    "accent": "#00E5FF",
+    "danger": "#FF5449",
+    "onDanger": "#0B0514",
+    "success": "#34D399",
+    "warning": "#FEC931",
+    "background": "#090506",
+    "surfaceLowest": "#0B0607",
+    "surfaceLow": "#0E0709EB",
+    "surface": "#140B0DE0",
+    "surfaceHigh": "#231A1C",
+    "surfaceHighest": "#2E2526",
+    "onSurface": "#EEE0DF",
+    "onSurfaceVariant": "#C7BAB9",
+    "outline": "#928787",
+    "border": "#FF54497A"
+  },
+  "shape": {
+    "roundness": 0,
+    "borderWidth": 2
+  },
+  "typography": {
+    "heading": "black-ops-one",
+    "body": "inter"
+  },
+  "motif": {
+    "file": "motif.svg",
+    "label": "Cyber Grind, V1 Wings & Low-Poly Slime",
+    "opacity": 0.65
+  }
+}

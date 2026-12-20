@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/tempest-theme.v1.schema.json",
+  "schemaVersion": 1,
+  "id": "jura-tempest",
+  "name": "Jura Tempest",
+  "version": "1.0.0",
+  "author": "Tempest",
+  "mode": "dark",
+  "builtIn": true,
+  "colors": {
+    "primary": "#00E5FF",
+    "onPrimary": "#06131A",
+    "secondary": "#FEC931",
+    "onSecondary": "#1F1400",
+    "accent": "#C084FC",
+    "danger": "#FF5449",
+    "onDanger": "#0B0514",
+    "success": "#34D399",
+    "warning": "#FEC931",
+    "background": "#06090E",
+    "surfaceLowest": "#070B12",
+    "surfaceLow": "#090E16E6",
+    "surface": "#0D131DDB",
+    "surfaceHigh": "#1B222C",
+    "surfaceHighest": "#252D36",
+    "onSurface": "#D9EBEE",
+    "onSurfaceVariant": "#B4C4C8",
+    "outline": "#839096",
+    "border": "#00E5FF6B"
+  },
+  "shape": {
+    "roundness": 8,
+    "borderWidth": 1
+  },
+  "typography": {
+    "heading": "space-grotesk",
+    "body": "ubuntu"
+  },
+  "motif": {
+    "file": "motif.svg",
+    "label": "Octagram Council Star & Slimes",
+    "opacity": 0.65
+  }
+}

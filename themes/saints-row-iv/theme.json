@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/tempest-theme.v1.schema.json",
+  "schemaVersion": 1,
+  "id": "saints-row-iv",
+  "name": "Saints Row IV",
+  "version": "1.0.0",
+  "author": "Tempest",
+  "mode": "dark",
+  "builtIn": true,
+  "colors": {
+    "primary": "#C084FC",
+    "onPrimary": "#18062B",
+    "secondary": "#00F0FF",
+    "onSecondary": "#02181C",
+    "accent": "#FACC15",
+    "danger": "#FF5449",
+    "onDanger": "#0B0514",
+    "success": "#34D399",
+    "warning": "#FEC931",
+    "background": "#06030D",
+    "surfaceLowest": "#080310",
+    "surfaceLow": "#0A0414EB",
+    "surface": "#10081EE0",
+    "surfaceHigh": "#1F172C",
+    "surfaceHighest": "#2A2237",
+    "onSurface": "#E8E4ED",
+    "onSurfaceVariant": "#C1BCC8",
+    "outline": "#8D8896",
+    "border": "#C084FC7A"
+  },
+  "shape": {
+    "roundness": 6,
+    "borderWidth": 2
+  },
+  "typography": {
+    "heading": "bebas-neue",
+    "body": "inter"
+  },
+  "motif": {
+    "file": "motif.svg",
+    "label": "Steelport Simulation, Fleur-De-Lis & Saints Slimes",
+    "opacity": 0.65
+  }
+}

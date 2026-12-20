@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" fill="none">
+  <defs>
+    <linearGradient id="retroSunGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEC931"></stop>
+      <stop offset="48%" stop-color="#FF5449"></stop>
+      <stop offset="100%" stop-color="#FF2E93"></stop>
+    </linearGradient>
+    <clipPath id="retroSunSlices">
+      <rect x="-200" y="-200" width="400" height="215"></rect>
+      <rect x="-200" y="25" width="400" height="22"></rect>
+      <rect x="-200" y="57" width="400" height="18"></rect>
+      <rect x="-200" y="85" width="400" height="14"></rect>
+      <rect x="-200" y="109" width="400" height="10"></rect>
+      <rect x="-200" y="129" width="400" height="7"></rect>
+    </clipPath>
+    <radialGradient id="retroSlimeBody" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#C3F5FF" stop-opacity="0.58"></stop>
+      <stop offset="48%" stop-color="#FF2E93" stop-opacity="0.38"></stop>
+      <stop offset="100%" stop-color="#3B0764" stop-opacity="0.32"></stop>
+    </radialGradient>
+    <radialGradient id="retroMiniSlime" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#C3F5FF" stop-opacity="0.55"></stop>
+      <stop offset="55%" stop-color="#00E5FF" stop-opacity="0.32"></stop>
+      <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0.3"></stop>
+    </radialGradient>
+  </defs>
+  <g transform="translate(640, 424)">
+    <circle class="tm-sun" cx="0" cy="0" r="165" fill="url(#retroSunGrad)" fill-opacity="0.48" clip-path="url(#retroSunSlices)"></circle>
+    <circle cx="0" cy="0" r="190" stroke="#00E5FF" stroke-width="1.2" stroke-dasharray="10 8" stroke-opacity="0.4"></circle>
+  </g>
+  <g stroke="#FF2E93" stroke-width="1.1" stroke-opacity="0.52">
+    <line x1="0" y1="560" x2="1280" y2="560" stroke="#00E5FF" stroke-width="1.8"></line>
+    <line class="tm-grid-line" x1="0" y1="562" x2="1280" y2="562" stroke="#FF2E93"></line>
+    <line class="tm-grid-line tm-grid-d1" x1="0" y1="562" x2="1280" y2="562" stroke="#00E5FF"></line>
+    <line class="tm-grid-line tm-grid-d2" x1="0" y1="562" x2="1280" y2="562" stroke="#FF2E93"></line>
+    <line class="tm-grid-line tm-grid-d3" x1="0" y1="562" x2="1280" y2="562" stroke="#00E5FF"></line>
+    <line class="tm-grid-line tm-grid-d4" x1="0" y1="562" x2="1280" y2="562" stroke="#FF2E93"></line>
+    <line class="tm-grid-line tm-grid-d5" x1="0" y1="562" x2="1280" y2="562" stroke="#00E5FF"></line>
+    <line class="tm-grid-line tm-grid-d6" x1="0" y1="562" x2="1280" y2="562" stroke="#FF2E93"></line>
+    <line class="tm-grid-line tm-grid-d7" x1="0" y1="562" x2="1280" y2="562" stroke="#00E5FF"></line>
+    <line x1="640" y1="560" x2="120" y2="900"></line>
+    <line class="tm-rail-flow" x1="640" y1="560" x2="460" y2="900" stroke-dasharray="22 10"></line>
+    <line class="tm-rail-flow" x1="640" y1="560" x2="640" y2="900" stroke="#00E5FF" stroke-dasharray="18 14" stroke-width="1.6"></line>
+    <line class="tm-rail-flow" x1="640" y1="560" x2="820" y2="900" stroke-dasharray="22 10"></line>
+    <line x1="640" y1="560" x2="1160" y2="900"></line>
+  </g>
+  <!-- DeLorean DMC-12 with Tempest storm add-ons (original design), rear view -->
+  <g transform="translate(640, 738)">
+    <g class="tm-car" stroke-linejoin="round">
+      <defs>
+        <linearGradient id="retroCarSteel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F8FAFC"></stop><stop offset="45%" stop-color="#B4BFCC"></stop><stop offset="100%" stop-color="#5B6879"></stop>
+        </linearGradient>
+        <linearGradient id="retroCarPillar" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#7C8899"></stop><stop offset="50%" stop-color="#D5DCE5"></stop><stop offset="100%" stop-color="#7C8899"></stop>
+        </linearGradient>
+      </defs>
+      <ellipse cx="0" cy="58" rx="165" ry="14" fill="#00E5FF" fill-opacity="0.24"></ellipse>
+      <g class="tm-trails">
+        <polygon points="-128,52 -170,144 -114,144 -94,52" fill="#00E5FF" fill-opacity="0.28"></polygon>
+        <polygon points="128,52 170,144 114,144 94,52" fill="#00E5FF" fill-opacity="0.28"></polygon>
+        <polygon points="-118,52 -144,126 -110,126 -100,52" fill="#FF2E93" fill-opacity="0.38"></polygon>
+        <polygon points="118,52 144,126 110,126 100,52" fill="#FF2E93" fill-opacity="0.38"></polygon>
+      </g>
+      <rect x="-130" y="30" width="38" height="26" rx="5" fill="#0B0914" stroke="#00E5FF" stroke-width="1.3"></rect>
+      <rect x="92" y="30" width="38" height="26" rx="5" fill="#0B0914" stroke="#00E5FF" stroke-width="1.3"></rect>
+      <g stroke="#334155" stroke-width="1.1">
+        <line x1="-126" y1="49" x2="-96" y2="49"></line>
+        <line x1="-126" y1="53" x2="-96" y2="53"></line>
+        <line x1="96" y1="49" x2="126" y2="49"></line>
+        <line x1="96" y1="53" x2="126" y2="53"></line>
+      </g>
+      <path d="M-60,-74 L60,-74 L108,-30 L-108,-30 Z" fill="url(#retroCarPillar)" stroke="#E2E8F0" stroke-width="1.4"></path>
+      <rect x="-56" y="-78" width="112" height="5" rx="2" fill="url(#retroCarSteel)" stroke="#E2E8F0" stroke-width="1"></rect>
+      <path d="M-50,-70 L50,-70 L90,-32 L-90,-32 Z" fill="#1F2937" stroke="#0B0914" stroke-width="1.2"></path>
+      <g fill="#0B0914">
+        <rect x="-49.1" y="-68" width="98.2" height="2.4" rx="0.8"></rect>
+        <rect x="-53" y="-64.3" width="106" height="2.4" rx="0.8"></rect>
+        <rect x="-56.9" y="-60.6" width="113.8" height="2.4" rx="0.8"></rect>
+        <rect x="-60.8" y="-56.9" width="121.6" height="2.4" rx="0.8"></rect>
+        <rect x="-64.7" y="-53.2" width="129.4" height="2.4" rx="0.8"></rect>
+        <rect x="-68.6" y="-49.5" width="137.2" height="2.4" rx="0.8"></rect>
+        <rect x="-72.5" y="-45.8" width="144.9" height="2.4" rx="0.8"></rect>
+        <rect x="-76.4" y="-42.1" width="152.7" height="2.4" rx="0.8"></rect>
+        <rect x="-80.3" y="-38.4" width="160.5" height="2.4" rx="0.8"></rect>
+        <rect x="-84.2" y="-34.7" width="168.3" height="2.4" rx="0.8"></rect>
+      </g>
+      <line x1="0" y1="-70" x2="0" y2="-32" stroke="#374151" stroke-width="1.2"></line>
+      <g stroke="#64748B" stroke-width="0.9" stroke-opacity="0.8">
+        <line x1="-55" y1="-72" x2="-99" y2="-31"></line>
+        <line x1="55" y1="-72" x2="99" y2="-31"></line>
+      </g>
+      <polygon points="-108,-40 -122,-45 -125,-35 -110,-33" fill="#8794A6" stroke="#CBD5E1" stroke-width="1"></polygon>
+      <polygon points="108,-40 122,-45 125,-35 110,-33" fill="#8794A6" stroke="#CBD5E1" stroke-width="1"></polygon>
+      <path d="M-108,-30 L108,-30 L134,-6 L134,6 L-134,6 L-134,-6 Z" fill="url(#retroCarSteel)" stroke="#E2E8F0" stroke-width="1.4"></path>
+      <line x1="-106" y1="-28" x2="106" y2="-28" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.8"></line>
+      <line x1="-133" y1="-6" x2="133" y2="-6" stroke="#475569" stroke-width="1.2"></line>
+      <line x1="-132" y1="-4.6" x2="132" y2="-4.6" stroke="#FFFFFF" stroke-width="0.8" stroke-opacity="0.55"></line>
+      <g stroke="#FFFFFF" stroke-width="0.5" stroke-opacity="0.3">
+        <line x1="-112" y1="-23" x2="112" y2="-23"></line>
+        <line x1="-118" y1="-17" x2="118" y2="-17"></line>
+        <line x1="-124" y1="-11" x2="124" y2="-11"></line>
+      </g>
+      <rect x="-78" y="-21" width="40" height="5" rx="2.5" fill="#0B0914" stroke="#00E5FF" stroke-width="1"></rect>
+      <rect x="38" y="-21" width="40" height="5" rx="2.5" fill="#0B0914" stroke="#00E5FF" stroke-width="1"></rect>
+      <rect class="tm-neon" x="-75" y="-19.5" width="34" height="2" rx="1" fill="#00E5FF"></rect>
+      <rect class="tm-neon" x="41" y="-19.5" width="34" height="2" rx="1" fill="#00E5FF"></rect>
+      <path d="M-134,6 L134,6 L132,34 L-132,34 Z" fill="#0B0914" stroke="#334155" stroke-width="1.1"></path>
+      <g stroke="#1F2937" stroke-width="1.1">
+        <line x1="-131" y1="10" x2="131" y2="10"></line>
+        <line x1="-131" y1="14" x2="131" y2="14"></line>
+        <line x1="-131" y1="18" x2="131" y2="18"></line>
+        <line x1="-131" y1="22" x2="131" y2="22"></line>
+        <line x1="-131" y1="26" x2="131" y2="26"></line>
+        <line x1="-131" y1="30" x2="131" y2="30"></line>
+      </g>
+      <rect x="-130" y="8" width="86" height="18" rx="1.2" fill="#111827" stroke="#475569" stroke-width="1"></rect>
+      <rect x="-57" y="10" width="11" height="4.4" fill="#F1F5F9" fill-opacity="0.85"></rect>
+      <rect x="-57" y="15.2" width="11" height="4.4" fill="#F1F5F9" fill-opacity="0.85"></rect>
+      <rect x="-57" y="20.4" width="11" height="4.4" fill="#F1F5F9" fill-opacity="0.85"></rect>
+      <rect x="-68.6" y="10" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="-68.6" y="15.2" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="-68.6" y="20.4" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="-79" y="10" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="-79" y="15.2" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="-79" y="20.4" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="-89.4" y="10" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="-89.4" y="15.2" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="-89.4" y="20.4" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="-99.8" y="10" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="-99.8" y="15.2" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="-99.8" y="20.4" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="-110.2" y="10" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="-110.2" y="15.2" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="-110.2" y="20.4" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="-128" y="10" width="14" height="4.4" fill="#F59E0B"></rect>
+      <rect x="-128" y="15.2" width="14" height="4.4" fill="#F59E0B"></rect>
+      <rect x="-128" y="20.4" width="14" height="4.4" fill="#F59E0B"></rect>
+      <rect x="44" y="8" width="86" height="18" rx="1.2" fill="#111827" stroke="#475569" stroke-width="1"></rect>
+      <rect x="46" y="10" width="11" height="4.4" fill="#F1F5F9" fill-opacity="0.85"></rect>
+      <rect x="46" y="15.2" width="11" height="4.4" fill="#F1F5F9" fill-opacity="0.85"></rect>
+      <rect x="46" y="20.4" width="11" height="4.4" fill="#F1F5F9" fill-opacity="0.85"></rect>
+      <rect x="59" y="10" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="59" y="15.2" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="59" y="20.4" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="69.4" y="10" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="69.4" y="15.2" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="69.4" y="20.4" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="79.8" y="10" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="79.8" y="15.2" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="79.8" y="20.4" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="90.2" y="10" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="90.2" y="15.2" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="90.2" y="20.4" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="100.6" y="10" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="100.6" y="15.2" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="100.6" y="20.4" width="9.6" height="4.4" fill="#EF4444"></rect>
+      <rect x="114" y="10" width="14" height="4.4" fill="#F59E0B"></rect>
+      <rect x="114" y="15.2" width="14" height="4.4" fill="#F59E0B"></rect>
+      <rect x="114" y="20.4" width="14" height="4.4" fill="#F59E0B"></rect>
+      <text x="0" y="20" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="8" font-weight="700" letter-spacing="3" fill="#E2E8F0">DELOREAN</text>
+      <path d="M-132,34 L132,34 L127,47 L-127,47 Z" fill="#111827" stroke="#475569" stroke-width="1.2"></path>
+      <rect x="-27" y="32" width="54" height="14" rx="1.5" fill="#0B0914"></rect>
+      <rect x="-24" y="33.5" width="48" height="11" rx="1.2" fill="#F1F5F9" stroke="#0B0914" stroke-width="0.8"></rect>
+      <text x="0" y="41.6" text-anchor="middle" font-family="Space Mono, monospace" font-size="7" font-weight="700" fill="#1E3A8A">DMC 12</text>
+      <ellipse cx="-72" cy="49" rx="6" ry="2.6" fill="#1E293B" stroke="#64748B" stroke-width="1"></ellipse>
+      <ellipse cx="72" cy="49" rx="6" ry="2.6" fill="#1E293B" stroke="#64748B" stroke-width="1"></ellipse>
+      <path d="M-94,-34 L-110,-30 L-136,-6 L-136,30" stroke="#FF2E93" stroke-width="2.4" stroke-opacity="0.9" stroke-linecap="round" fill="none"></path>
+      <circle cx="-110" cy="-30" r="2.6" fill="#00E5FF"></circle>
+      <circle cx="-136" cy="-6" r="2.6" fill="#00E5FF"></circle>
+      <circle cx="-136" cy="30" r="2.6" fill="#00E5FF"></circle>
+      <path d="M94,-34 L110,-30 L136,-6 L136,30" stroke="#FF2E93" stroke-width="2.4" stroke-opacity="0.9" stroke-linecap="round" fill="none"></path>
+      <circle cx="110" cy="-30" r="2.6" fill="#00E5FF"></circle>
+      <circle cx="136" cy="-6" r="2.6" fill="#00E5FF"></circle>
+      <circle cx="136" cy="30" r="2.6" fill="#00E5FF"></circle>
+      <circle class="tm-neon" cx="0" cy="-92" r="17" fill="#00E5FF" fill-opacity="0.2"></circle>
+      <rect x="-6" y="-82" width="12" height="4" fill="#475569" stroke="#CBD5E1" stroke-width="0.8"></rect>
+      <polygon points="0,-104 10.4,-98 10.4,-86 0,-80 -10.4,-86 -10.4,-98" fill="#0B0914" stroke="#00E5FF" stroke-width="1.6"></polygon>
+      <polygon points="2,-100 -4,-91 0,-91 -2,-84 4,-93 0,-93" fill="#FEC931"></polygon>
+      <line x1="-112" y1="54" x2="112" y2="54" stroke="#FF2E93" stroke-width="2.4" stroke-opacity="0.8" stroke-linecap="round"></line>
+    </g>
+  </g>
+  <!-- Retrowave Sunglasses Slime -->
+  <g transform="translate(35, 645)">
+    <g class="tm-slime">
+      <ellipse cx="145" cy="202" rx="112" ry="16" fill="#FF2E93" fill-opacity="0.2"></ellipse>
+      <path d="M36 146C24 84 82 18 145 18C208 18 266 84 254 146C243 196 196 204 145 204C94 204 47 196 36 146Z" fill="url(#retroSlimeBody)" stroke="#00E5FF" stroke-width="2.4" stroke-opacity="0.88"></path>
+      <path d="M74 72C86 48 112 34 140 32" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-opacity="0.65"></path>
+      <polygon points="82,102 134,102 128,124 88,124" fill="#0B0914" fill-opacity="0.85" stroke="#FEC931" stroke-width="2.2"></polygon>
+      <polygon points="156,102 208,102 202,124 162,124" fill="#0B0914" fill-opacity="0.85" stroke="#FEC931" stroke-width="2.2"></polygon>
+      <line x1="134" y1="108" x2="156" y2="108" stroke="#FEC931" stroke-width="2.5"></line>
+      <line x1="92" y1="108" x2="124" y2="108" stroke="#00E5FF" stroke-width="1.6"></line>
+      <line x1="166" y1="108" x2="198" y2="108" stroke="#00E5FF" stroke-width="1.6"></line>
+      <path d="M132 142C140 148 152 148 160 142" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path>
+    </g>
+  </g>
+  <!-- Companion Cyan Slime -->
+  <g transform="translate(1055, 705)">
+    <g class="tm-slime-slow">
+      <ellipse cx="80" cy="112" rx="56" ry="9" fill="#00E5FF" fill-opacity="0.18"></ellipse>
+      <path d="M26 82C20 48 48 16 80 16C112 16 140 48 134 82C128 106 106 112 80 112C54 112 32 106 26 82Z" fill="url(#retroMiniSlime)" stroke="#FF2E93" stroke-width="2" stroke-opacity="0.82"></path>
+      <path d="M56 70C61 64 67 64 72 70" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path>
+      <path d="M88 70C93 64 99 64 104 70" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path>
+    </g>
+  </g>
+</svg>

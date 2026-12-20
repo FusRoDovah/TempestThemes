@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/tempest-theme.v1.schema.json",
+  "schemaVersion": 1,
+  "id": "manas-ciel",
+  "name": "Manas: Ciel",
+  "version": "1.0.0",
+  "author": "Tempest",
+  "mode": "dark",
+  "builtIn": true,
+  "colors": {
+    "primary": "#00E5FF",
+    "onPrimary": "#06131A",
+    "secondary": "#C084FC",
+    "onSecondary": "#1B0B2E",
+    "accent": "#C3F5FF",
+    "danger": "#FF5449",
+    "onDanger": "#0B0514",
+    "success": "#34D399",
+    "warning": "#FEC931",
+    "background": "#080A0E",
+    "surfaceLowest": "#0A0C12",
+    "surfaceLow": "#0C0F16E6",
+    "surface": "#12161FDB",
+    "surfaceHigh": "#20252D",
+    "surfaceHighest": "#2A3038",
+    "onSurface": "#D9EBEE",
+    "onSurfaceVariant": "#B5C5C9",
+    "outline": "#859297",
+    "border": "#00E5FF6B"
+  },
+  "shape": {
+    "roundness": 12,
+    "borderWidth": 1
+  },
+  "typography": {
+    "heading": "exo-2",
+    "body": "inter"
+  },
+  "motif": {
+    "file": "motif.svg",
+    "label": "Soul Corridor, Astrolabe & Slimes",
+    "opacity": 0.65
+  }
+}

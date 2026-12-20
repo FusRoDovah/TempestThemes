@@ -1,0 +1,11 @@
+{
+  "allowlistVersion": 1,
+  "note": "A theme's motif.svg may only use these elements, attributes and animation classes. Anything else makes the theme invalid. There is no <style>, <script>, <image>, <use>, <foreignObject>, event attribute or external reference. Paint references may only be url(#local-id). Adapters in every language enforce this same list.",
+  "viewBox": "0 0 1280 900",
+  "maxBytes": 262144,
+  "maxElements": 2000,
+  "elements": ["svg", "g", "defs", "path", "polygon", "polyline", "line", "rect", "circle", "ellipse", "linearGradient", "radialGradient", "stop", "clipPath", "text"],
+  "attributes": ["id", "class", "viewBox", "xmlns", "transform", "d", "points", "x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "r", "rx", "ry", "fx", "fy", "width", "height", "offset", "gradientUnits", "gradientTransform", "fill", "fill-opacity", "fill-rule", "stroke", "stroke-width", "stroke-opacity", "stroke-dasharray", "stroke-dashoffset", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "opacity", "stop-color", "stop-opacity", "clip-path", "font-family", "font-size", "font-weight", "text-anchor", "letter-spacing"],
+  "paintAttributes": ["fill", "stroke", "stop-color", "clip-path"],
+  "animationClasses": ["tm-spin", "tm-spin-ccw", "tm-shard", "tm-wings", "tm-sun", "tm-grid-line", "tm-grid-d1", "tm-grid-d2", "tm-grid-d3", "tm-grid-d4", "tm-grid-d5", "tm-grid-d6", "tm-grid-d7", "tm-rail-flow", "tm-palm", "tm-neon", "tm-scanline", "tm-car", "tm-trails", "tm-slime", "tm-slime-slow"]
+}

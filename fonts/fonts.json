@@ -1,0 +1,25 @@
+{
+  "registryVersion": 1,
+  "note": "The fixed list of fonts a Tempest theme may name. Themes reference fonts by id only; they never ship font files or URLs. Every font here is bundled with tempest-themes and licensed for redistribution (SIL OFL 1.1 or Ubuntu Font Licence 1.0).",
+  "fonts": [
+    { "id": "space-grotesk", "family": "Space Grotesk", "roles": ["heading"], "headingWeight": 700, "license": "OFL-1.1", "source": "ofl/spacegrotesk", "files": [{ "file": "SpaceGrotesk[wght].ttf", "weight": "300 700", "style": "normal" }] },
+    { "id": "im-fell-english-sc", "family": "IM Fell English SC", "roles": ["heading"], "headingWeight": 400, "license": "OFL-1.1", "source": "ofl/imfellenglishsc", "files": [{ "file": "IMFeENsc28P.ttf", "weight": "400", "style": "normal" }] },
+    { "id": "almendra", "family": "Almendra", "roles": ["heading"], "headingWeight": 700, "license": "OFL-1.1", "source": "ofl/almendra", "files": [{ "file": "Almendra-Regular.ttf", "weight": "400", "style": "normal" }, { "file": "Almendra-Bold.ttf", "weight": "700", "style": "normal" }] },
+    { "id": "bungee", "family": "Bungee", "roles": ["heading"], "headingWeight": 400, "license": "OFL-1.1", "source": "ofl/bungee", "files": [{ "file": "Bungee-Regular.ttf", "weight": "400", "style": "normal" }] },
+    { "id": "exo-2", "family": "Exo 2", "roles": ["heading"], "headingWeight": 700, "license": "OFL-1.1", "source": "ofl/exo2", "files": [{ "file": "Exo2[wght].ttf", "weight": "100 900", "style": "normal" }] },
+    { "id": "orbitron", "family": "Orbitron", "roles": ["heading"], "headingWeight": 700, "license": "OFL-1.1", "source": "ofl/orbitron", "files": [{ "file": "Orbitron[wght].ttf", "weight": "400 900", "style": "normal" }] },
+    { "id": "bebas-neue", "family": "Bebas Neue", "roles": ["heading"], "headingWeight": 400, "license": "OFL-1.1", "source": "ofl/bebasneue", "files": [{ "file": "BebasNeue-Regular.ttf", "weight": "400", "style": "normal" }] },
+    { "id": "pixelify-sans", "family": "Pixelify Sans", "roles": ["heading"], "headingWeight": 700, "license": "OFL-1.1", "source": "ofl/pixelifysans", "files": [{ "file": "PixelifySans[wght].ttf", "weight": "400 700", "style": "normal" }] },
+    { "id": "cinzel", "family": "Cinzel", "roles": ["heading"], "headingWeight": 700, "license": "OFL-1.1", "source": "ofl/cinzel", "files": [{ "file": "Cinzel[wght].ttf", "weight": "400 900", "style": "normal" }] },
+    { "id": "black-ops-one", "family": "Black Ops One", "roles": ["heading"], "headingWeight": 400, "license": "OFL-1.1", "source": "ofl/blackopsone", "files": [{ "file": "BlackOpsOne-Regular.ttf", "weight": "400", "style": "normal" }] },
+    { "id": "grenze", "family": "Grenze", "roles": ["heading"], "headingWeight": 700, "license": "OFL-1.1", "source": "ofl/grenze", "files": [{ "file": "Grenze[wght].ttf", "weight": "100 900", "style": "normal" }] },
+
+    { "id": "ubuntu", "family": "Ubuntu", "roles": ["heading", "body"], "headingWeight": 700, "license": "UFL-1.0", "source": "ufl/ubuntu", "files": [{ "file": "Ubuntu-Regular.ttf", "weight": "400", "style": "normal" }, { "file": "Ubuntu-Medium.ttf", "weight": "500", "style": "normal" }, { "file": "Ubuntu-Bold.ttf", "weight": "700", "style": "normal" }] },
+    { "id": "inter", "family": "Inter", "roles": ["heading", "body"], "headingWeight": 700, "license": "OFL-1.1", "source": "ofl/inter", "files": [{ "file": "Inter[opsz,wght].ttf", "weight": "100 900", "style": "normal" }] },
+    { "id": "atkinson-hyperlegible", "family": "Atkinson Hyperlegible", "roles": ["heading", "body"], "headingWeight": 700, "license": "OFL-1.1", "source": "ofl/atkinsonhyperlegible", "files": [{ "file": "AtkinsonHyperlegible-Regular.ttf", "weight": "400", "style": "normal" }, { "file": "AtkinsonHyperlegible-Bold.ttf", "weight": "700", "style": "normal" }] },
+    { "id": "alegreya-sans", "family": "Alegreya Sans", "roles": ["heading", "body"], "headingWeight": 700, "license": "OFL-1.1", "source": "ofl/alegreyasans", "files": [{ "file": "AlegreyaSans-Regular.ttf", "weight": "400", "style": "normal" }, { "file": "AlegreyaSans-Medium.ttf", "weight": "500", "style": "normal" }, { "file": "AlegreyaSans-Bold.ttf", "weight": "700", "style": "normal" }] },
+
+    { "id": "space-mono", "family": "Space Mono", "roles": ["mono"], "headingWeight": 700, "license": "OFL-1.1", "source": "ofl/spacemono", "files": [{ "file": "SpaceMono-Regular.ttf", "weight": "400", "style": "normal" }, { "file": "SpaceMono-Bold.ttf", "weight": "700", "style": "normal" }] }
+  ],
+  "defaults": { "heading": "space-grotesk", "body": "ubuntu", "mono": "space-mono" }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/tempest-theme.v1.schema.json",
+  "schemaVersion": 1,
+  "id": "oblivion",
+  "name": "Elder Scrolls: Oblivion",
+  "version": "1.0.0",
+  "author": "Tempest",
+  "mode": "dark",
+  "builtIn": true,
+  "colors": {
+    "primary": "#FF6B2B",
+    "onPrimary": "#1A0600",
+    "secondary": "#FBBF24",
+    "onSecondary": "#1B1100",
+    "accent": "#FCA5A5",
+    "danger": "#FF5449",
+    "onDanger": "#0B0514",
+    "success": "#34D399",
+    "warning": "#FEC931",
+    "background": "#0A0503",
+    "surfaceLowest": "#0D0604",
+    "surfaceLow": "#100705EB",
+    "surface": "#180B08E0",
+    "surfaceHigh": "#271A17",
+    "surfaceHighest": "#322522",
+    "onSurface": "#EEE2DD",
+    "onSurfaceVariant": "#C7BBB7",
+    "outline": "#948884",
+    "border": "#FF6B2B7A"
+  },
+  "shape": {
+    "roundness": 4,
+    "borderWidth": 1
+  },
+  "typography": {
+    "heading": "im-fell-english-sc",
+    "body": "alegreya-sans"
+  },
+  "motif": {
+    "file": "motif.svg",
+    "label": "Oblivion Gate, White-Gold Tower & Daedric Slimes",
+    "opacity": 0.65
+  }
+}

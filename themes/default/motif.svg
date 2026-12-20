@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" fill="none">
+  <defs>
+    <radialGradient id="defSlimeBody" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#C3F5FF" stop-opacity="0.52"></stop>
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.28"></stop>
+      <stop offset="100%" stop-color="#00363D" stop-opacity="0.26"></stop>
+    </radialGradient>
+  </defs>
+  <g stroke="#3B494C" stroke-width="1" stroke-opacity="0.35">
+    <line x1="0" y1="220" x2="1280" y2="220" stroke-dasharray="6 10"></line>
+    <line x1="0" y1="540" x2="1280" y2="540" stroke-dasharray="6 10"></line>
+    <line x1="420" y1="0" x2="420" y2="900" stroke-dasharray="6 10"></line>
+    <line x1="860" y1="0" x2="860" y2="900" stroke-dasharray="6 10"></line>
+  </g>
+  <g transform="translate(1060, 190)">
+    <circle class="tm-spin" cx="0" cy="0" r="190" stroke="#00E5FF" stroke-width="1.2" stroke-dasharray="14 10" stroke-opacity="0.28"></circle>
+    <circle class="tm-spin-ccw" cx="0" cy="0" r="130" stroke="#98D0DA" stroke-width="1" stroke-dasharray="6 10" stroke-opacity="0.25"></circle>
+  </g>
+  <g transform="translate(35, 650)">
+    <g class="tm-slime">
+      <ellipse cx="145" cy="202" rx="112" ry="16" fill="#00E5FF" fill-opacity="0.14"></ellipse>
+      <path d="M36 146C24 84 82 18 145 18C208 18 266 84 254 146C243 196 196 204 145 204C94 204 47 196 36 146Z" fill="url(#defSlimeBody)" stroke="#00E5FF" stroke-width="2.2" stroke-opacity="0.8"></path>
+      <path d="M74 72C86 48 112 34 140 32" stroke="#C3F5FF" stroke-width="5" stroke-linecap="round" stroke-opacity="0.7"></path>
+      <path d="M96 116C105 104 119 104 128 116" stroke="#C3F5FF" stroke-width="3.6" stroke-linecap="round"></path>
+      <path d="M162 116C171 104 185 104 194 116" stroke="#C3F5FF" stroke-width="3.6" stroke-linecap="round"></path>
+    </g>
+  </g>
+</svg>

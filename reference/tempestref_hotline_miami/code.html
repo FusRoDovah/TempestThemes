@@ -1,0 +1,547 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TempestRef — Hotline Miami</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-downloading': '#00E5FF',
+        'status-idle': '#818CF8',
+        'status-paused': '#FEC931',
+        'status-complete': '#34D399',
+        'status-error': '#FF5449',
+        'neon-violet': '#C084FC',
+        'light-primary': '#006875',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00E5FF',
+        'light-on-primary-container': '#00363D',
+        'light-secondary': '#2D6670',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B3ECF7',
+        'light-on-secondary-container': '#00363D',
+        'light-tertiary': '#765A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEC931',
+        'light-on-tertiary-container': '#3E2E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F3FBFC',
+        'light-on-background': '#151D1E',
+        'light-surface': '#F3FBFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF5F7',
+        'light-surface-container': '#E8EFF1',
+        'light-surface-container-high': '#E2E9EB',
+        'light-surface-container-highest': '#DCE4E5',
+        'light-on-surface': '#151D1E',
+        'light-on-surface-variant': '#3B494C',
+        'light-outline': '#6B7A7D',
+        'light-outline-variant': '#BAC9CC',
+        'dark-primary': '#C3F5FF',
+        'dark-on-primary': '#00363D',
+        'dark-primary-container': '#00E5FF',
+        'dark-on-primary-container': '#00363D',
+        'dark-secondary': '#98D0DA',
+        'dark-on-secondary': '#00363D',
+        'dark-secondary-container': '#11505A',
+        'dark-on-secondary-container': '#D2F7FF',
+        'dark-tertiary': '#FFEAC0',
+        'dark-on-tertiary': '#3E2E00',
+        'dark-tertiary-container': '#FEC931',
+        'dark-on-tertiary-container': '#3E2E00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#080F11',
+        'dark-on-background': '#DCE4E5',
+        'dark-surface': '#0D1516',
+        'dark-surface-container-lowest': '#080F11',
+        'dark-surface-container-low': '#151D1E',
+        'dark-surface-container': '#192122',
+        'dark-surface-container-high': '#242B2D',
+        'dark-surface-container-highest': '#2E3638',
+        'dark-on-surface': '#DCE4E5',
+        'dark-on-surface-variant': '#BAC9CC',
+        'dark-outline': '#849396',
+        'dark-outline-variant': '#3B494C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'slime-ambient': '4000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'slime-ambient': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'slime-ambient': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    #app-shell {
+      --t-primary: #FF1F8F;
+      --t-secondary: #00F5D4;
+      --t-accent: #FF5E3A;
+      --t-danger: #FF5449;
+      --t-border: rgba(255, 31, 143, 0.48);
+      --t-surface: rgba(20, 7, 36, 0.86);
+      --t-surface-low: rgba(13, 4, 24, 0.92);
+      --t-on-primary: #0B0514;
+      --t-on-secondary: #041A17;
+    }
+    .t-card {
+      background-color: var(--t-surface);
+      border-color: var(--t-border);
+    }
+    .t-card-low {
+      background-color: var(--t-surface-low);
+      border-color: var(--t-border);
+    }
+    .t-btn-primary {
+      background-color: var(--t-primary);
+      color: var(--t-on-primary);
+    }
+    .t-btn-secondary {
+      background-color: var(--t-secondary);
+      color: var(--t-on-secondary);
+    }
+    .t-btn-outline {
+      border: 1px solid var(--t-border);
+      color: var(--t-primary);
+      background-color: transparent;
+    }
+    .t-btn-danger {
+      background-color: var(--t-danger);
+      color: #0B0514;
+    }
+    .t-input {
+      background-color: var(--t-surface-low) !important;
+      border: 1px solid var(--t-border);
+    }
+    .t-input:focus {
+      outline: none;
+      border-color: var(--t-primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--t-primary) 28%, transparent);
+    }
+    .t-text-primary { color: var(--t-primary); }
+    .t-text-secondary { color: var(--t-secondary); }
+    .t-text-accent { color: var(--t-accent); }
+    .t-bg-primary { background-color: var(--t-primary); }
+    .t-bg-secondary { background-color: var(--t-secondary); }
+    .t-border { border-color: var(--t-border); }
+    @keyframes tmSpinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes tmSpinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes tmShardFloat {
+      0%, 100% { transform: translateY(0px) scale(0.95); opacity: 0.45; }
+      50% { transform: translateY(-16px) scale(1.08); opacity: 0.9; }
+    }
+    @keyframes tmWingPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.55; }
+      50% { transform: scale(1.04) rotate(2deg); opacity: 0.9; }
+    }
+    @keyframes tmSunPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.03); opacity: 1; }
+    }
+    @keyframes tmGridScroll {
+      0% { transform: translateY(0px); opacity: 0.08; stroke-width: 0.8; }
+      25% { opacity: 0.65; }
+      85% { opacity: 0.85; stroke-width: 2.2; }
+      100% { transform: translateY(345px); opacity: 0; stroke-width: 2.6; }
+    }
+    @keyframes tmRailFlow {
+      from { stroke-dashoffset: 64; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes tmPalmSway {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(2deg); }
+    }
+    @keyframes tmNeonFlicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 0.92; }
+      20%, 24%, 55% { opacity: 0.42; }
+    }
+    @keyframes tmScanline {
+      0% { transform: translateY(-20px); }
+      100% { transform: translateY(900px); }
+    }
+    @keyframes tmCarDrive {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(0px, -2px); }
+    }
+    @keyframes tmTrailFlicker {
+      0%, 100% { opacity: 0.72; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.08); }
+    }
+    @keyframes tmSlimeBounce {
+      0%, 100% { transform: translateY(0px) scaleX(1) scaleY(1); }
+      45% { transform: translateY(-9px) scaleX(0.96) scaleY(1.05); }
+      75% { transform: translateY(2px) scaleX(1.04) scaleY(0.95); }
+    }
+    .tm-spin { animation: tmSpinCW 30s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .tm-spin-ccw { animation: tmSpinCCW 20s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .tm-shard { animation: tmShardFloat 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .tm-wings { animation: tmWingPulse 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .tm-sun { animation: tmSunPulse 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .tm-grid-line { animation: tmGridScroll 2.4s cubic-bezier(0.5, 0.02, 0.85, 0.3) infinite; }
+    .tm-grid-d1 { animation-delay: -0.3s; }
+    .tm-grid-d2 { animation-delay: -0.6s; }
+    .tm-grid-d3 { animation-delay: -0.9s; }
+    .tm-grid-d4 { animation-delay: -1.2s; }
+    .tm-grid-d5 { animation-delay: -1.5s; }
+    .tm-grid-d6 { animation-delay: -1.8s; }
+    .tm-grid-d7 { animation-delay: -2.1s; }
+    .tm-rail-flow { animation: tmRailFlow 0.7s linear infinite; }
+    .tm-palm { animation: tmPalmSway 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+    .tm-neon { animation: tmNeonFlicker 6s infinite; }
+    .tm-scanline { animation: tmScanline 7s linear infinite; }
+    .tm-car { animation: tmCarDrive 0.9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .tm-trails { animation: tmTrailFlicker 0.25s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+    .tm-slime { animation: tmSlimeBounce 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+    .tm-slime-slow { animation: tmSlimeBounce 5.2s ease-in-out infinite; animation-delay: -1.6s; transform-box: fill-box; transform-origin: center bottom; }
+    .bg-paused * { animation-play-state: paused !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .tm-spin, .tm-spin-ccw, .tm-shard, .tm-wings, .tm-sun, .tm-grid-line, .tm-rail-flow, .tm-palm, .tm-neon, .tm-scanline, .tm-car, .tm-trails, .tm-slime, .tm-slime-slow { animation: none !important; }
+    }
+    </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div id="app-shell" class="relative min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Dedicated Theme Live Background Layer -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-dark-background via-dark-surface-container-lowest to-dark-background"></div>
+      <svg id="bg-motif-svg" viewBox="0 0 1280 900" class="absolute inset-0 w-full h-full opacity-65" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hmSunGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FEC931"></stop>
+                <stop offset="42%" stop-color="#FF5E3A"></stop>
+                <stop offset="100%" stop-color="#FF1F8F"></stop>
+              </linearGradient>
+              <clipPath id="hmSunSlices">
+                <rect x="-200" y="-200" width="400" height="215"></rect>
+                <rect x="-200" y="25" width="400" height="22"></rect>
+                <rect x="-200" y="57" width="400" height="18"></rect>
+                <rect x="-200" y="85" width="400" height="14"></rect>
+                <rect x="-200" y="109" width="400" height="10"></rect>
+                <rect x="-200" y="129" width="400" height="7"></rect>
+              </clipPath>
+              <radialGradient id="hmRichardSlime" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#FEC931" stop-opacity="0.52"></stop>
+                <stop offset="48%" stop-color="#FF1F8F" stop-opacity="0.4"></stop>
+                <stop offset="100%" stop-color="#2B0938" stop-opacity="0.34"></stop>
+              </radialGradient>
+              <radialGradient id="hmBikerSlime" cx="42%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#C3F5FF" stop-opacity="0.56"></stop>
+                <stop offset="55%" stop-color="#00F5D4" stop-opacity="0.34"></stop>
+                <stop offset="100%" stop-color="#1A0B2E" stop-opacity="0.32"></stop>
+              </radialGradient>
+            </defs>
+            <rect class="tm-scanline" x="0" y="0" width="1280" height="6" fill="#00F5D4" fill-opacity="0.12"></rect>
+            <g transform="translate(640, 424)">
+              <circle class="tm-sun" cx="0" cy="0" r="165" fill="url(#hmSunGrad)" fill-opacity="0.52" clip-path="url(#hmSunSlices)"></circle>
+              <circle cx="0" cy="-24" r="62" stroke="#FEC931" stroke-width="3.2" stroke-opacity="0.45"></circle>
+            </g>
+            <g class="tm-palm" transform="translate(180, 560)">
+              <path d="M0,0 Q-12,-75 -26,-152" stroke="#FF1F8F" stroke-width="2" stroke-opacity="0.75"></path>
+              <path d="M-26,-152 C-58,-166 -82,-150 -96,-132 C-72,-142 -48,-144 -26,-152 Z" fill="#0B0514" stroke="#00F5D4" stroke-width="1.5" stroke-opacity="0.8"></path>
+              <path d="M-26,-152 C4,-172 34,-158 46,-136 C22,-146 -2,-146 -26,-152 Z" fill="#0B0514" stroke="#FF1F8F" stroke-width="1.5" stroke-opacity="0.8"></path>
+            </g>
+            <g class="tm-palm" transform="translate(1100, 560)">
+              <path d="M0,0 Q14,-82 28,-164" stroke="#00F5D4" stroke-width="2" stroke-opacity="0.75"></path>
+              <path d="M28,-164 C-6,-182 -34,-166 -48,-144 C-22,-154 4,-156 28,-164 Z" fill="#0B0514" stroke="#FF1F8F" stroke-width="1.5" stroke-opacity="0.8"></path>
+              <path d="M28,-164 C56,-176 78,-158 88,-138 C66,-148 48,-154 28,-164 Z" fill="#0B0514" stroke="#00F5D4" stroke-width="1.5" stroke-opacity="0.8"></path>
+            </g>
+            <g stroke="#FF1F8F" stroke-width="1.1" stroke-opacity="0.52">
+              <line x1="0" y1="560" x2="1280" y2="560" stroke="#00F5D4" stroke-width="2"></line>
+              <line class="tm-grid-line" x1="0" y1="562" x2="1280" y2="562" stroke="#FF1F8F"></line>
+              <line class="tm-grid-line tm-grid-d2" x1="0" y1="562" x2="1280" y2="562" stroke="#00F5D4"></line>
+              <line class="tm-grid-line tm-grid-d4" x1="0" y1="562" x2="1280" y2="562" stroke="#FF1F8F"></line>
+              <line class="tm-grid-line tm-grid-d6" x1="0" y1="562" x2="1280" y2="562" stroke="#00F5D4"></line>
+              <line class="tm-rail-flow" x1="640" y1="560" x2="460" y2="900" stroke-dasharray="22 10"></line>
+              <line class="tm-rail-flow" x1="640" y1="560" x2="640" y2="900" stroke="#FEC931" stroke-dasharray="18 14" stroke-width="1.6"></line>
+              <line class="tm-rail-flow" x1="640" y1="560" x2="820" y2="900" stroke-dasharray="22 10"></line>
+            </g>
+            <!-- Jacket's 1989 Miami Sports Coupe -->
+            <g transform="translate(640, 750)">
+              <g class="tm-car" stroke-linejoin="round">
+                <ellipse cx="0" cy="44" rx="136" ry="13" fill="#FF1F8F" fill-opacity="0.28"></ellipse>
+                <rect x="-108" y="20" width="28" height="22" rx="3" fill="#0B0514" stroke="#00F5D4" stroke-width="1.3"></rect>
+                <rect x="80" y="20" width="28" height="22" rx="3" fill="#0B0514" stroke="#00F5D4" stroke-width="1.3"></rect>
+                <path d="M-66,-36 L66,-36 L86,-10 L-86,-10 Z" fill="#1F1035" stroke="#00F5D4" stroke-width="1.6"></path>
+                <line x1="-58" y1="-28" x2="58" y2="-28" stroke="#FF1F8F" stroke-width="1.4" stroke-opacity="0.7"></line>
+                <line x1="-66" y1="-20" x2="66" y2="-20" stroke="#FF1F8F" stroke-width="1.4" stroke-opacity="0.7"></line>
+                <path d="M-86,-10 L86,-10 L114,8 L112,24 L-112,24 L-114,8 Z" fill="#E2E8F0" fill-opacity="0.22" stroke="#F8FAFC" stroke-width="1.6"></path>
+                <line x1="-113" y1="6" x2="113" y2="6" stroke="#00F5D4" stroke-width="2" stroke-opacity="0.8"></line>
+                <rect x="-94" y="-14" width="188" height="5" rx="1.5" fill="#0B0514" stroke="#FF1F8F" stroke-width="1.4"></rect>
+                <rect x="-102" y="10" width="54" height="10" rx="1.5" fill="#FF1F8F" fill-opacity="0.85" stroke="#FEC931" stroke-width="0.9"></rect>
+                <rect x="48" y="10" width="54" height="10" rx="1.5" fill="#FF1F8F" fill-opacity="0.85" stroke="#FEC931" stroke-width="0.9"></rect>
+                <rect x="-24" y="9" width="48" height="13" rx="1.5" fill="#FEF08A" stroke="#0B0514" stroke-width="1"></rect>
+                <rect x="-112" y="22" width="224" height="10" rx="3" fill="#0B0514" stroke="#475569" stroke-width="1.2"></rect>
+              </g>
+            </g>
+            <!-- Richard Rooster Mask Slime -->
+            <g transform="translate(35, 645)">
+              <g class="tm-slime">
+                <ellipse cx="145" cy="202" rx="110" ry="15" fill="#FF1F8F" fill-opacity="0.22"></ellipse>
+                <path d="M36 146C24 84 82 18 145 18C208 18 266 84 254 146C243 196 196 204 145 204C94 204 47 196 36 146Z" fill="url(#hmRichardSlime)" stroke="#00F5D4" stroke-width="2.4" stroke-opacity="0.88"></path>
+                <path d="M62 162C88 184 202 184 228 162" stroke="#FEC931" stroke-width="4" stroke-linecap="round" stroke-opacity="0.7"></path>
+                <path d="M126 22 C128 4 140 2 145 16 C150 0 164 4 162 22 C172 10 182 18 172 30 Z" fill="#FF1F8F" fill-opacity="0.85" stroke="#FEC931" stroke-width="1.6"></path>
+                <ellipse cx="116" cy="96" rx="14" ry="10" fill="#0B0514" stroke="#00F5D4" stroke-width="2"></ellipse>
+                <ellipse cx="174" cy="96" rx="14" ry="10" fill="#0B0514" stroke="#00F5D4" stroke-width="2"></ellipse>
+                <circle cx="118" cy="95" r="3.5" fill="#FF1F8F"></circle>
+                <circle cx="172" cy="95" r="3.5" fill="#FF1F8F"></circle>
+                <polygon points="131,110 159,110 145,134" fill="#FEC931" stroke="#0B0514" stroke-width="1.8"></polygon>
+              </g>
+            </g>
+            <!-- Companion Biker Visor Slime -->
+            <g transform="translate(1055, 705)">
+              <g class="tm-slime-slow">
+                <ellipse cx="80" cy="112" rx="56" ry="9" fill="#00F5D4" fill-opacity="0.22"></ellipse>
+                <path d="M26 82C20 48 48 16 80 16C112 16 140 48 134 82C128 106 106 112 80 112C54 112 32 106 26 82Z" fill="url(#hmBikerSlime)" stroke="#FF1F8F" stroke-width="2.2" stroke-opacity="0.85"></path>
+                <path d="M40 54 L120 54 L112 78 L48 78 Z" fill="#0B0514" fill-opacity="0.88" stroke="#00F5D4" stroke-width="2"></path>
+                <line x1="50" y1="62" x2="110" y2="62" stroke="#FF1F8F" stroke-width="2" stroke-opacity="0.85"></line>
+              </g>
+            </g>
+      </svg>
+    </div>
+
+    <!-- Theme Reference Header -->
+    <header class="relative z-20 border-b t-border bg-dark-surface-container-lowest/90 px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-xl t-card border flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md t-text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">palette</span>
+        </div>
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">TempestRef — Hotline Miami</h1>
+          <p class="font-mono text-mono-sm t-text-primary">MOTIF // 1989 MIAMI COUPE, PALMS &amp; MASKED SLIMES</p>
+        </div>
+      </div>
+      <span class="px-gutter-md py-gutter-xs rounded-full t-card border font-mono text-mono-sm t-text-secondary">THEME: HOTLINE MIAMI</span>
+    </header>
+
+    <!-- Main Reference Grid -->
+    <main class="relative z-10 flex-1 p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-xl">
+
+      <!-- 1. Core Color Tokens -->
+      <section class="p-gutter-lg rounded-xl t-card border flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">1. Color Pattern &amp; Semantic Tokens</h2>
+          <span class="font-mono text-mono-sm t-text-primary">CSS VARS // #app-shell</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-md rounded-lg t-card-low border flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-lg shrink-0 t-bg-primary"></span>
+            <div class="min-w-0">
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant block">PRIMARY (--t-primary)</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface font-bold">#FF1F8F</span>
+            </div>
+          </div>
+          <div class="p-gutter-md rounded-lg t-card-low border flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-lg shrink-0 t-bg-secondary"></span>
+            <div class="min-w-0">
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant block">SECONDARY (--t-secondary)</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface font-bold">#00F5D4</span>
+            </div>
+          </div>
+          <div class="p-gutter-md rounded-lg t-card-low border flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-lg shrink-0" style="background:#FF5E3A"></span>
+            <div class="min-w-0">
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant block">ACCENT (--t-accent)</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface font-bold">#FF5E3A</span>
+            </div>
+          </div>
+          <div class="p-gutter-md rounded-lg t-card-low border flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-lg shrink-0" style="background:#FF5449"></span>
+            <div class="min-w-0">
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant block">DANGER (--t-danger)</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface font-bold">#FF5449</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md pt-gutter-xs">
+          <div class="p-gutter-sm rounded-lg t-card-low border flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">SURFACE (--t-surface)</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate">rgba(20, 7, 36, 0.86)</span>
+          </div>
+          <div class="p-gutter-sm rounded-lg t-card-low border flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">SURFACE LOW (--t-surface-low)</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate">rgba(13, 4, 24, 0.92)</span>
+          </div>
+          <div class="p-gutter-sm rounded-lg t-card-low border flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">BORDER (--t-border)</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate">rgba(255, 31, 143, 0.48)</span>
+          </div>
+          <div class="p-gutter-sm rounded-lg t-card-low border flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">ON-PRIMARY / ON-SECONDARY</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface">#0B0514 / #041A17</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Buttons, Badges & Inputs Specimen Grid -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+        <div class="p-gutter-lg rounded-xl t-card border flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">2. Buttons &amp; Status Badges</h2>
+            <span class="font-mono text-mono-sm t-text-secondary">ACTIONS</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full font-mono text-mono-sm font-bold t-btn-primary">Primary Action</button>
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full font-mono text-mono-sm font-bold t-btn-secondary">Secondary</button>
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full font-mono text-mono-sm font-bold t-btn-outline">Outline / Ghost</button>
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full font-mono text-mono-sm font-bold t-btn-danger">Danger</button>
+            <button type="button" class="w-10 h-10 rounded-full t-btn-outline flex items-center justify-center" aria-label="Settings"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">tune</span></button>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t t-border">
+            <span class="px-gutter-md py-gutter-xs rounded-full t-card-low border font-mono text-mono-sm t-text-primary">ACTIVE · SYNCED</span>
+            <span class="px-gutter-md py-gutter-xs rounded-full t-card-low border font-mono text-mono-sm t-text-secondary">TRACK +1</span>
+            <span class="px-gutter-md py-gutter-xs rounded-full t-card-low border font-mono text-mono-sm text-status-complete">98% GRADE</span>
+          </div>
+        </div>
+
+        <div class="p-gutter-lg rounded-xl t-card border flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">3. Inputs &amp; Controls</h2>
+            <span class="font-mono text-mono-sm t-text-primary">FORMS</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant">SEARCH TITLE</span>
+              <input type="text" value="Frieren: Beyond Journey&#39;s End" class="rounded-lg px-gutter-md py-gutter-sm text-body-md text-dark-on-surface t-input">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant">PLAYBACK MODE</span>
+              <select class="rounded-lg px-gutter-md py-gutter-sm text-body-md text-dark-on-surface t-input">
+                <option>Hi-Fi Stereo</option>
+                <option>Neon Dub</option>
+                <option>4:3 Master</option>
+              </select>
+            </label>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs">
+            <span class="text-body-md text-dark-on-surface">Enable Background Motif Animation</span>
+            <button type="button" id="demo-toggle" aria-pressed="true" class="w-12 h-7 rounded-full t-bg-primary p-1 flex items-center justify-end transition-all">
+              <span class="w-5 h-5 rounded-full bg-dark-background block"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Media Row, Stat Tiles & Typography -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <div class="lg:col-span-7 p-gutter-lg rounded-xl t-card border flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">4. Media Row &amp; Progress Card</h2>
+            <span class="font-mono text-mono-sm t-text-secondary">CARD PATTERN</span>
+          </div>
+          <div class="p-gutter-md rounded-lg t-card-low border flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <img src="images/image_1.png" alt="Sample poster" class="w-14 aspect-[2/3] rounded-md object-cover border t-border shrink-0">
+              <div class="min-w-0 flex flex-col gap-1">
+                <span class="font-title text-title-md text-dark-on-surface block truncate">Frieren: Beyond Journey&#39;s End</span>
+                <span class="font-mono text-mono-sm t-text-primary tabular-nums">Ep 22 / 28 · Active</span>
+                <div class="w-48 h-1.5 rounded-full bg-dark-surface-container-high overflow-hidden">
+                  <div class="h-full rounded-full t-bg-primary" style="width: 79%;"></div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm font-bold t-btn-primary shrink-0">+1 Ep</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-2 gap-gutter-md">
+          <div class="p-gutter-md rounded-xl t-card border flex flex-col justify-between">
+            <span class="font-mono text-mono-sm t-text-primary">STAT TILE A</span>
+            <span class="font-headline text-display-lg t-text-primary tabular-nums">42h</span>
+            <span class="text-body-sm text-dark-on-surface-variant">Primary Metric</span>
+          </div>
+          <div class="p-gutter-md rounded-xl t-card border flex flex-col justify-between">
+            <span class="font-mono text-mono-sm t-text-secondary">STAT TILE B</span>
+            <span class="font-headline text-display-lg t-text-secondary tabular-nums">98%</span>
+            <span class="text-body-sm text-dark-on-surface-variant">Secondary Metric</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const bgSvg = document.getElementById("bg-motif-svg");
+      const toggle = document.getElementById("demo-toggle");
+      if (toggle && bgSvg) {
+        toggle.addEventListener("click", () => {
+          const on = toggle.getAttribute("aria-pressed") === "true";
+          toggle.setAttribute("aria-pressed", String(!on));
+          toggle.classList.toggle("justify-end", !on);
+          toggle.classList.toggle("justify-start", on);
+          toggle.classList.toggle("t-bg-primary", !on);
+          toggle.classList.toggle("bg-dark-surface-container-high", on);
+          bgSvg.classList.toggle("bg-paused", on);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

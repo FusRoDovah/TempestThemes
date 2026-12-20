@@ -1,0 +1,527 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TempestRef — Saints Row IV</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-downloading': '#00E5FF',
+        'status-idle': '#818CF8',
+        'status-paused': '#FEC931',
+        'status-complete': '#34D399',
+        'status-error': '#FF5449',
+        'neon-violet': '#C084FC',
+        'light-primary': '#006875',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00E5FF',
+        'light-on-primary-container': '#00363D',
+        'light-secondary': '#2D6670',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B3ECF7',
+        'light-on-secondary-container': '#00363D',
+        'light-tertiary': '#765A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEC931',
+        'light-on-tertiary-container': '#3E2E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F3FBFC',
+        'light-on-background': '#151D1E',
+        'light-surface': '#F3FBFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF5F7',
+        'light-surface-container': '#E8EFF1',
+        'light-surface-container-high': '#E2E9EB',
+        'light-surface-container-highest': '#DCE4E5',
+        'light-on-surface': '#151D1E',
+        'light-on-surface-variant': '#3B494C',
+        'light-outline': '#6B7A7D',
+        'light-outline-variant': '#BAC9CC',
+        'dark-primary': '#C3F5FF',
+        'dark-on-primary': '#00363D',
+        'dark-primary-container': '#00E5FF',
+        'dark-on-primary-container': '#00363D',
+        'dark-secondary': '#98D0DA',
+        'dark-on-secondary': '#00363D',
+        'dark-secondary-container': '#11505A',
+        'dark-on-secondary-container': '#D2F7FF',
+        'dark-tertiary': '#FFEAC0',
+        'dark-on-tertiary': '#3E2E00',
+        'dark-tertiary-container': '#FEC931',
+        'dark-on-tertiary-container': '#3E2E00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#080F11',
+        'dark-on-background': '#DCE4E5',
+        'dark-surface': '#0D1516',
+        'dark-surface-container-lowest': '#080F11',
+        'dark-surface-container-low': '#151D1E',
+        'dark-surface-container': '#192122',
+        'dark-surface-container-high': '#242B2D',
+        'dark-surface-container-highest': '#2E3638',
+        'dark-on-surface': '#DCE4E5',
+        'dark-on-surface-variant': '#BAC9CC',
+        'dark-outline': '#849396',
+        'dark-outline-variant': '#3B494C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'slime-ambient': '4000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'slime-ambient': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'slime-ambient': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    #app-shell {
+      --t-primary: #C084FC;
+      --t-secondary: #00F0FF;
+      --t-accent: #FACC15;
+      --t-danger: #FF5449;
+      --t-border: rgba(192, 132, 252, 0.48);
+      --t-surface: rgba(16, 8, 30, 0.88);
+      --t-surface-low: rgba(10, 4, 20, 0.92);
+      --t-on-primary: #18062B;
+      --t-on-secondary: #02181C;
+    }
+    .t-card {
+      background-color: var(--t-surface);
+      border-color: var(--t-border);
+    }
+    .t-card-low {
+      background-color: var(--t-surface-low);
+      border-color: var(--t-border);
+    }
+    .t-btn-primary {
+      background-color: var(--t-primary);
+      color: var(--t-on-primary);
+    }
+    .t-btn-secondary {
+      background-color: var(--t-secondary);
+      color: var(--t-on-secondary);
+    }
+    .t-btn-outline {
+      border: 1px solid var(--t-border);
+      color: var(--t-primary);
+      background-color: transparent;
+    }
+    .t-btn-danger {
+      background-color: var(--t-danger);
+      color: #0B0514;
+    }
+    .t-input {
+      background-color: var(--t-surface-low) !important;
+      border: 1px solid var(--t-border);
+    }
+    .t-input:focus {
+      outline: none;
+      border-color: var(--t-primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--t-primary) 28%, transparent);
+    }
+    .t-text-primary { color: var(--t-primary); }
+    .t-text-secondary { color: var(--t-secondary); }
+    .t-text-accent { color: var(--t-accent); }
+    .t-bg-primary { background-color: var(--t-primary); }
+    .t-bg-secondary { background-color: var(--t-secondary); }
+    .t-border { border-color: var(--t-border); }
+    @keyframes tmSpinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes tmSpinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes tmShardFloat {
+      0%, 100% { transform: translateY(0px) scale(0.95); opacity: 0.45; }
+      50% { transform: translateY(-16px) scale(1.08); opacity: 0.9; }
+    }
+    @keyframes tmWingPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.55; }
+      50% { transform: scale(1.04) rotate(2deg); opacity: 0.9; }
+    }
+    @keyframes tmSunPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.03); opacity: 1; }
+    }
+    @keyframes tmGridScroll {
+      0% { transform: translateY(0px); opacity: 0.08; stroke-width: 0.8; }
+      25% { opacity: 0.65; }
+      85% { opacity: 0.85; stroke-width: 2.2; }
+      100% { transform: translateY(345px); opacity: 0; stroke-width: 2.6; }
+    }
+    @keyframes tmRailFlow {
+      from { stroke-dashoffset: 64; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes tmPalmSway {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(2deg); }
+    }
+    @keyframes tmNeonFlicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 0.92; }
+      20%, 24%, 55% { opacity: 0.42; }
+    }
+    @keyframes tmScanline {
+      0% { transform: translateY(-20px); }
+      100% { transform: translateY(900px); }
+    }
+    @keyframes tmCarDrive {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(0px, -2px); }
+    }
+    @keyframes tmTrailFlicker {
+      0%, 100% { opacity: 0.72; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.08); }
+    }
+    @keyframes tmSlimeBounce {
+      0%, 100% { transform: translateY(0px) scaleX(1) scaleY(1); }
+      45% { transform: translateY(-9px) scaleX(0.96) scaleY(1.05); }
+      75% { transform: translateY(2px) scaleX(1.04) scaleY(0.95); }
+    }
+    .tm-spin { animation: tmSpinCW 30s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .tm-spin-ccw { animation: tmSpinCCW 20s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .tm-shard { animation: tmShardFloat 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .tm-wings { animation: tmWingPulse 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .tm-sun { animation: tmSunPulse 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .tm-grid-line { animation: tmGridScroll 2.4s cubic-bezier(0.5, 0.02, 0.85, 0.3) infinite; }
+    .tm-grid-d1 { animation-delay: -0.3s; }
+    .tm-grid-d2 { animation-delay: -0.6s; }
+    .tm-grid-d3 { animation-delay: -0.9s; }
+    .tm-grid-d4 { animation-delay: -1.2s; }
+    .tm-grid-d5 { animation-delay: -1.5s; }
+    .tm-grid-d6 { animation-delay: -1.8s; }
+    .tm-grid-d7 { animation-delay: -2.1s; }
+    .tm-rail-flow { animation: tmRailFlow 0.7s linear infinite; }
+    .tm-palm { animation: tmPalmSway 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+    .tm-neon { animation: tmNeonFlicker 6s infinite; }
+    .tm-scanline { animation: tmScanline 7s linear infinite; }
+    .tm-car { animation: tmCarDrive 0.9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .tm-trails { animation: tmTrailFlicker 0.25s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+    .tm-slime { animation: tmSlimeBounce 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+    .tm-slime-slow { animation: tmSlimeBounce 5.2s ease-in-out infinite; animation-delay: -1.6s; transform-box: fill-box; transform-origin: center bottom; }
+    .bg-paused * { animation-play-state: paused !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .tm-spin, .tm-spin-ccw, .tm-shard, .tm-wings, .tm-sun, .tm-grid-line, .tm-rail-flow, .tm-palm, .tm-neon, .tm-scanline, .tm-car, .tm-trails, .tm-slime, .tm-slime-slow { animation: none !important; }
+    }
+    </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div id="app-shell" class="relative min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Dedicated Theme Live Background Layer -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-dark-background via-dark-surface-container-lowest to-dark-background"></div>
+      <svg id="bg-motif-svg" viewBox="0 0 1280 900" class="absolute inset-0 w-full h-full opacity-65" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="saintsSlimeBody" cx="42%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#E9D5FF" stop-opacity="0.58"></stop>
+                <stop offset="48%" stop-color="#C084FC" stop-opacity="0.44"></stop>
+                <stop offset="100%" stop-color="#3B0764" stop-opacity="0.36"></stop>
+              </radialGradient>
+              <radialGradient id="saintsKinzieSlime" cx="42%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#C3F5FF" stop-opacity="0.56"></stop>
+                <stop offset="55%" stop-color="#00F0FF" stop-opacity="0.34"></stop>
+                <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0.32"></stop>
+              </radialGradient>
+            </defs>
+            <!-- Virtual Steelport Matrix Rain, Wireframe Skyline & Digital Grid -->
+            <rect class="tm-scanline" x="0" y="0" width="1280" height="5" fill="#00F0FF" fill-opacity="0.18"></rect>
+            <g stroke="#00F0FF" stroke-width="1.3" stroke-opacity="0.38">
+              <line x1="180" y1="50" x2="180" y2="290" stroke-dasharray="10 8"></line>
+              <line x1="460" y1="110" x2="460" y2="390" stroke-dasharray="14 6"></line>
+              <line x1="810" y1="40" x2="810" y2="320" stroke-dasharray="8 10"></line>
+              <line x1="1200" y1="90" x2="1200" y2="410" stroke-dasharray="12 8"></line>
+              <!-- Wireframe Steelport Skyline -->
+              <rect x="60" y="450" width="54" height="130" fill="#130924" fill-opacity="0.65" stroke="#C084FC"></rect>
+              <rect x="128" y="410" width="68" height="170" fill="#130924" fill-opacity="0.65" stroke="#00F0FF"></rect>
+              <rect x="210" y="475" width="48" height="105" fill="#130924" fill-opacity="0.65" stroke="#C084FC"></rect>
+              <rect x="1080" y="430" width="64" height="150" fill="#130924" fill-opacity="0.65" stroke="#00F0FF"></rect>
+              <rect x="1158" y="465" width="56" height="115" fill="#130924" fill-opacity="0.65" stroke="#C084FC"></rect>
+              <!-- Digital Simulation Grid Floor -->
+              <line x1="0" y1="580" x2="1280" y2="580" stroke="#C084FC" stroke-width="2" stroke-opacity="0.7"></line>
+              <line class="tm-grid-line" x1="0" y1="582" x2="1280" y2="582" stroke="#00F0FF"></line>
+              <line class="tm-grid-line tm-grid-d3" x1="0" y1="582" x2="1280" y2="582" stroke="#C084FC"></line>
+              <line class="tm-grid-line tm-grid-d6" x1="0" y1="582" x2="1280" y2="582" stroke="#00F0FF"></line>
+            </g>
+            <!-- Third Street Saints Fleur-de-Lis Crest & Dubstep Rings (Top-Right) -->
+            <g transform="translate(1035, 215)">
+              <circle class="tm-spin" cx="0" cy="0" r="205" stroke="#C084FC" stroke-width="1.6" stroke-dasharray="14 8" stroke-opacity="0.58"></circle>
+              <circle class="tm-spin-ccw" cx="0" cy="0" r="158" stroke="#00F0FF" stroke-width="1.5" stroke-dasharray="6 10" stroke-opacity="0.55"></circle>
+              <circle class="tm-wings" cx="0" cy="0" r="122" stroke="#FACC15" stroke-width="1.2" stroke-opacity="0.35"></circle>
+              <g class="tm-shard" fill="#C084FC" fill-opacity="0.38" stroke="#FACC15" stroke-width="2.2" stroke-linejoin="round">
+                <path d="M0,-128 C28,-80 28,-25 12,18 L-12,18 C-28,-25 -28,-80 0,-128 Z"></path>
+                <path d="M-14,18 C-80,-18 -106,-68 -74,-86 C-50,-98 -34,-54 -14,18 Z"></path>
+                <path d="M14,18 C80,-18 106,-68 74,-86 C50,-98 34,-54 14,18 Z"></path>
+                <rect x="-58" y="18" width="116" height="14" rx="4" fill="#FACC15" fill-opacity="0.8"></rect>
+                <polygon points="-18,32 18,32 28,76 0,96 -28,76"></polygon>
+              </g>
+            </g>
+            <!-- Saints Boss Slime (Royal Purple, Crown, Shades & Glitch Cubes) -->
+            <g transform="translate(35, 640)">
+              <g class="tm-slime">
+                <ellipse cx="145" cy="204" rx="112" ry="15" fill="#C084FC" fill-opacity="0.26"></ellipse>
+                <!-- Holographic Glitch Cubes -->
+                <rect x="24" y="64" width="14" height="14" fill="#00F0FF" fill-opacity="0.45" stroke="#00F0FF" stroke-width="1.2"></rect>
+                <rect x="252" y="88" width="12" height="12" fill="#FACC15" fill-opacity="0.45" stroke="#FACC15" stroke-width="1.2"></rect>
+                <polygon points="104,24 116,-4 130,14 145,-12 160,14 174,-4 186,24" fill="#FACC15" fill-opacity="0.7" stroke="#FACC15" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                <path d="M36 146C24 84 82 18 145 18C208 18 266 84 254 146C243 196 196 204 145 204C94 204 47 196 36 146Z" fill="url(#saintsSlimeBody)" stroke="#00F0FF" stroke-width="2.4" stroke-opacity="0.88"></path>
+                <polygon points="82,102 136,102 130,126 88,126" fill="#0B0516" stroke="#FACC15" stroke-width="2.2"></polygon>
+                <polygon points="154,102 208,102 202,126 160,126" fill="#0B0516" stroke="#FACC15" stroke-width="2.2"></polygon>
+                <line x1="136" y1="110" x2="154" y2="110" stroke="#FACC15" stroke-width="2.6"></line>
+                <line x1="92" y1="112" x2="124" y2="112" stroke="#00F0FF" stroke-width="2"></line>
+                <line x1="164" y1="112" x2="196" y2="112" stroke="#00F0FF" stroke-width="2"></line>
+                <path d="M130 144 Q145 152 160 144" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"></path>
+              </g>
+            </g>
+            <!-- Companion Cyber-Hacker Slime (Bottom-Right) -->
+            <g transform="translate(1055, 705)">
+              <g class="tm-slime-slow">
+                <ellipse cx="80" cy="112" rx="56" ry="9" fill="#00F0FF" fill-opacity="0.22"></ellipse>
+                <path d="M26 82C20 48 48 16 80 16C112 16 140 48 134 82C128 106 106 112 80 112C54 112 32 106 26 82Z" fill="url(#saintsKinzieSlime)" stroke="#C084FC" stroke-width="2.2"></path>
+                <rect x="44" y="54" width="30" height="18" rx="3" fill="#0B0516" stroke="#00F0FF" stroke-width="1.8"></rect>
+                <rect x="86" y="54" width="30" height="18" rx="3" fill="#0B0516" stroke="#00F0FF" stroke-width="1.8"></rect>
+                <line x1="74" y1="62" x2="86" y2="62" stroke="#00F0FF" stroke-width="1.8"></line>
+              </g>
+            </g>
+      </svg>
+    </div>
+
+    <!-- Theme Reference Header -->
+    <header class="relative z-20 border-b t-border bg-dark-surface-container-lowest/90 px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-xl t-card border flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md t-text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">palette</span>
+        </div>
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">TempestRef — Saints Row IV</h1>
+          <p class="font-mono text-mono-sm t-text-primary">MOTIF // STEELPORT SIMULATION, FLEUR-DE-LIS &amp; SAINTS SLIMES</p>
+        </div>
+      </div>
+      <span class="px-gutter-md py-gutter-xs rounded-full t-card border font-mono text-mono-sm t-text-secondary">THEME: SAINTS ROW IV</span>
+    </header>
+
+    <!-- Main Reference Grid -->
+    <main class="relative z-10 flex-1 p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-xl">
+
+      <!-- 1. Core Color Tokens -->
+      <section class="p-gutter-lg rounded-xl t-card border flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">1. Color Pattern &amp; Semantic Tokens</h2>
+          <span class="font-mono text-mono-sm t-text-primary">CSS VARS // #app-shell</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-md rounded-lg t-card-low border flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-lg shrink-0 t-bg-primary"></span>
+            <div class="min-w-0">
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant block">PRIMARY (--t-primary)</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface font-bold">#C084FC</span>
+            </div>
+          </div>
+          <div class="p-gutter-md rounded-lg t-card-low border flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-lg shrink-0 t-bg-secondary"></span>
+            <div class="min-w-0">
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant block">SECONDARY (--t-secondary)</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface font-bold">#00F0FF</span>
+            </div>
+          </div>
+          <div class="p-gutter-md rounded-lg t-card-low border flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-lg shrink-0" style="background:#FACC15"></span>
+            <div class="min-w-0">
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant block">ACCENT (--t-accent)</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface font-bold">#FACC15</span>
+            </div>
+          </div>
+          <div class="p-gutter-md rounded-lg t-card-low border flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-lg shrink-0" style="background:#FF5449"></span>
+            <div class="min-w-0">
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant block">DANGER (--t-danger)</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface font-bold">#FF5449</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md pt-gutter-xs">
+          <div class="p-gutter-sm rounded-lg t-card-low border flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">SURFACE (--t-surface)</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate">rgba(16, 8, 30, 0.88)</span>
+          </div>
+          <div class="p-gutter-sm rounded-lg t-card-low border flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">SURFACE LOW (--t-surface-low)</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate">rgba(10, 4, 20, 0.92)</span>
+          </div>
+          <div class="p-gutter-sm rounded-lg t-card-low border flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">BORDER (--t-border)</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface truncate">rgba(192, 132, 252, 0.48)</span>
+          </div>
+          <div class="p-gutter-sm rounded-lg t-card-low border flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">ON-PRIMARY / ON-SECONDARY</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface">#18062B / #02181C</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Buttons, Badges & Inputs Specimen Grid -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+        <div class="p-gutter-lg rounded-xl t-card border flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">2. Buttons &amp; Status Badges</h2>
+            <span class="font-mono text-mono-sm t-text-secondary">ACTIONS</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full font-mono text-mono-sm font-bold t-btn-primary">Primary Action</button>
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full font-mono text-mono-sm font-bold t-btn-secondary">Secondary</button>
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full font-mono text-mono-sm font-bold t-btn-outline">Outline / Ghost</button>
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full font-mono text-mono-sm font-bold t-btn-danger">Danger</button>
+            <button type="button" class="w-10 h-10 rounded-full t-btn-outline flex items-center justify-center" aria-label="Settings"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">tune</span></button>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t t-border">
+            <span class="px-gutter-md py-gutter-xs rounded-full t-card-low border font-mono text-mono-sm t-text-primary">ACTIVE · SYNCED</span>
+            <span class="px-gutter-md py-gutter-xs rounded-full t-card-low border font-mono text-mono-sm t-text-secondary">TRACK +1</span>
+            <span class="px-gutter-md py-gutter-xs rounded-full t-card-low border font-mono text-mono-sm text-status-complete">98% GRADE</span>
+          </div>
+        </div>
+
+        <div class="p-gutter-lg rounded-xl t-card border flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">3. Inputs &amp; Controls</h2>
+            <span class="font-mono text-mono-sm t-text-primary">FORMS</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant">SEARCH TITLE</span>
+              <input type="text" value="Frieren: Beyond Journey&#39;s End" class="rounded-lg px-gutter-md py-gutter-sm text-body-md text-dark-on-surface t-input">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant">PLAYBACK MODE</span>
+              <select class="rounded-lg px-gutter-md py-gutter-sm text-body-md text-dark-on-surface t-input">
+                <option>Hi-Fi Stereo</option>
+                <option>Neon Dub</option>
+                <option>4:3 Master</option>
+              </select>
+            </label>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs">
+            <span class="text-body-md text-dark-on-surface">Enable Background Motif Animation</span>
+            <button type="button" id="demo-toggle" aria-pressed="true" class="w-12 h-7 rounded-full t-bg-primary p-1 flex items-center justify-end transition-all">
+              <span class="w-5 h-5 rounded-full bg-dark-background block"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Media Row, Stat Tiles & Typography -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <div class="lg:col-span-7 p-gutter-lg rounded-xl t-card border flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">4. Media Row &amp; Progress Card</h2>
+            <span class="font-mono text-mono-sm t-text-secondary">CARD PATTERN</span>
+          </div>
+          <div class="p-gutter-md rounded-lg t-card-low border flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <img src="images/image_1.png" alt="Sample poster" class="w-14 aspect-[2/3] rounded-md object-cover border t-border shrink-0">
+              <div class="min-w-0 flex flex-col gap-1">
+                <span class="font-title text-title-md text-dark-on-surface block truncate">Frieren: Beyond Journey&#39;s End</span>
+                <span class="font-mono text-mono-sm t-text-primary tabular-nums">Ep 22 / 28 · Active</span>
+                <div class="w-48 h-1.5 rounded-full bg-dark-surface-container-high overflow-hidden">
+                  <div class="h-full rounded-full t-bg-primary" style="width: 79%;"></div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm font-bold t-btn-primary shrink-0">+1 Ep</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-2 gap-gutter-md">
+          <div class="p-gutter-md rounded-xl t-card border flex flex-col justify-between">
+            <span class="font-mono text-mono-sm t-text-primary">STAT TILE A</span>
+            <span class="font-headline text-display-lg t-text-primary tabular-nums">42h</span>
+            <span class="text-body-sm text-dark-on-surface-variant">Primary Metric</span>
+          </div>
+          <div class="p-gutter-md rounded-xl t-card border flex flex-col justify-between">
+            <span class="font-mono text-mono-sm t-text-secondary">STAT TILE B</span>
+            <span class="font-headline text-display-lg t-text-secondary tabular-nums">98%</span>
+            <span class="text-body-sm text-dark-on-surface-variant">Secondary Metric</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const bgSvg = document.getElementById("bg-motif-svg");
+      const toggle = document.getElementById("demo-toggle");
+      if (toggle && bgSvg) {
+        toggle.addEventListener("click", () => {
+          const on = toggle.getAttribute("aria-pressed") === "true";
+          toggle.setAttribute("aria-pressed", String(!on));
+          toggle.classList.toggle("justify-end", !on);
+          toggle.classList.toggle("justify-start", on);
+          toggle.classList.toggle("t-bg-primary", !on);
+          toggle.classList.toggle("bg-dark-surface-container-high", on);
+          bgSvg.classList.toggle("bg-paused", on);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

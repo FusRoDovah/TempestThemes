@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/tempest-theme.v1.schema.json",
+  "schemaVersion": 1,
+  "id": "retrowave",
+  "name": "Retrowave",
+  "version": "1.0.0",
+  "author": "Tempest",
+  "mode": "dark",
+  "builtIn": true,
+  "colors": {
+    "primary": "#FF2E93",
+    "onPrimary": "#0B0514",
+    "secondary": "#00E5FF",
+    "onSecondary": "#06131A",
+    "accent": "#FEC931",
+    "danger": "#FF5449",
+    "onDanger": "#0B0514",
+    "success": "#34D399",
+    "warning": "#FEC931",
+    "background": "#06050C",
+    "surfaceLowest": "#08060F",
+    "surfaceLow": "#0A0713E6",
+    "surface": "#0E0A1ADB",
+    "surfaceHigh": "#1E1928",
+    "surfaceHighest": "#292332",
+    "onSurface": "#EEDDE5",
+    "onSurfaceVariant": "#C6B7C0",
+    "outline": "#908490",
+    "border": "#C084FC73"
+  },
+  "shape": {
+    "roundness": 4,
+    "borderWidth": 1
+  },
+  "typography": {
+    "heading": "orbitron",
+    "body": "inter"
+  },
+  "motif": {
+    "file": "motif.svg",
+    "label": "Centered Sun, Dmc-12 & Synth Slimes",
+    "opacity": 0.65
+  }
+}

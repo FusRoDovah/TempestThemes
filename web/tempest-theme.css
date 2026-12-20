@@ -1,0 +1,58 @@
+/* Tempest theme web adapter: base styles driven by the CSS variables tempest-theme.js sets.
+   Class names follow the Stitch reference pages (t-card, t-btn-primary, ...). */
+
+.t-root {
+  background-color: var(--t-background);
+  color: var(--t-on-surface);
+  font-family: var(--t-font-body);
+}
+.t-heading { font-family: var(--t-font-heading); font-weight: var(--t-font-heading-weight); }
+.t-mono { font-family: var(--t-font-mono); }
+
+/* Background art layer: put an element with this class first inside the app shell. */
+.t-motif {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background: linear-gradient(to bottom, var(--t-background), var(--t-surface-lowest), var(--t-background));
+}
+.t-motif > svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--t-motif-opacity); }
+
+.t-card, .t-card-low {
+  border: var(--t-border-width) solid var(--t-border);
+  border-radius: var(--t-radius-lg);
+}
+.t-card { background-color: var(--t-surface); }
+.t-card-low { background-color: var(--t-surface-low); }
+
+.t-btn-primary, .t-btn-secondary, .t-btn-outline, .t-btn-danger {
+  border-radius: var(--t-radius);
+  border: var(--t-border-width) solid transparent;
+  transition: filter 120ms ease-out;
+  cursor: pointer;
+}
+.t-btn-primary { background-color: var(--t-primary); color: var(--t-on-primary); }
+.t-btn-secondary { background-color: var(--t-secondary); color: var(--t-on-secondary); }
+.t-btn-outline { border-color: var(--t-border); color: var(--t-primary); background-color: transparent; }
+.t-btn-danger { background-color: var(--t-danger); color: var(--t-on-danger); }
+.t-btn-primary:hover, .t-btn-secondary:hover, .t-btn-danger:hover { filter: brightness(1.1); }
+.t-btn-outline:hover { background-color: rgb(var(--t-primary-rgb) / 0.1); }
+
+.t-input {
+  background-color: var(--t-surface-low);
+  border: var(--t-border-width) solid var(--t-border);
+  border-radius: var(--t-radius);
+  color: var(--t-on-surface);
+}
+.t-input:focus, .t-btn-primary:focus-visible, .t-btn-secondary:focus-visible, .t-btn-outline:focus-visible, .t-btn-danger:focus-visible {
+  outline: none;
+  border-color: var(--t-primary);
+  box-shadow: 0 0 0 2px rgb(var(--t-primary-rgb) / 0.35);
+}
+::selection { background-color: rgb(var(--t-primary-rgb) / 0.35); }
+
+.t-text-primary { color: var(--t-primary); }
+.t-text-secondary { color: var(--t-secondary); }
+.t-text-accent { color: var(--t-accent); }
+.t-text-muted { color: var(--t-on-surface-variant); }
+.t-bg-primary { background-color: var(--t-primary); }
+.t-bg-secondary { background-color: var(--t-secondary); }
+.t-border { border-color: var(--t-border); }

@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/tempest-theme.v1.schema.json",
+  "schemaVersion": 1,
+  "id": "sheogorath",
+  "name": "Elder Scrolls: Sheogorath",
+  "version": "1.0.0",
+  "author": "Tempest",
+  "mode": "dark",
+  "builtIn": true,
+  "colors": {
+    "primary": "#FACC15",
+    "onPrimary": "#1A1400",
+    "secondary": "#C084FC",
+    "onSecondary": "#1B0B2E",
+    "accent": "#2DD4BF",
+    "danger": "#FF5449",
+    "onDanger": "#0B0514",
+    "success": "#34D399",
+    "warning": "#FEC931",
+    "background": "#0A0510",
+    "surfaceLowest": "#0C0613",
+    "surfaceLow": "#0F0718EB",
+    "surface": "#160B22E0",
+    "surfaceHigh": "#251B2F",
+    "surfaceHighest": "#302638",
+    "onSurface": "#EDE9DB",
+    "onSurfaceVariant": "#C6C1BA",
+    "outline": "#938C8D",
+    "border": "#FACC1573"
+  },
+  "shape": {
+    "roundness": 12,
+    "borderWidth": 1
+  },
+  "typography": {
+    "heading": "almendra",
+    "body": "alegreya-sans"
+  },
+  "motif": {
+    "file": "motif.svg",
+    "label": "Mania & Dementia, Wabbajack, Cheese & Madgod Slime",
+    "opacity": 0.65
+  }
+}

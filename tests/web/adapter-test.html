@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>tempest-theme.js tests</title></head>
+<body>
+<pre id="out">running</pre>
+<script src="../../web/tempest-theme.data.js"></script>
+<script src="../../web/tempest-theme.js"></script>
+<script>
+(function () {
+  var results = [], fail = 0;
+  function check(name, cond) { results.push((cond ? "PASS " : "FAIL ") + name); if (!cond) fail++; }
+  var head = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900">';
+  var good = head + '<defs><radialGradient id="g"><stop offset="0" stop-color="#fff"/></radialGradient></defs><g class="tm-spin"><circle cx="1" cy="1" r="2" fill="url(#g)"/></g></svg>';
+
+  var svg = TempestTheme.sanitizeMotif(good, "demo");
+  check("good motif accepted", !!svg);
+  check("ids are prefixed", svg && svg.querySelector("radialGradient").id === "demo--g");
+  check("url refs follow prefix", svg && svg.querySelector("circle").getAttribute("fill") === "url(#demo--g)");
+
+  var bad = {
+    "script": head + "<script>window.PWNED=1<\/script></svg>",
+    "style": head + "<style>*{}</style></svg>",
+    "event": head + '<rect onload="window.PWNED=1"/></svg>',
+    "image": head + '<image href="http://example.invalid/y.png"/></svg>',
+    "use": head + '<use href="#a"/></svg>',
+    "foreignObject": head + "<foreignObject><div xmlns=\"http://www.w3.org/1999/xhtml\"/></foreignObject></svg>",
+    "external url": head + '<rect fill="url(http://x/y#a)"/></svg>',
+    "inline style": head + '<rect style="fill:red"/></svg>',
+    "unknown class": head + '<g class="evil"/></svg>',
+    "xlink": '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 900"><rect xlink:href="#a"/></svg>',
+    "doctype": '<!DOCTYPE svg [<!ENTITY a "aaaa">]>' + head + "<rect/></svg>",
+    "wrong viewBox": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"></svg>',
+    "broken": head + "<rect"
+  };
+  Object.keys(bad).forEach(function (k) { check("rejects " + k, TempestTheme.sanitizeMotif(bad[k], "x") === null); });
+
+  var host = document.createElement("div"), root = document.createElement("div");
+  var res = TempestTheme.apply({ id: "t", mode: "dark",
+      colors: { primary: "url(javascript:alert(1))", surface: "#11223344" },
+      shape: { roundness: 999, borderWidth: 2 }, typography: { heading: "Comic Sans", body: "bungee" },
+      motif: { opacity: 0.5 } },
+    { root: root, motifHost: host, motifSvg: bad.script });
+  check("invalid color falls back to default", root.style.getPropertyValue("--t-primary") === "rgb(0 229 255)");
+  check("valid translucent color applied", root.style.getPropertyValue("--t-surface") === "rgb(17 34 51 / 0.267)");
+  check("roundness out of range falls back", root.style.getPropertyValue("--t-radius") === "8px");
+  check("valid border width applied", root.style.getPropertyValue("--t-border-width") === "2px");
+  check("unknown heading font falls back", root.style.getPropertyValue("--t-font-heading").indexOf("Space Grotesk") !== -1);
+  check("heading-only font refused for body", root.style.getPropertyValue("--t-font-body").indexOf("Ubuntu") !== -1);
+  check("rejected motif leaves host empty", host.childNodes.length === 0);
+  check("problems are reported", res.problems.length >= 2);
+  check("nothing executed", !window.PWNED);
+
+  document.getElementById("out").textContent = results.join("\n") + "\n" + (fail ? "RESULT: " + fail + " FAILED" : "RESULT: ALL PASSED");
+})();
+</script>
+</body>
+</html>

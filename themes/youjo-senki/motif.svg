@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" fill="none">
+  <defs>
+    <radialGradient id="youjoSlimeBody" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.54"></stop>
+      <stop offset="50%" stop-color="#FEC931" stop-opacity="0.34"></stop>
+      <stop offset="100%" stop-color="#7F1D1D" stop-opacity="0.3"></stop>
+    </radialGradient>
+  </defs>
+  <g transform="translate(1035, 220)">
+    <g class="tm-spin" stroke="#FEC931">
+      <circle cx="0" cy="0" r="230" stroke-width="1.8" stroke-opacity="0.65"></circle>
+      <circle cx="0" cy="0" r="200" stroke="#FF5449" stroke-width="7" stroke-dasharray="18 6 4 6" stroke-opacity="0.48"></circle>
+      <rect x="-125" y="-125" width="250" height="250" stroke-width="1.5" stroke-opacity="0.55"></rect>
+      <rect x="-125" y="-125" width="250" height="250" transform="rotate(45)" stroke="#FF5449" stroke-width="1.5" stroke-opacity="0.55"></rect>
+    </g>
+    <g class="tm-spin-ccw" stroke="#FF5449">
+      <circle cx="0" cy="0" r="138" stroke-width="1.6" stroke-opacity="0.7"></circle>
+      <polygon points="0,-120 104,60 -104,60" stroke-width="1.5" stroke-opacity="0.7"></polygon>
+      <polygon points="0,120 -104,-60 104,-60" stroke="#FEC931" stroke-width="1.5" stroke-opacity="0.65"></polygon>
+    </g>
+    <circle cx="0" cy="0" r="32" stroke="#FEC931" stroke-width="2" fill="#FF5449" fill-opacity="0.28"></circle>
+  </g>
+  <g transform="translate(35, 645)">
+    <g class="tm-slime">
+      <ellipse cx="140" cy="204" rx="110" ry="15" fill="#FEC931" fill-opacity="0.16"></ellipse>
+      <path d="M36 146C24 84 82 18 145 18C208 18 266 84 254 146C243 196 196 204 145 204C94 204 47 196 36 146Z" fill="url(#youjoSlimeBody)" stroke="#FEC931" stroke-width="2.4" stroke-opacity="0.85"></path>
+      <!-- Imperial Officer Cap -->
+      <polygon points="94,28 196,28 210,8 80,8" fill="#1F1714" stroke="#FEC931" stroke-width="1.8"></polygon>
+      <rect x="92" y="26" width="106" height="9" rx="2" fill="#0B0514" stroke="#FF5449" stroke-width="1.4"></rect>
+      <polygon points="145,10 151,18 145,25 139,18" fill="#FEC931"></polygon>
+      <!-- Determined Eyes & Type-95 Jewel -->
+      <line x1="94" y1="104" x2="124" y2="112" stroke="#FDE68A" stroke-width="3.6" stroke-linecap="round"></line>
+      <line x1="196" y1="104" x2="166" y2="112" stroke="#FDE68A" stroke-width="3.6" stroke-linecap="round"></line>
+      <circle cx="110" cy="118" r="4.5" fill="#00E5FF"></circle>
+      <circle cx="180" cy="118" r="4.5" fill="#00E5FF"></circle>
+      <polygon points="145,136 155,150 145,164 135,150" fill="#FF5449" fill-opacity="0.85" stroke="#FEC931" stroke-width="1.5"></polygon>
+      <path d="M74 72C86 48 112 34 140 32" stroke="#FDE68A" stroke-width="4.5" stroke-linecap="round" stroke-opacity="0.65"></path>
+    </g>
+  </g>
+</svg>

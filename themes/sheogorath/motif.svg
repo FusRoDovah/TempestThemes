@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" fill="none">
+  <defs>
+    <linearGradient id="sheoSplitSlime" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FACC15" stop-opacity="0.54"></stop>
+      <stop offset="50%" stop-color="#2DD4BF" stop-opacity="0.34"></stop>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.56"></stop>
+    </linearGradient>
+  </defs>
+  <!-- Shivering Isles Giant Mania Mushrooms & Dementia Boughs -->
+  <g stroke-width="1.6" stroke-opacity="0.45">
+    <path d="M120,560 Q110,470 140,415" stroke="#FACC15" fill="none"></path>
+    <ellipse cx="145" cy="408" rx="52" ry="18" fill="#FACC15" fill-opacity="0.18" stroke="#FACC15"></ellipse>
+    <path d="M1160,560 Q1170,475 1135,418" stroke="#C084FC" fill="none"></path>
+    <ellipse cx="1130" cy="412" rx="48" ry="16" fill="#C084FC" fill-opacity="0.18" stroke="#C084FC"></ellipse>
+  </g>
+  <!-- Shivering Isles Mania/Dementia Vortex & Detailed Wabbajack (Top-Right) -->
+  <g transform="translate(1035, 220)">
+    <g class="tm-spin">
+      <circle cx="0" cy="0" r="220" stroke="#FACC15" stroke-width="1.6" stroke-dasharray="24 12" stroke-opacity="0.55"></circle>
+      <circle cx="0" cy="0" r="184" stroke="#C084FC" stroke-width="2" stroke-dasharray="10 14" stroke-opacity="0.6"></circle>
+      <path d="M0,-168 C92,-168 168,-92 168,0" stroke="#2DD4BF" stroke-width="3" stroke-opacity="0.6" fill="none"></path>
+      <path d="M0,168 C-92,168 -168,92 -168,0" stroke="#FACC15" stroke-width="3" stroke-opacity="0.6" fill="none"></path>
+    </g>
+    <!-- Mania Butterflies -->
+    <g class="tm-wings" transform="translate(-140, -90)">
+      <ellipse cx="-8" cy="-4" rx="10" ry="6" fill="#FACC15" fill-opacity="0.6"></ellipse>
+      <ellipse cx="8" cy="-4" rx="10" ry="6" fill="#2DD4BF" fill-opacity="0.6"></ellipse>
+    </g>
+    <g class="tm-wings" transform="translate(145, -75)">
+      <ellipse cx="-8" cy="-4" rx="9" ry="5" fill="#C084FC" fill-opacity="0.6"></ellipse>
+      <ellipse cx="8" cy="-4" rx="9" ry="5" fill="#FACC15" fill-opacity="0.6"></ellipse>
+    </g>
+    <!-- Wabbajack Trifurcated Staff Crest -->
+    <g class="tm-shard" stroke="#FACC15" stroke-width="2.2">
+      <line x1="0" y1="-98" x2="0" y2="122" stroke="#C084FC" stroke-width="4"></line>
+      <circle cx="0" cy="-78" r="24" fill="#C084FC" fill-opacity="0.42"></circle>
+      <circle cx="-8" cy="-82" r="3" fill="#FACC15"></circle><circle cx="8" cy="-82" r="3" fill="#FACC15"></circle>
+      <path d="M-9,-70 Q0,-63 9,-70" stroke="#FACC15" stroke-width="1.8" fill="none"></path>
+      <circle cx="-38" cy="-48" r="15" fill="#FACC15" fill-opacity="0.45"></circle>
+      <circle cx="38" cy="-48" r="15" fill="#2DD4BF" fill-opacity="0.45"></circle>
+    </g>
+  </g>
+  <!-- Floating Golden Cheese Wheel (Bottom-Right) -->
+  <g transform="translate(1055, 715)" class="tm-slime-slow">
+    <ellipse cx="75" cy="118" rx="64" ry="10" fill="#FACC15" fill-opacity="0.2"></ellipse>
+    <polygon points="10,75 110,42 138,85 10,85" fill="#FACC15" fill-opacity="0.6" stroke="#FACC15" stroke-width="2.2" stroke-linejoin="round"></polygon>
+    <polygon points="10,75 138,85 138,116 10,106" fill="#EAB308" fill-opacity="0.5" stroke="#FACC15" stroke-width="2.2" stroke-linejoin="round"></polygon>
+    <circle cx="48" cy="92" r="6" fill="#150B20"></circle>
+    <circle cx="88" cy="98" r="8" fill="#150B20"></circle>
+    <circle cx="116" cy="92" r="4.5" fill="#150B20"></circle>
+  </g>
+  <!-- Sheogorath Madgod Slime (Top Hat, Monocle, Cravat & Mini Wabbajack) -->
+  <g transform="translate(35, 640)">
+    <g class="tm-slime">
+      <ellipse cx="145" cy="206" rx="112" ry="15" fill="#C084FC" fill-opacity="0.24"></ellipse>
+      <path d="M36 146C24 84 82 18 145 18C208 18 266 84 254 146C243 196 196 204 145 204C94 204 47 196 36 146Z" fill="url(#sheoSplitSlime)" stroke="#FACC15" stroke-width="2.4" stroke-opacity="0.88"></path>
+      <!-- Dapper Top Hat with Gold Buckle -->
+      <rect x="86" y="24" width="118" height="10" rx="4" fill="#150B20" stroke="#FACC15" stroke-width="2"></rect>
+      <rect x="106" y="-22" width="78" height="46" rx="4" fill="#1F1035" stroke="#C084FC" stroke-width="2"></rect>
+      <rect x="106" y="10" width="78" height="10" fill="#FACC15" fill-opacity="0.85"></rect>
+      <rect x="139" y="8" width="12" height="14" rx="2" fill="none" stroke="#150B20" stroke-width="2"></rect>
+      <!-- Waistcoat Collar & Cravat -->
+      <polygon points="122,174 145,196 168,174 145,182" fill="#2DD4BF" fill-opacity="0.75" stroke="#FACC15" stroke-width="1.5"></polygon>
+      <!-- Cat-Like Madgod Eyes & Golden Monocle Chain -->
+      <circle cx="112" cy="112" r="14" fill="none" stroke="#FACC15" stroke-width="2.4"></circle>
+      <path d="M98,116 Q88,142 96,166" stroke="#FACC15" stroke-width="1.5" stroke-dasharray="3 3" fill="none"></path>
+      <ellipse cx="112" cy="112" rx="3" ry="8" fill="#FACC15"></ellipse>
+      <ellipse cx="178" cy="112" rx="3" ry="8" fill="#C084FC"></ellipse>
+      <path d="M126 144 Q145 158 164 144" stroke="#FACC15" stroke-width="2.8" stroke-linecap="round" fill="none"></path>
+    </g>
+  </g>
+</svg>

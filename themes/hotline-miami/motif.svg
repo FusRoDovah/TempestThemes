@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" fill="none">
+  <defs>
+    <linearGradient id="hmSunGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEC931"></stop>
+      <stop offset="42%" stop-color="#FF5E3A"></stop>
+      <stop offset="100%" stop-color="#FF1F8F"></stop>
+    </linearGradient>
+    <clipPath id="hmSunSlices">
+      <rect x="-200" y="-200" width="400" height="215"></rect>
+      <rect x="-200" y="25" width="400" height="22"></rect>
+      <rect x="-200" y="57" width="400" height="18"></rect>
+      <rect x="-200" y="85" width="400" height="14"></rect>
+      <rect x="-200" y="109" width="400" height="10"></rect>
+      <rect x="-200" y="129" width="400" height="7"></rect>
+    </clipPath>
+    <radialGradient id="hmRichardSlime" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FEC931" stop-opacity="0.52"></stop>
+      <stop offset="48%" stop-color="#FF1F8F" stop-opacity="0.4"></stop>
+      <stop offset="100%" stop-color="#2B0938" stop-opacity="0.34"></stop>
+    </radialGradient>
+    <radialGradient id="hmBikerSlime" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#C3F5FF" stop-opacity="0.56"></stop>
+      <stop offset="55%" stop-color="#00F5D4" stop-opacity="0.34"></stop>
+      <stop offset="100%" stop-color="#1A0B2E" stop-opacity="0.32"></stop>
+    </radialGradient>
+  </defs>
+  <rect class="tm-scanline" x="0" y="0" width="1280" height="6" fill="#00F5D4" fill-opacity="0.12"></rect>
+  <g transform="translate(640, 424)">
+    <circle class="tm-sun" cx="0" cy="0" r="165" fill="url(#hmSunGrad)" fill-opacity="0.52" clip-path="url(#hmSunSlices)"></circle>
+    <circle cx="0" cy="-24" r="62" stroke="#FEC931" stroke-width="3.2" stroke-opacity="0.45"></circle>
+  </g>
+  <g class="tm-palm" transform="translate(180, 560)">
+    <path d="M0,0 Q-12,-75 -26,-152" stroke="#FF1F8F" stroke-width="2" stroke-opacity="0.75"></path>
+    <path d="M-26,-152 C-58,-166 -82,-150 -96,-132 C-72,-142 -48,-144 -26,-152 Z" fill="#0B0514" stroke="#00F5D4" stroke-width="1.5" stroke-opacity="0.8"></path>
+    <path d="M-26,-152 C4,-172 34,-158 46,-136 C22,-146 -2,-146 -26,-152 Z" fill="#0B0514" stroke="#FF1F8F" stroke-width="1.5" stroke-opacity="0.8"></path>
+  </g>
+  <g class="tm-palm" transform="translate(1100, 560)">
+    <path d="M0,0 Q14,-82 28,-164" stroke="#00F5D4" stroke-width="2" stroke-opacity="0.75"></path>
+    <path d="M28,-164 C-6,-182 -34,-166 -48,-144 C-22,-154 4,-156 28,-164 Z" fill="#0B0514" stroke="#FF1F8F" stroke-width="1.5" stroke-opacity="0.8"></path>
+    <path d="M28,-164 C56,-176 78,-158 88,-138 C66,-148 48,-154 28,-164 Z" fill="#0B0514" stroke="#00F5D4" stroke-width="1.5" stroke-opacity="0.8"></path>
+  </g>
+  <g stroke="#FF1F8F" stroke-width="1.1" stroke-opacity="0.52">
+    <line x1="0" y1="560" x2="1280" y2="560" stroke="#00F5D4" stroke-width="2"></line>
+    <line class="tm-grid-line" x1="0" y1="562" x2="1280" y2="562" stroke="#FF1F8F"></line>
+    <line class="tm-grid-line tm-grid-d2" x1="0" y1="562" x2="1280" y2="562" stroke="#00F5D4"></line>
+    <line class="tm-grid-line tm-grid-d4" x1="0" y1="562" x2="1280" y2="562" stroke="#FF1F8F"></line>
+    <line class="tm-grid-line tm-grid-d6" x1="0" y1="562" x2="1280" y2="562" stroke="#00F5D4"></line>
+    <line class="tm-rail-flow" x1="640" y1="560" x2="460" y2="900" stroke-dasharray="22 10"></line>
+    <line class="tm-rail-flow" x1="640" y1="560" x2="640" y2="900" stroke="#FEC931" stroke-dasharray="18 14" stroke-width="1.6"></line>
+    <line class="tm-rail-flow" x1="640" y1="560" x2="820" y2="900" stroke-dasharray="22 10"></line>
+  </g>
+  <!-- Jacket's 1989 Miami Sports Coupe -->
+  <g transform="translate(640, 750)">
+    <g class="tm-car" stroke-linejoin="round">
+      <ellipse cx="0" cy="44" rx="136" ry="13" fill="#FF1F8F" fill-opacity="0.28"></ellipse>
+      <rect x="-108" y="20" width="28" height="22" rx="3" fill="#0B0514" stroke="#00F5D4" stroke-width="1.3"></rect>
+      <rect x="80" y="20" width="28" height="22" rx="3" fill="#0B0514" stroke="#00F5D4" stroke-width="1.3"></rect>
+      <path d="M-66,-36 L66,-36 L86,-10 L-86,-10 Z" fill="#1F1035" stroke="#00F5D4" stroke-width="1.6"></path>
+      <line x1="-58" y1="-28" x2="58" y2="-28" stroke="#FF1F8F" stroke-width="1.4" stroke-opacity="0.7"></line>
+      <line x1="-66" y1="-20" x2="66" y2="-20" stroke="#FF1F8F" stroke-width="1.4" stroke-opacity="0.7"></line>
+      <path d="M-86,-10 L86,-10 L114,8 L112,24 L-112,24 L-114,8 Z" fill="#E2E8F0" fill-opacity="0.22" stroke="#F8FAFC" stroke-width="1.6"></path>
+      <line x1="-113" y1="6" x2="113" y2="6" stroke="#00F5D4" stroke-width="2" stroke-opacity="0.8"></line>
+      <rect x="-94" y="-14" width="188" height="5" rx="1.5" fill="#0B0514" stroke="#FF1F8F" stroke-width="1.4"></rect>
+      <rect x="-102" y="10" width="54" height="10" rx="1.5" fill="#FF1F8F" fill-opacity="0.85" stroke="#FEC931" stroke-width="0.9"></rect>
+      <rect x="48" y="10" width="54" height="10" rx="1.5" fill="#FF1F8F" fill-opacity="0.85" stroke="#FEC931" stroke-width="0.9"></rect>
+      <rect x="-24" y="9" width="48" height="13" rx="1.5" fill="#FEF08A" stroke="#0B0514" stroke-width="1"></rect>
+      <rect x="-112" y="22" width="224" height="10" rx="3" fill="#0B0514" stroke="#475569" stroke-width="1.2"></rect>
+    </g>
+  </g>
+  <!-- Richard Rooster Mask Slime -->
+  <g transform="translate(35, 645)">
+    <g class="tm-slime">
+      <ellipse cx="145" cy="202" rx="110" ry="15" fill="#FF1F8F" fill-opacity="0.22"></ellipse>
+      <path d="M36 146C24 84 82 18 145 18C208 18 266 84 254 146C243 196 196 204 145 204C94 204 47 196 36 146Z" fill="url(#hmRichardSlime)" stroke="#00F5D4" stroke-width="2.4" stroke-opacity="0.88"></path>
+      <path d="M62 162C88 184 202 184 228 162" stroke="#FEC931" stroke-width="4" stroke-linecap="round" stroke-opacity="0.7"></path>
+      <path d="M126 22 C128 4 140 2 145 16 C150 0 164 4 162 22 C172 10 182 18 172 30 Z" fill="#FF1F8F" fill-opacity="0.85" stroke="#FEC931" stroke-width="1.6"></path>
+      <ellipse cx="116" cy="96" rx="14" ry="10" fill="#0B0514" stroke="#00F5D4" stroke-width="2"></ellipse>
+      <ellipse cx="174" cy="96" rx="14" ry="10" fill="#0B0514" stroke="#00F5D4" stroke-width="2"></ellipse>
+      <circle cx="118" cy="95" r="3.5" fill="#FF1F8F"></circle>
+      <circle cx="172" cy="95" r="3.5" fill="#FF1F8F"></circle>
+      <polygon points="131,110 159,110 145,134" fill="#FEC931" stroke="#0B0514" stroke-width="1.8"></polygon>
+    </g>
+  </g>
+  <!-- Companion Biker Visor Slime -->
+  <g transform="translate(1055, 705)">
+    <g class="tm-slime-slow">
+      <ellipse cx="80" cy="112" rx="56" ry="9" fill="#00F5D4" fill-opacity="0.22"></ellipse>
+      <path d="M26 82C20 48 48 16 80 16C112 16 140 48 134 82C128 106 106 112 80 112C54 112 32 106 26 82Z" fill="url(#hmBikerSlime)" stroke="#FF1F8F" stroke-width="2.2" stroke-opacity="0.85"></path>
+      <path d="M40 54 L120 54 L112 78 L48 78 Z" fill="#0B0514" fill-opacity="0.88" stroke="#00F5D4" stroke-width="2"></path>
+      <line x1="50" y1="62" x2="110" y2="62" stroke="#FF1F8F" stroke-width="2" stroke-opacity="0.85"></line>
+    </g>
+  </g>
+</svg>

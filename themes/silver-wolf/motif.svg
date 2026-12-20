@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" fill="none">
+  <defs>
+    <radialGradient id="swSlimeBody" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#E9D5FF" stop-opacity="0.58"></stop>
+      <stop offset="48%" stop-color="#A78BFA" stop-opacity="0.4"></stop>
+      <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0.38"></stop>
+    </radialGradient>
+    <radialGradient id="swPixelSlime" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#C3F5FF" stop-opacity="0.55"></stop>
+      <stop offset="55%" stop-color="#22D3EE" stop-opacity="0.34"></stop>
+      <stop offset="100%" stop-color="#3B0764" stop-opacity="0.32"></stop>
+    </radialGradient>
+    <linearGradient id="swGlassesLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.92"></stop>
+      <stop offset="55%" stop-color="#22D3EE" stop-opacity="0.78"></stop>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.88"></stop>
+    </linearGradient>
+    <linearGradient id="swGlassesRight" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C4B5FD" stop-opacity="0.85"></stop>
+      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.82"></stop>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0.92"></stop>
+    </linearGradient>
+  </defs>
+  <!-- Aether Editing Glitch Scanline & Pixel Arcade Grid -->
+  <rect class="tm-scanline" x="0" y="0" width="1280" height="5" fill="#22D3EE" fill-opacity="0.18"></rect>
+  <g stroke="#A78BFA" stroke-width="1.2" stroke-opacity="0.35">
+    <line x1="0" y1="570" x2="1280" y2="570" stroke="#22D3EE" stroke-width="1.8" stroke-opacity="0.65"></line>
+    <line class="tm-grid-line" x1="0" y1="572" x2="1280" y2="572" stroke="#A78BFA"></line>
+    <line class="tm-grid-line tm-grid-d3" x1="0" y1="572" x2="1280" y2="572" stroke="#22D3EE"></line>
+    <line class="tm-grid-line tm-grid-d6" x1="0" y1="572" x2="1280" y2="572" stroke="#F472B6"></line>
+  </g>
+  <!-- Floating Pixelated Glitch Blocks & Arcade Controller Icons -->
+  <g fill-opacity="0.45">
+    <rect class="tm-shard" x="140" y="180" width="18" height="18" fill="#22D3EE"></rect>
+    <rect class="tm-shard" x="164" y="198" width="12" height="12" fill="#F472B6"></rect>
+    <rect class="tm-shard" x="480" y="420" width="22" height="10" fill="#A78BFA"></rect>
+    <rect class="tm-shard" x="760" y="450" width="16" height="16" fill="#22D3EE"></rect>
+    <!-- Pixel D-Pad (Mid-Left) -->
+    <g transform="translate(80, 445)" fill="#A78BFA" fill-opacity="0.4" stroke="#22D3EE" stroke-width="1.5">
+      <rect x="20" y="0" width="20" height="60" rx="2"></rect>
+      <rect x="0" y="20" width="60" height="20" rx="2"></rect>
+    </g>
+  </g>
+  <!-- Aether Editing Quantum Target Lock & Pixel Wolf Emblem (Top-Right) -->
+  <g transform="translate(1035, 215)">
+    <circle class="tm-spin" cx="0" cy="0" r="215" stroke="#A78BFA" stroke-width="1.5" stroke-dasharray="18 8 4 8" stroke-opacity="0.58"></circle>
+    <circle class="tm-spin-ccw" cx="0" cy="0" r="170" stroke="#22D3EE" stroke-width="1.6" stroke-dasharray="8 10" stroke-opacity="0.6"></circle>
+    <rect x="-125" y="-125" width="250" height="250" stroke="#F472B6" stroke-width="1.2" stroke-dasharray="12 16" stroke-opacity="0.42"></rect>
+    <!-- Silver Wolf Asymmetric Segmented Cyber-Wing -->
+    <g class="tm-wings" stroke-linejoin="round">
+      <polygon points="-58,12 -198,-68 -164,-10 -82,22" fill="#22D3EE" fill-opacity="0.28" stroke="#22D3EE" stroke-width="1.8"></polygon>
+      <polygon points="-62,24 -216,-24 -176,18 -82,34" fill="#A78BFA" fill-opacity="0.28" stroke="#A78BFA" stroke-width="1.8"></polygon>
+      <polygon points="-58,36 -196,24 -152,54 -76,46" fill="#F472B6" fill-opacity="0.28" stroke="#F472B6" stroke-width="1.8"></polygon>
+      <polygon points="-50,48 -154,66 -116,84 -66,58" fill="#22D3EE" fill-opacity="0.24" stroke="#22D3EE" stroke-width="1.5"></polygon>
+      <rect x="-188" y="-58" width="10" height="10" fill="#F472B6" fill-opacity="0.7"></rect>
+      <rect x="-204" y="-12" width="8" height="8" fill="#22D3EE" fill-opacity="0.7"></rect>
+    </g>
+    <!-- Detailed Punklorde Cyber-Wolf Face -->
+    <g class="tm-shard" stroke-linejoin="round">
+      <!-- Outer Wolf Head Silhouette (Tall Ears, Jagged Cheek Ruffs, Tapered Snout) -->
+      <polygon points="0,-68 -24,-74 -58,-132 -76,-60 -104,-24 -84,-10 -108,16 -72,34 -52,64 -26,86 0,94 26,86 52,64 72,34 108,16 84,-10 104,-24 76,-60 58,-132 24,-74" fill="#1E1B4B" fill-opacity="0.72" stroke="#22D3EE" stroke-width="2.2"></polygon>
+      <!-- Inner Ear Cavities -->
+      <polygon points="-54,-114 -32,-70 -66,-56" fill="#22D3EE" fill-opacity="0.35" stroke="#22D3EE" stroke-width="1.4"></polygon>
+      <polygon points="54,-114 32,-70 66,-56" fill="#F472B6" fill-opacity="0.35" stroke="#F472B6" stroke-width="1.4"></polygon>
+      <!-- Forehead Cyber Crest & Brow Ridges -->
+      <polygon points="0,-62 -16,-36 0,-22 16,-36" fill="#A78BFA" fill-opacity="0.45" stroke="#A78BFA" stroke-width="1.4"></polygon>
+      <polyline points="-72,-32 -44,-22 -14,-8" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round"></polyline>
+      <polyline points="72,-32 44,-22 14,-8" fill="none" stroke="#F472B6" stroke-width="2.2" stroke-linecap="round"></polyline>
+      <!-- Cheek Fur & Cyber Panel Lines -->
+      <polyline points="-86,12 -52,18 -34,42" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-opacity="0.85"></polyline>
+      <polyline points="86,12 52,18 34,42" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-opacity="0.85"></polyline>
+      <!-- Fierce Slanted Wolf Eyes -->
+      <polygon points="-58,-14 -20,-4 -26,10 -52,4" fill="#0D0A1A" stroke="#22D3EE" stroke-width="1.8"></polygon>
+      <polygon points="-44,-9 -28,-4 -31,5 -42,2" fill="#22D3EE"></polygon>
+      <polygon points="58,-14 20,-4 26,10 52,4" fill="#0D0A1A" stroke="#F472B6" stroke-width="1.8"></polygon>
+      <polygon points="44,-9 28,-4 31,5 42,2" fill="#F472B6"></polygon>
+      <!-- Sculpted Snout Bridge & Muzzle -->
+      <polygon points="-14,-8 14,-8 18,44 0,60 -18,44" fill="#A78BFA" fill-opacity="0.24" stroke="#A78BFA" stroke-width="1.6"></polygon>
+      <line x1="0" y1="-22" x2="0" y2="38" stroke="#22D3EE" stroke-width="1.3" stroke-opacity="0.7"></line>
+      <!-- Canine Nose & Snarl/Fang Line -->
+      <polygon points="-13,38 13,38 8,50 0,55 -8,50" fill="#F472B6" stroke="#0D0A1A" stroke-width="1.5"></polygon>
+      <polyline points="-22,68 -11,64 0,69 11,64 22,68" fill="none" stroke="#E9D5FF" stroke-width="1.8" stroke-linecap="round"></polyline>
+      <polygon points="-14,66 -10,75 -6,66" fill="#E9D5FF"></polygon>
+      <polygon points="6,66 10,75 14,66" fill="#E9D5FF"></polygon>
+      <!-- LVL 999 Cyber Tag -->
+      <rect x="-48" y="102" width="96" height="24" rx="4" fill="#0D0A1A" stroke="#22D3EE" stroke-width="1.6"></rect>
+      <text x="0" y="119" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="13" font-weight="bold" stroke="none">LVL 999</text>
+    </g>
+  </g>
+  <!-- Silver Wolf Gamer Slime (Cyber Wing, Headset, Round Cyber Glasses & Handheld Console) -->
+  <g transform="translate(35, 640)">
+    <g class="tm-slime">
+      <ellipse cx="145" cy="206" rx="115" ry="15" fill="#A78BFA" fill-opacity="0.24"></ellipse>
+      <!-- Asymmetric Holographic Cyber-Wing (Left/Back) -->
+      <g class="tm-wings" stroke-linejoin="round">
+        <polygon points="44,114 -32,38 -14,82 34,126" fill="#22D3EE" fill-opacity="0.34" stroke="#22D3EE" stroke-width="1.8"></polygon>
+        <polygon points="38,128 -40,86 -16,120 34,142" fill="#A78BFA" fill-opacity="0.34" stroke="#A78BFA" stroke-width="1.8"></polygon>
+        <polygon points="36,144 -26,132 -2,154 38,158" fill="#F472B6" fill-opacity="0.34" stroke="#F472B6" stroke-width="1.8"></polygon>
+        <rect x="-28" y="44" width="8" height="8" fill="#F472B6" fill-opacity="0.8"></rect>
+      </g>
+      <!-- Floating Pixel Handheld Console -->
+      <g transform="translate(228, 108) rotate(-12)">
+        <rect x="0" y="0" width="46" height="72" rx="6" fill="#1E1B4B" stroke="#22D3EE" stroke-width="2"></rect>
+        <rect x="6" y="8" width="34" height="28" rx="2" fill="#0D0A1A" stroke="#F472B6" stroke-width="1.4"></rect>
+        <circle cx="14" cy="52" r="4" fill="#22D3EE"></circle>
+        <circle cx="32" cy="48" r="3" fill="#F472B6"></circle>
+        <circle cx="36" cy="56" r="3" fill="#A78BFA"></circle>
+      </g>
+      <!-- Gaming Headset Arch & Glowing Earcups -->
+      <path d="M46,120 C38,38 90,2 145,2 C200,2 252,38 244,120" stroke="#22D3EE" stroke-width="6" fill="none"></path>
+      <rect x="24" y="102" width="22" height="42" rx="8" fill="#1E1B4B" stroke="#F472B6" stroke-width="2.2"></rect>
+      <rect x="244" y="102" width="22" height="42" rx="8" fill="#1E1B4B" stroke="#22D3EE" stroke-width="2.2"></rect>
+      <!-- Jelly Body -->
+      <path d="M36 146C24 84 82 18 145 18C208 18 266 84 254 146C243 196 196 204 145 204C94 204 47 196 36 146Z" fill="url(#swSlimeBody)" stroke="#A78BFA" stroke-width="2.4" stroke-opacity="0.9"></path>
+      <!-- Silver Wolf Iconic Winged Cyber-Shades -->
+      <g stroke-linejoin="round">
+        <!-- Left Wing (Cyan-Blue) -->
+        <polygon points="24,16 116,46 120,56 145,58 145,74 132,74 128,80 86,88 98,69 89,66 93,60 80,60" fill="url(#swGlassesLeft)" stroke="#22D3EE" stroke-width="2"></polygon>
+        <polyline points="38,23 110,49 145,60" fill="none" stroke="#E0F2FE" stroke-width="1.6" stroke-opacity="0.75" stroke-linecap="round"></polyline>
+        <!-- Right Wing (Violet-Pink) -->
+        <polygon points="266,16 174,46 170,56 145,58 145,74 158,74 162,80 204,88 192,69 201,66 197,60 210,60" fill="url(#swGlassesRight)" stroke="#F472B6" stroke-width="2"></polygon>
+        <polyline points="252,23 180,49 145,60" fill="none" stroke="#FCE7F3" stroke-width="1.6" stroke-opacity="0.75" stroke-linecap="round"></polyline>
+        <!-- 4-Pointed Cyber Star Glint on Right Lens -->
+        <polygon points="178,44 181,59 196,62 181,65 178,80 175,65 160,62 175,59" fill="#FFFFFF" fill-opacity="0.9" stroke="#22D3EE" stroke-width="0.9"></polygon>
+      </g>
+      <!-- Gamer Eyes & Smug Bubblegum Smirk -->
+      <circle cx="110" cy="116" r="8" fill="#22D3EE"></circle>
+      <circle cx="180" cy="116" r="8" fill="#A78BFA"></circle>
+      <circle cx="112" cy="114" r="3" fill="#FFFFFF"></circle>
+      <circle cx="182" cy="114" r="3" fill="#FFFFFF"></circle>
+      <path d="M132 142 Q145 149 158 142" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" fill="none"></path>
+      <circle cx="160" cy="144" r="7" fill="#F472B6" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="1.2"></circle>
+    </g>
+  </g>
+  <!-- Companion Pixel Glitch Mini Slime (Bottom-Right) -->
+  <g transform="translate(1055, 705)">
+    <g class="tm-slime-slow">
+      <ellipse cx="80" cy="112" rx="56" ry="9" fill="#22D3EE" fill-opacity="0.22"></ellipse>
+      <!-- Stepped Pixel Glitch Silhouette -->
+      <path d="M26 82C20 48 48 16 80 16C112 16 140 48 134 82C128 106 106 112 80 112C54 112 32 106 26 82Z" fill="url(#swPixelSlime)" stroke="#22D3EE" stroke-width="2.2"></path>
+      <rect x="52" y="56" width="14" height="14" fill="#F472B6"></rect>
+      <rect x="94" y="56" width="14" height="14" fill="#22D3EE"></rect>
+      <rect x="44" y="34" width="10" height="6" fill="#FFFFFF" fill-opacity="0.65"></rect>
+    </g>
+  </g>
+</svg>

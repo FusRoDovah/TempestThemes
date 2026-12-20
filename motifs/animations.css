@@ -1,0 +1,76 @@
+/* Tempest motif animation library. A motif may only use these classes
+   (see schema/motif-allowlist.json). Extracted from the Stitch reference pages. */
+@keyframes tmSpinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes tmSpinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes tmShardFloat {
+  0%, 100% { transform: translateY(0px) scale(0.95); opacity: 0.45; }
+  50% { transform: translateY(-16px) scale(1.08); opacity: 0.9; }
+}
+@keyframes tmWingPulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.55; }
+  50% { transform: scale(1.04) rotate(2deg); opacity: 0.9; }
+}
+@keyframes tmSunPulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.03); opacity: 1; }
+}
+@keyframes tmGridScroll {
+  0% { transform: translateY(0px); opacity: 0.08; stroke-width: 0.8; }
+  25% { opacity: 0.65; }
+  85% { opacity: 0.85; stroke-width: 2.2; }
+  100% { transform: translateY(345px); opacity: 0; stroke-width: 2.6; }
+}
+@keyframes tmRailFlow {
+  from { stroke-dashoffset: 64; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes tmPalmSway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(2deg); }
+}
+@keyframes tmNeonFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 0.92; }
+  20%, 24%, 55% { opacity: 0.42; }
+}
+@keyframes tmScanline {
+  0% { transform: translateY(-20px); }
+  100% { transform: translateY(900px); }
+}
+@keyframes tmCarDrive {
+  0%, 100% { transform: translate(0px, 0px); }
+  50% { transform: translate(0px, -2px); }
+}
+@keyframes tmTrailFlicker {
+  0%, 100% { opacity: 0.72; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.08); }
+}
+@keyframes tmSlimeBounce {
+  0%, 100% { transform: translateY(0px) scaleX(1) scaleY(1); }
+  45% { transform: translateY(-9px) scaleX(0.96) scaleY(1.05); }
+  75% { transform: translateY(2px) scaleX(1.04) scaleY(0.95); }
+}
+.tm-spin { animation: tmSpinCW 30s linear infinite; transform-box: fill-box; transform-origin: center; }
+.tm-spin-ccw { animation: tmSpinCCW 20s linear infinite; transform-box: fill-box; transform-origin: center; }
+.tm-shard { animation: tmShardFloat 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.tm-wings { animation: tmWingPulse 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.tm-sun { animation: tmSunPulse 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.tm-grid-line { animation: tmGridScroll 2.4s cubic-bezier(0.5, 0.02, 0.85, 0.3) infinite; }
+.tm-grid-d1 { animation-delay: -0.3s; }
+.tm-grid-d2 { animation-delay: -0.6s; }
+.tm-grid-d3 { animation-delay: -0.9s; }
+.tm-grid-d4 { animation-delay: -1.2s; }
+.tm-grid-d5 { animation-delay: -1.5s; }
+.tm-grid-d6 { animation-delay: -1.8s; }
+.tm-grid-d7 { animation-delay: -2.1s; }
+.tm-rail-flow { animation: tmRailFlow 0.7s linear infinite; }
+.tm-palm { animation: tmPalmSway 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+.tm-neon { animation: tmNeonFlicker 6s infinite; }
+.tm-scanline { animation: tmScanline 7s linear infinite; }
+.tm-car { animation: tmCarDrive 0.9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.tm-trails { animation: tmTrailFlicker 0.25s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+.tm-slime { animation: tmSlimeBounce 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+.tm-slime-slow { animation: tmSlimeBounce 5.2s ease-in-out infinite; animation-delay: -1.6s; transform-box: fill-box; transform-origin: center bottom; }
+.bg-paused * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .tm-spin, .tm-spin-ccw, .tm-shard, .tm-wings, .tm-sun, .tm-grid-line, .tm-rail-flow, .tm-palm, .tm-neon, .tm-scanline, .tm-car, .tm-trails, .tm-slime, .tm-slime-slow { animation: none !important; }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/tempest-theme.v1.schema.json",
+  "schemaVersion": 1,
+  "id": "silver-wolf",
+  "name": "Silver Wolf // LVL 999",
+  "version": "1.0.0",
+  "author": "Tempest",
+  "mode": "dark",
+  "builtIn": true,
+  "colors": {
+    "primary": "#A78BFA",
+    "onPrimary": "#0D081D",
+    "secondary": "#22D3EE",
+    "onSecondary": "#041A20",
+    "accent": "#F472B6",
+    "danger": "#FF5449",
+    "onDanger": "#0B0514",
+    "success": "#34D399",
+    "warning": "#FEC931",
+    "background": "#06050D",
+    "surfaceLowest": "#080610",
+    "surfaceLow": "#0A0714EB",
+    "surface": "#0F0B1CE0",
+    "surfaceHigh": "#1E1A2B",
+    "surfaceHighest": "#292535",
+    "onSurface": "#E6E4ED",
+    "onSurfaceVariant": "#BFBDC7",
+    "outline": "#8C8995",
+    "border": "#A78BFA7A"
+  },
+  "shape": {
+    "roundness": 0,
+    "borderWidth": 2
+  },
+  "typography": {
+    "heading": "pixelify-sans",
+    "body": "inter"
+  },
+  "motif": {
+    "file": "motif.svg",
+    "label": "Punklorde Aether Editing, Pixel Hud & Gamer Slimes",
+    "opacity": 0.65
+  }
+}

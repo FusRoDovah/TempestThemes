@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" fill="none">
+  <defs>
+    <radialGradient id="tensuraRimuruBody" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#C3F5FF" stop-opacity="0.58"></stop>
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.34"></stop>
+      <stop offset="100%" stop-color="#004D66" stop-opacity="0.28"></stop>
+    </radialGradient>
+    <radialGradient id="tensuraVeldoraBody" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#F3E8FF" stop-opacity="0.52"></stop>
+      <stop offset="50%" stop-color="#C084FC" stop-opacity="0.34"></stop>
+      <stop offset="100%" stop-color="#3B0764" stop-opacity="0.28"></stop>
+    </radialGradient>
+  </defs>
+  <path d="M220 140 Q520 50 780 180 T1180 420" stroke="#C084FC" stroke-width="1.5" stroke-dasharray="10 6" stroke-opacity="0.4"></path>
+  <g transform="translate(1050, 210)">
+    <g class="tm-spin" stroke="#00E5FF" stroke-width="1.4">
+      <circle cx="0" cy="0" r="220" stroke-dasharray="12 8" stroke-opacity="0.55"></circle>
+      <rect x="-145" y="-145" width="290" height="290" stroke="#C084FC" stroke-opacity="0.45"></rect>
+      <rect x="-145" y="-145" width="290" height="290" transform="rotate(45)" stroke="#FEC931" stroke-opacity="0.55"></rect>
+      <circle cx="0" cy="-220" r="6" fill="#FEC931"></circle>
+      <circle cx="220" cy="0" r="6" fill="#C084FC"></circle>
+      <circle cx="0" cy="220" r="6" fill="#00E5FF"></circle>
+      <circle cx="-220" cy="0" r="6" fill="#FEC931"></circle>
+    </g>
+  </g>
+  <g transform="translate(35, 638)">
+    <g class="tm-slime">
+      <ellipse cx="140" cy="212" rx="112" ry="16" fill="#00E5FF" fill-opacity="0.16"></ellipse>
+      <polygon points="104,24 116,-4 130,14 140,-10 150,14 164,-4 176,24" fill="#FEC931" fill-opacity="0.45" stroke="#FEC931" stroke-width="2.2" stroke-linejoin="round"></polygon>
+      <circle cx="140" cy="13" r="3.5" fill="#FF5449"></circle>
+      <circle cx="118" cy="15" r="2.5" fill="#00E5FF"></circle>
+      <circle cx="162" cy="15" r="2.5" fill="#00E5FF"></circle>
+      <path d="M34 150C22 92 78 26 140 26C202 26 258 92 246 150C236 196 196 208 140 208C84 208 44 196 34 150Z" fill="url(#tensuraRimuruBody)" stroke="#00E5FF" stroke-width="2.4" stroke-opacity="0.85"></path>
+      <path d="M54 170C74 194 206 194 226 170" stroke="#C3F5FF" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"></path>
+      <path d="M68 78C80 54 106 40 132 38" stroke="#C3F5FF" stroke-width="5" stroke-linecap="round" stroke-opacity="0.72"></path>
+      <circle cx="58" cy="94" r="4.5" fill="#C3F5FF" fill-opacity="0.75"></circle>
+      <path d="M94 122C102 110 116 110 124 122" stroke="#C3F5FF" stroke-width="3.8" stroke-linecap="round"></path>
+      <path d="M156 122C164 110 178 110 186 122" stroke="#C3F5FF" stroke-width="3.8" stroke-linecap="round"></path>
+      <ellipse cx="82" cy="136" rx="10" ry="5" fill="#C084FC" fill-opacity="0.38"></ellipse>
+      <ellipse cx="198" cy="136" rx="10" ry="5" fill="#C084FC" fill-opacity="0.38"></ellipse>
+    </g>
+  </g>
+  <g transform="translate(1000, 685)">
+    <g class="tm-slime-slow">
+      <ellipse cx="114" cy="156" rx="82" ry="12" fill="#C084FC" fill-opacity="0.18"></ellipse>
+      <polyline points="26,90 42,74 34,62 52,48" stroke="#FEC931" stroke-width="1.8" stroke-opacity="0.65" stroke-linecap="round" stroke-linejoin="round"></polyline>
+      <polyline points="202,94 188,76 196,64 178,48" stroke="#FEC931" stroke-width="1.8" stroke-opacity="0.65" stroke-linecap="round" stroke-linejoin="round"></polyline>
+      <path d="M40 116C32 76 66 36 114 36C162 36 196 76 188 116C180 144 150 152 114 152C78 152 48 144 40 116Z" fill="url(#tensuraVeldoraBody)" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.85"></path>
+      <path d="M64 66C74 50 94 42 112 42" stroke="#F3E8FF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.65"></path>
+      <path d="M84 96C90 88 100 88 106 96" stroke="#F3E8FF" stroke-width="3.2" stroke-linecap="round"></path>
+      <path d="M122 96C128 88 138 88 144 96" stroke="#F3E8FF" stroke-width="3.2" stroke-linecap="round"></path>
+    </g>
+  </g>
+</svg>
