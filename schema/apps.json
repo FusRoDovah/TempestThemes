@@ -6,6 +6,6 @@
     { "id": "tempestdl",     "name": "TempestDL",     "capabilities": [] },
     { "id": "tempestread",   "name": "TempestRead",   "capabilities": [] },
     { "id": "tempestedit",   "name": "TempestEdit",   "capabilities": [] },
-    { "id": "tempestwatch",  "name": "TempestWatch",  "capabilities": [] }
+    { "id": "tempestwatch",  "name": "TempestWatch",  "capabilities": ["colors", "typography", "motif", "motif-animation", "transparency"] }
   ]
 }
