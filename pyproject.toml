@@ -7,6 +7,8 @@ name = "tempest-themes"
 version = "0.2.0"
 description = "Shared theme system for every Tempest application: built-in themes, fonts, schema, validation and the web adapter."
 readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = []
 

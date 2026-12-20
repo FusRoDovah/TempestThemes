@@ -120,6 +120,10 @@ Open `tests/web/adapter-test.html` in a browser to run the web adapter tests.
 - [ ] Qt adapter for TempestPlayer
 - [ ] Light-mode themes (the schema supports them; none are built in yet)
 
+## License
+
+TempestThemes is free software under the [GNU General Public License, version 3](LICENSE): the code, schemas, theme files and background art.
+
 ## Font licenses
 
 All bundled fonts are under the SIL Open Font License 1.1, except Ubuntu (Ubuntu Font Licence 1.0).
