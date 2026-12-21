@@ -98,8 +98,9 @@ The adapter sets CSS variables such as `--t-primary`, `--t-surface`, `--t-on-sur
 
 ### TempestPlayer (C++ / Qt)
 
-Planned: a small Qt loader in `qt/` that reads the same `theme.json` and exposes it to QML.
-Player will pin the same release tag through CMake `FetchContent`.
+Player reads the same theme folder with its own small Qt loader (`Infrastructure/Themes` in the
+Player repo) and pins a release tag of this repo through CMake `FetchContent`; the themes and fonts
+of that tag are built into the program as Qt resources. It uses colors, fonts and roundness.
 
 ## Development
 
@@ -117,7 +118,7 @@ Open `tests/web/adapter-test.html` in a browser to run the web adapter tests.
 
 - [x] Schema v1, 12 built-in themes, bundled fonts, web adapter, validation, gallery, tests
 - [x] Shared theme folder (`%APPDATA%\Tempest\`) and `theme-config.json`: global, individual and global-with-overrides modes, last-good fallback, import/export, live change watcher, compatibility report
-- [ ] Qt adapter for TempestPlayer
+- [x] TempestPlayer support (Qt loader in the Player repo)
 - [ ] Light-mode themes (the schema supports them; none are built in yet)
 
 ## License
