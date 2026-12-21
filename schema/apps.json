@@ -2,7 +2,7 @@
   "note": "Every known Tempest application. Apps not listed here can still use the theme system with their own id.",
   "apps": [
     { "id": "tempesthome",   "name": "TempestHome",   "capabilities": ["colors", "shape", "typography", "motif", "motif-animation", "transparency"] },
-    { "id": "tempestplayer", "name": "TempestPlayer", "capabilities": ["colors", "typography"] },
+    { "id": "tempestplayer", "name": "TempestPlayer", "capabilities": ["colors", "typography", "motif", "motif-animation", "transparency"] },
     { "id": "tempestdl",     "name": "TempestDL",     "capabilities": ["colors", "typography", "motif", "motif-animation", "transparency"] },
     { "id": "tempestread",   "name": "TempestRead",   "capabilities": [] },
     { "id": "tempestedit",   "name": "TempestEdit",   "capabilities": ["colors", "typography", "motif", "motif-animation", "transparency"] },

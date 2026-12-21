@@ -8,4 +8,4 @@ from .validate import SCHEMA_VERSION, Theme, ThemeError, accessibility_report, l
 __all__ = ["FEATURES", "MODES", "SCHEMA_VERSION", "ConfigWatcher", "Resolved", "StoreError", "Theme",
            "ThemeError", "ThemeStore", "accessibility_report", "assigned_theme_id", "compatibility",
            "data_dir", "features_of", "known_apps", "load_theme", "store_dir", "validate_theme"]
-__version__ = "0.2.5"
+__version__ = "0.2.6"
