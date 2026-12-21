@@ -3,9 +3,9 @@
   "apps": [
     { "id": "tempesthome",   "name": "TempestHome",   "capabilities": ["colors", "shape", "typography", "motif", "motif-animation", "transparency"] },
     { "id": "tempestplayer", "name": "TempestPlayer", "capabilities": [] },
-    { "id": "tempestdl",     "name": "TempestDL",     "capabilities": [] },
+    { "id": "tempestdl",     "name": "TempestDL",     "capabilities": ["colors", "typography"] },
     { "id": "tempestread",   "name": "TempestRead",   "capabilities": [] },
-    { "id": "tempestedit",   "name": "TempestEdit",   "capabilities": [] },
+    { "id": "tempestedit",   "name": "TempestEdit",   "capabilities": ["colors", "typography"] },
     { "id": "tempestwatch",  "name": "TempestWatch",  "capabilities": ["colors", "typography", "motif", "motif-animation", "transparency"] }
   ]
 }

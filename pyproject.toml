@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tempest-themes"
-version = "0.2.1"
+version = "0.2.2"
 description = "Shared theme system for every Tempest application: built-in themes, fonts, schema, validation and the web adapter."
 readme = "README.md"
 license = "GPL-3.0-only"
