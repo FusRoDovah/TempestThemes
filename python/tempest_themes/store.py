@@ -3,6 +3,7 @@
 Layout (Windows: %APPDATA%\\Tempest, elsewhere ~/.config/tempest; override with TEMPEST_DIR):
 
     themes/<id>/theme.json + motif.svg   built-in copies, custom and imported themes
+    history/<id>/<stamp>.tempest-theme   earlier saved versions of custom themes (newest 20)
     theme-config.json                    mode, global theme, per-app settings
     last-good/<app>/theme.json + motif.svg   each app's last theme that loaded correctly
 
@@ -35,6 +36,8 @@ MODES = ("global-with-overrides", "global", "individual")
 DEFAULT_MODE = "global-with-overrides"
 DEFAULT_THEME = "default"
 MAX_IMPORT_BYTES = 512 * 1024
+HISTORY_KEEP = 20
+_STAMP = re.compile(r"^\d{8}T\d{12}Z$")
 _ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 _APP_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 
@@ -414,6 +417,128 @@ class ThemeStore:
             os.replace(tmp, dest)
         return load_theme(dest)
 
+    # saving (theme editors) -----------------------------------------------------------------
+    @property
+    def history_dir(self) -> Path:
+        return self.root / "history"
+
+    def new_theme_id(self, name: str) -> str:
+        """A free id made from a theme name, for a theme that does not exist yet."""
+        slug = re.sub(r"[^a-z0-9]+", "-", str(name).lower()).strip("-")[:56] or "theme"
+        return self._free_id(slug)
+
+    def save_theme(self, data: dict, motif_svg: str | None = None) -> Theme:
+        """Write a custom theme: a new one, or a new version of the custom theme with the same id.
+
+        Built-in themes are never changed; save a copy with another id instead. The theme is
+        validated (and its motif checked against the allowlist) before anything is written,
+        then swapped in whole, so other apps never see half a theme. The replaced version is
+        kept in history/<id>/.
+        """
+        if not isinstance(data, dict):
+            raise ThemeError("theme must be a JSON object")
+        data = dict(data)
+        data.pop("$schema", None)
+        data.pop("motifSvg", None)
+        data["builtIn"] = False
+        validate_theme(data)
+        if data.get("motif"):
+            if not isinstance(motif_svg, str):
+                raise ThemeError("theme names a motif but none was given")
+            if len(motif_svg.encode("utf-8")) > MAX_IMPORT_BYTES:
+                raise ThemeError("motif is larger than allowed")
+            try:
+                check_motif(motif_svg, load_allowlist(str(data_dir() / "schema" / "motif-allowlist.json")))
+            except MotifError as exc:
+                raise ThemeError(str(exc)) from exc
+        theme_id = data["id"]
+        if (bundled_themes_dir() / theme_id).exists():
+            raise ThemeError("built-in themes cannot be changed; save a copy under another name")
+
+        with _lock(self.root):
+            self.themes_dir.mkdir(parents=True, exist_ok=True)
+            dest = self.themes_dir / theme_id
+            if dest.exists():
+                try:
+                    current = json.loads((dest / "theme.json").read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    current = None
+                if isinstance(current, dict) and current.get("builtIn"):
+                    raise ThemeError("built-in themes cannot be changed; save a copy under another name")
+            tmp = self.themes_dir / f".tmp-{theme_id}"
+            shutil.rmtree(tmp, ignore_errors=True)
+            tmp.mkdir(parents=True)
+            (tmp / "theme.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            if data.get("motif"):
+                (tmp / "motif.svg").write_text(motif_svg, encoding="utf-8")
+            try:
+                load_theme_as(tmp, theme_id)
+            except ThemeError:
+                shutil.rmtree(tmp, ignore_errors=True)
+                raise
+            if dest.exists():
+                self._keep_version(dest)
+                old = self.themes_dir / f".old-{theme_id}"
+                shutil.rmtree(old, ignore_errors=True)
+                os.replace(dest, old)
+                os.replace(tmp, dest)
+                shutil.rmtree(old, ignore_errors=True)
+            else:
+                os.replace(tmp, dest)
+        return load_theme(dest)
+
+    def _keep_version(self, folder: Path) -> None:
+        try:
+            theme = load_theme(folder)
+        except (ThemeError, OSError, ValueError):
+            return  # a broken version is not worth keeping
+        data = dict(theme.data)
+        data.pop("builtIn", None)
+        data.pop("$schema", None)
+        if data.get("motif"):
+            data["motifSvg"] = (folder / "motif.svg").read_text(encoding="utf-8")
+        target = self.history_dir / theme.id
+        target.mkdir(parents=True, exist_ok=True)
+        now = datetime.now(timezone.utc)
+        stamp = now.strftime("%Y%m%dT%H%M%S") + f"{now.microsecond:06d}Z"
+        payload = {"tempestThemeFile": 1, "savedAt": now.isoformat(timespec="seconds").replace("+00:00", "Z"), "theme": data}
+        _atomic_write(target / f"{stamp}.tempest-theme", json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
+        for old in sorted(target.glob("*.tempest-theme"))[:-HISTORY_KEEP]:
+            old.unlink(missing_ok=True)
+
+    def theme_history(self, theme_id: str) -> list[dict]:
+        """Earlier saved versions of a custom theme, newest first."""
+        if not _ID.match(theme_id):
+            raise ValueError("invalid theme id")
+        folder = self.history_dir / theme_id
+        out = []
+        for file in sorted(folder.glob("*.tempest-theme"), reverse=True) if folder.is_dir() else []:
+            try:
+                payload = json.loads(file.read_text(encoding="utf-8"))
+                theme = payload["theme"]
+                out.append({"version": file.stem, "savedAt": payload.get("savedAt"), "name": theme.get("name"),
+                            "themeVersion": theme.get("version")})
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+        return out
+
+    def read_version(self, theme_id: str, version: str) -> tuple[dict, str | None]:
+        """An earlier saved version, checked like an import: (theme data, motif SVG text or None)."""
+        if not _ID.match(theme_id) or not isinstance(version, str) or not _STAMP.match(version):
+            raise ValueError("invalid theme version")
+        file = self.history_dir / theme_id / f"{version}.tempest-theme"
+        try:
+            payload = json.loads(file.read_text(encoding="utf-8"))
+            data = dict(payload["theme"])
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise ThemeError("this saved version cannot be read") from exc
+        motif_svg = data.pop("motifSvg", None)
+        data["builtIn"] = False
+        validate_theme(data)
+        if data["id"] != theme_id:
+            raise ThemeError("this saved version belongs to another theme")
+        return data, motif_svg
+
     def _free_id(self, wanted: str) -> str:
         """Imported themes never replace an existing theme: add -2, -3... instead."""
         if not (self.themes_dir / wanted).exists() and not (bundled_themes_dir() / wanted).exists():
@@ -432,6 +557,7 @@ class ThemeStore:
             raise ValueError("built-in themes cannot be deleted")
         with _lock(self.root):
             shutil.rmtree(folder)
+            shutil.rmtree(self.history_dir / theme_id, ignore_errors=True)
 
 
 def load_theme_as(folder: Path, theme_id: str) -> Theme:

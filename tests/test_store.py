@@ -265,3 +265,63 @@ class Compatibility(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Saving(StoreTest):
+    """Theme editors (TempestHome's Theme Creator) save custom themes through save_theme()."""
+
+    def setUp(self):
+        super().setUp()
+        self.home.ensure()
+        base = load_theme(self.tmp / "themes" / "default")
+        self.data = dict(base.data)
+        self.motif = (base.folder / "motif.svg").read_text(encoding="utf-8")
+
+    def test_new_theme_gets_a_free_id_and_is_valid_everywhere(self):
+        self.data["id"] = self.home.new_theme_id("Default")  # taken by the built-in
+        self.assertEqual(self.data["id"], "default-2")
+        self.data["name"] = "My Default"
+        saved = self.home.save_theme(self.data, self.motif)
+        self.assertFalse(saved.data["builtIn"])
+        self.assertIn("default-2", [t.id for t in self.dl.list_themes()])
+        self.dl.set_global("default-2")
+        self.assertEqual(self.dl.resolve().theme.id, "default-2")
+        self.assertEqual(self.home.new_theme_id("Ünïcode Name!"), "n-code-name")
+
+    def test_builtin_themes_are_never_changed(self):
+        self.data["colors"] = dict(self.data["colors"], primary="#FF0000")
+        with self.assertRaises(ThemeError):
+            self.home.save_theme(self.data, self.motif)
+        self.assertEqual(load_theme(self.tmp / "themes" / "default").data["colors"]["primary"], "#00E5FF")
+
+    def test_saving_again_keeps_history_and_versions_can_be_read(self):
+        self.data.update(id="mine", name="Mine")
+        self.home.save_theme(self.data, self.motif)
+        self.assertEqual(self.home.theme_history("mine"), [])
+        second = dict(self.data, name="Mine 2", colors=dict(self.data["colors"], primary="#123456"))
+        second.pop("motif")
+        self.home.save_theme(second)
+        self.assertFalse((self.tmp / "themes" / "mine" / "motif.svg").exists())
+        history = self.home.theme_history("mine")
+        self.assertEqual([h["name"] for h in history], ["Mine"])
+        data, motif = self.home.read_version("mine", history[0]["version"])
+        self.assertEqual(data["colors"]["primary"], "#00E5FF")
+        self.assertEqual(motif, self.motif)
+        self.home.save_theme(data, motif)   # restoring is saving an old version again
+        self.assertEqual(load_theme(self.tmp / "themes" / "mine").data["name"], "Mine")
+        self.assertEqual(len(self.home.theme_history("mine")), 2)
+        with self.assertRaises(ValueError):
+            self.home.read_version("mine", "../../theme-config")
+        self.home.delete_theme("mine")
+        self.assertEqual(self.home.theme_history("mine"), [])
+
+    def test_invalid_themes_and_motifs_are_refused_before_writing(self):
+        bad = dict(self.data, id="bad", name="Bad", colors=dict(self.data["colors"], primary="red"))
+        with self.assertRaises(ThemeError):
+            self.home.save_theme(bad, self.motif)
+        evil = dict(self.data, id="evil", name="Evil")
+        with self.assertRaises(ThemeError):
+            self.home.save_theme(evil, '<svg xmlns="http://www.w3.org/2000/svg"><script>x</script></svg>')
+        with self.assertRaises(ThemeError):
+            self.home.save_theme(dict(self.data, id="nomotif", name="No motif"))   # names a motif, none given
+        self.assertFalse(any((self.tmp / "themes" / n).exists() for n in ("bad", "evil", "nomotif")))

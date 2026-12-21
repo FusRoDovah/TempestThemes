@@ -65,6 +65,17 @@ Precedence: an app's own override, then the global theme, then the app default (
 last good theme, then the bundled copy. Imported themes are checked like built-in ones and
 never replace an existing theme (they get `-2`, `-3`, … ids). Built-in themes cannot be deleted.
 
+Theme editors save custom themes with `save_theme`. It validates everything first and swaps the
+theme in whole, so other apps never read half a theme. Built-in themes are never changed.
+
+```python
+data["id"] = store.new_theme_id("My theme")     # a free id for a new theme
+store.save_theme(data, motif_svg)                # new theme, or a new version of a custom one
+store.theme_history("my-theme")                  # earlier saved versions (the newest 20)
+old, svg = store.read_version("my-theme", version)
+store.save_theme(old, svg)                       # restoring is saving an old version again
+```
+
 ## Using it in an app
 
 ### Python apps (pywebview)
