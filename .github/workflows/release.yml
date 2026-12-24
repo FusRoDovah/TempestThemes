@@ -1,0 +1,55 @@
+# Tests TempestThemes on GitHub. Pushing a tag like v1.2.0 also publishes it as a release, with the package.
+# The tag has to match the version in pyproject.toml and python/tempest_themes/__init__.py.
+#
+# The apps pin the tag itself, so they do not need the release.
+name: Release
+
+on:
+  push:
+    branches: [main]  # only tests and builds
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write  # to create the release
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Check the version
+        shell: pwsh
+        run: |
+          python -m pip install --quiet . build
+          $version = python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])"
+          $module = python -I -c "import tempest_themes; print(tempest_themes.__version__)"
+          if ($module -ne $version) { throw "tempest_themes has version $module, but pyproject.toml has $version" }
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag $env:GITHUB_REF_NAME does not match version $version in pyproject.toml"
+          }
+
+      - name: Test
+        run: python -m unittest discover -s tests -v
+
+      - name: Build
+        run: python -m build
+
+      - name: Publish
+        if: github.ref_type == 'tag'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY"
+          --title "TempestThemes ${GITHUB_REF_NAME#v}" --generate-notes

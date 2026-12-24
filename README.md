@@ -111,7 +111,7 @@ The adapter sets CSS variables such as `--t-primary`, `--t-surface`, `--t-on-sur
 
 Player reads the same theme folder with its own small Qt loader (`Infrastructure/Themes` in the
 Player repo) and pins a release tag of this repo through CMake `FetchContent`; the themes and fonts
-of that tag are built into the program as Qt resources. It uses colors, fonts and roundness.
+of that tag are built into the program as Qt resources. It uses colors, fonts, roundness and border width.
 
 ## Development
 
