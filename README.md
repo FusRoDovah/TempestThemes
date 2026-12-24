@@ -125,6 +125,8 @@ python -m unittest discover -s tests -v
 
 Open `tests/web/adapter-test.html` in a browser to run the web adapter tests.
 
+To release, raise the version in `pyproject.toml` and `python/tempest_themes/__init__.py` and push a tag like `v1.2.0`. GitHub then runs the tests and publishes the release, see `.github/workflows/release.yml`.
+
 ## Status
 
 - [x] Schema v1, 12 built-in themes, bundled fonts, web adapter, validation, gallery, tests
