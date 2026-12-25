@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "id": "default",
   "name": "Default",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Tempest",
   "mode": "dark",
   "builtIn": true,
@@ -38,7 +38,7 @@
   },
   "motif": {
     "file": "motif.svg",
-    "label": "Tempestwatch Standard Dark",
+    "label": "Tempesttrack Standard Dark",
     "opacity": 0.65
   }
 }
