@@ -6,6 +6,6 @@
     { "id": "tempestdl",     "name": "TempestDL",     "capabilities": ["colors", "shape", "typography", "motif", "motif-animation", "transparency"] },
     { "id": "tempestread",   "name": "TempestRead",   "capabilities": ["colors", "shape", "typography", "motif", "motif-animation", "transparency"] },
     { "id": "tempestedit",   "name": "TempestEdit",   "capabilities": ["colors", "shape", "typography", "motif", "motif-animation", "transparency"] },
-    { "id": "tempestwatch",  "name": "TempestWatch",  "capabilities": ["colors", "shape", "typography", "motif", "motif-animation", "transparency"] }
+    { "id": "tempestwatch",  "name": "TempestTrack",  "capabilities": ["colors", "shape", "typography", "motif", "motif-animation", "transparency"] }
   ]
 }

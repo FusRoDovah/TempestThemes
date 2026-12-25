@@ -1,7 +1,7 @@
 # TempestThemes
 
 The shared theme system for every Tempest application: TempestHome, TempestPlayer,
-TempestDL, TempestRead, TempestEdit, TempestWatch and anything that comes later.
+TempestDL, TempestRead, TempestEdit, TempestTrack and anything that comes later.
 
 **Create a theme once, use it in every Tempest app.** Every app bundles this package,
 so themes work offline and **no app needs TempestHome** to load or change its theme.
