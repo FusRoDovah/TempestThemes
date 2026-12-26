@@ -2,10 +2,11 @@
 
 Layout (Windows: %APPDATA%\\Tempest, elsewhere ~/.config/tempest; override with TEMPEST_DIR):
 
-    themes/<id>/theme.json + motif.svg   built-in copies, custom and imported themes
+    themes/<id>/theme.json + motif.svg + backdrop.*   built-in copies, custom and imported themes
     history/<id>/<stamp>.tempest-theme   earlier saved versions of custom themes (newest 20)
+    history/<id>/pictures/<sha256>.*     their background pictures, each kept once
     theme-config.json                    mode, global theme, per-app settings
-    last-good/<app>/theme.json + motif.svg   each app's last theme that loaded correctly
+    last-good/<app>/theme.json + motif.svg + backdrop.*   each app's last theme that loaded correctly
 
 No app owns this folder. Whichever Tempest app starts first creates it; every app may
 read and write it. If it is missing or broken, an app falls back to its last good theme,
@@ -13,6 +14,9 @@ then to the themes bundled with this package. TempestHome is never required.
 """
 from __future__ import annotations
 
+import base64
+import binascii
+import hashlib
 import json
 import os
 import re
@@ -29,17 +33,21 @@ from typing import Callable, Iterator
 
 from .motif import MotifError, check_motif, load_allowlist
 from .paths import data_dir
+from .picture import FILES as BACKDROP_FILES
+from .picture import MAX_BACKDROP_BYTES, PictureError, check_picture, data_url, read_picture
 from .validate import Theme, ThemeError, load_theme, validate_theme
 
 CONFIG_VERSION = 1
 MODES = ("global-with-overrides", "global", "individual")
 DEFAULT_MODE = "global-with-overrides"
 DEFAULT_THEME = "default"
-MAX_IMPORT_BYTES = 512 * 1024
+MAX_THEME_FILE_BYTES = 512 * 1024  # a theme file without a background picture
+MAX_IMPORT_BYTES = MAX_THEME_FILE_BYTES + (MAX_BACKDROP_BYTES + 2) // 3 * 4  # with one, as base64
 HISTORY_KEEP = 20
 _STAMP = re.compile(r"^\d{8}T\d{12}Z$")
 _ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 _APP_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
+_PICTURE_NAME = re.compile(r"^[0-9a-f]{64}\.(png|jpg|webp)$")
 
 
 class StoreError(RuntimeError):
@@ -80,12 +88,12 @@ def _now() -> str:
 
 # --- file safety ------------------------------------------------------------------
 
-def _atomic_write(path: Path, text: str) -> None:
+def _atomic_write(path: Path, content: str | bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".tmp-", suffix=path.suffix)
     try:
-        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text)
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(content.encode("utf-8") if isinstance(content, str) else content)
             fh.flush()
             os.fsync(fh.fileno())
         for attempt in range(20):  # Windows: a reader may briefly hold the file open
@@ -190,6 +198,33 @@ class Resolved:
     source: str          # "store", "last-good" or "bundled"
     reason: str          # "global", "override", "individual", "app-default" or a fallback note
     requested: str       # the theme id the config asked for
+    backdrop_file: Path | None = None  # the theme's background picture, if it has one
+
+    def backdrop_data_url(self) -> str | None:
+        """The background picture as a data: URL for the app's page (TempestTheme.apply's backdropSrc)."""
+        if self.backdrop_file is None:
+            return None
+        try:
+            return data_url(read_picture(self.backdrop_file))
+        except (OSError, PictureError):
+            return None
+
+
+def _backdrop_name(data: dict) -> str | None:
+    backdrop = data.get("backdrop")
+    return backdrop["file"] if isinstance(backdrop, dict) else None
+
+
+def _decode_picture(text: object, file: str) -> bytes:
+    """A background picture carried as base64 in a theme file, checked."""
+    if not isinstance(text, str) or len(text) > (MAX_BACKDROP_BYTES + 2) // 3 * 4:
+        raise ThemeError("theme names a background picture but the file does not contain it")
+    try:
+        raw = base64.b64decode(text, validate=True)
+        check_picture(raw, file)
+    except (binascii.Error, ValueError) as exc:
+        raise ThemeError(f"background picture: {exc}") from exc
+    return raw
 
 
 class ThemeStore:
@@ -339,7 +374,9 @@ class ThemeStore:
         motif = None
         if theme.data.get("motif"):
             motif = (folder / "motif.svg").read_text(encoding="utf-8")
-        return Resolved(theme=theme, motif_svg=motif, source=source, reason=reason, requested=wanted)
+        picture = _backdrop_name(theme.data)
+        return Resolved(theme=theme, motif_svg=motif, source=source, reason=reason, requested=wanted,
+                        backdrop_file=folder / picture if picture else None)
 
     @staticmethod
     def _load_last_good(folder: Path) -> Theme:
@@ -352,17 +389,26 @@ class ThemeStore:
             dest = self._last_good_dir()
             current = dest / "theme.json"
             text = json.dumps(resolved.theme.data, indent=2, ensure_ascii=False) + "\n"
-            if current.exists() and current.read_text(encoding="utf-8") == text:
+            picture = resolved.backdrop_file.read_bytes() if resolved.backdrop_file else None
+            name = resolved.backdrop_file.name if resolved.backdrop_file else None
+            same_text = current.exists() and current.read_text(encoding="utf-8") == text
+            same_picture = picture is None or ((dest / name).is_file() and (dest / name).read_bytes() == picture)
+            if same_text and same_picture:
                 return
+            if picture is not None:  # the picture first: theme.json names it
+                _atomic_write(dest / name, picture)
             _atomic_write(current, text)
             if resolved.motif_svg is not None:
                 _atomic_write(dest / "motif.svg", resolved.motif_svg)
+            for other in BACKDROP_FILES:
+                if other != name:
+                    (dest / other).unlink(missing_ok=True)
         except OSError:
             pass
 
     # import / export ------------------------------------------------------------------------
     def export_theme(self, theme_id: str, dest_file: Path) -> Path:
-        """Write a portable .tempest-theme file (one JSON file, motif included as text)."""
+        """Write a portable .tempest-theme file (one JSON file: motif as text, background picture as base64)."""
         folder = self.themes_dir / theme_id
         if not folder.is_dir():
             folder = bundled_themes_dir() / theme_id
@@ -372,6 +418,9 @@ class ThemeStore:
         data.pop("$schema", None)
         if data.get("motif"):
             data["motifSvg"] = (folder / "motif.svg").read_text(encoding="utf-8")
+        picture = _backdrop_name(data)
+        if picture:
+            data["backdropImage"] = base64.b64encode((folder / picture).read_bytes()).decode("ascii")
         payload = {"tempestThemeFile": 1, "theme": data}
         _atomic_write(Path(dest_file), json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
         return Path(dest_file)
@@ -389,9 +438,14 @@ class ThemeStore:
             raise ThemeError("not a Tempest theme file (or an unsupported version)")
         data = dict(payload["theme"])
         motif_svg = data.pop("motifSvg", None)
+        picture_text = data.pop("backdropImage", None)
         data["builtIn"] = False
+        if picture_text is None and isinstance(data.get("backdrop"), dict):
+            data.pop("backdrop")  # exported by an app that did not know pictures: keep the rest
+        if len(raw) > MAX_THEME_FILE_BYTES and not isinstance(picture_text, str):
+            raise ThemeError("theme file is larger than allowed")
         if data.get("motif"):
-            if not isinstance(motif_svg, str):
+            if not isinstance(motif_svg, str) or len(motif_svg.encode("utf-8")) > MAX_THEME_FILE_BYTES:
                 raise ThemeError("theme names a motif but the file does not contain it")
             allow = load_allowlist(str(data_dir() / "schema" / "motif-allowlist.json"))
             try:
@@ -399,6 +453,8 @@ class ThemeStore:
             except MotifError as exc:
                 raise ThemeError(str(exc)) from exc
         validate_theme(data)
+        picture_name = _backdrop_name(data)
+        picture = _decode_picture(picture_text, picture_name) if picture_name else None
 
         with _lock(self.root):
             data["id"] = self._free_id(data["id"])
@@ -409,6 +465,8 @@ class ThemeStore:
             (tmp / "theme.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             if motif_svg is not None and data.get("motif"):
                 (tmp / "motif.svg").write_text(motif_svg, encoding="utf-8")
+            if picture is not None:
+                (tmp / picture_name).write_bytes(picture)
             try:
                 load_theme_as(tmp, data["id"])
             except ThemeError:
@@ -427,19 +485,25 @@ class ThemeStore:
         slug = re.sub(r"[^a-z0-9]+", "-", str(name).lower()).strip("-")[:56] or "theme"
         return self._free_id(slug)
 
-    def save_theme(self, data: dict, motif_svg: str | None = None) -> Theme:
+    def save_theme(self, data: dict, motif_svg: str | None = None,
+                   backdrop: bytes | str | Path | None = None) -> Theme:
         """Write a custom theme: a new one, or a new version of the custom theme with the same id.
 
         Built-in themes are never changed; save a copy with another id instead. The theme is
         validated (and its motif checked against the allowlist) before anything is written,
         then swapped in whole, so other apps never see half a theme. The replaced version is
         kept in history/<id>/.
+
+        backdrop is the background picture (bytes or a file path) when data has a "backdrop".
+        Leave it out to keep the picture the saved theme already has, for example when only
+        its opacity changed. A new picture's file name is set from its type (backdrop.png, .jpg, .webp).
         """
         if not isinstance(data, dict):
             raise ThemeError("theme must be a JSON object")
         data = dict(data)
         data.pop("$schema", None)
         data.pop("motifSvg", None)
+        data.pop("backdropImage", None)
         data["builtIn"] = False
         validate_theme(data)
         if data.get("motif"):
@@ -454,6 +518,24 @@ class ThemeStore:
         theme_id = data["id"]
         if (bundled_themes_dir() / theme_id).exists():
             raise ThemeError("built-in themes cannot be changed; save a copy under another name")
+        picture_name = _backdrop_name(data)
+        picture = None
+        if picture_name:
+            kept = None
+            try:
+                if backdrop is None:
+                    kept = self.themes_dir / theme_id / picture_name
+                    if not kept.is_file():
+                        raise ThemeError("theme names a background picture but none was given")
+                    backdrop = kept
+                picture = read_picture(backdrop)
+                if backdrop is kept:
+                    check_picture(picture, picture_name)
+                else:  # a new picture: its file is named after its type
+                    picture_name = check_picture(picture)
+                    data["backdrop"] = dict(data["backdrop"], file=picture_name)
+            except (OSError, PictureError) as exc:
+                raise ThemeError(f"background picture: {exc}") from exc
 
         with _lock(self.root):
             self.themes_dir.mkdir(parents=True, exist_ok=True)
@@ -471,6 +553,8 @@ class ThemeStore:
             (tmp / "theme.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             if data.get("motif"):
                 (tmp / "motif.svg").write_text(motif_svg, encoding="utf-8")
+            if picture is not None:
+                (tmp / picture_name).write_bytes(picture)
             try:
                 load_theme_as(tmp, theme_id)
             except ThemeError:
@@ -502,9 +586,33 @@ class ThemeStore:
         now = datetime.now(timezone.utc)
         stamp = now.strftime("%Y%m%dT%H%M%S") + f"{now.microsecond:06d}Z"
         payload = {"tempestThemeFile": 1, "savedAt": now.isoformat(timespec="seconds").replace("+00:00", "Z"), "theme": data}
+        picture_name = _backdrop_name(data)
+        if picture_name:  # kept once in pictures/, however many versions use it
+            raw = (folder / picture_name).read_bytes()
+            kept = f"{hashlib.sha256(raw).hexdigest()}{Path(picture_name).suffix}"
+            if not (target / "pictures" / kept).is_file():
+                _atomic_write(target / "pictures" / kept, raw)
+            payload["backdropPicture"] = kept
         _atomic_write(target / f"{stamp}.tempest-theme", json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
         for old in sorted(target.glob("*.tempest-theme"))[:-HISTORY_KEEP]:
             old.unlink(missing_ok=True)
+        self._prune_pictures(target)
+
+    @staticmethod
+    def _prune_pictures(target: Path) -> None:
+        """Remove kept pictures that no remaining version uses."""
+        pictures = target / "pictures"
+        if not pictures.is_dir():
+            return
+        used = set()
+        for file in target.glob("*.tempest-theme"):
+            try:
+                used.add(json.loads(file.read_text(encoding="utf-8")).get("backdropPicture"))
+            except (OSError, ValueError, AttributeError):
+                return  # unsure what is used: keep everything
+        for picture in pictures.iterdir():
+            if picture.name not in used:
+                picture.unlink(missing_ok=True)
 
     def theme_history(self, theme_id: str) -> list[dict]:
         """Earlier saved versions of a custom theme, newest first."""
@@ -517,7 +625,7 @@ class ThemeStore:
                 payload = json.loads(file.read_text(encoding="utf-8"))
                 theme = payload["theme"]
                 out.append({"version": file.stem, "savedAt": payload.get("savedAt"), "name": theme.get("name"),
-                            "themeVersion": theme.get("version")})
+                            "themeVersion": theme.get("version"), "hasBackdrop": bool(theme.get("backdrop"))})
             except (OSError, ValueError, KeyError, TypeError):
                 continue
         return out
@@ -538,6 +646,26 @@ class ThemeStore:
         if data["id"] != theme_id:
             raise ThemeError("this saved version belongs to another theme")
         return data, motif_svg
+
+    def version_backdrop(self, theme_id: str, version: str) -> bytes | None:
+        """The background picture of an earlier saved version, checked, or None if it had none.
+
+        Restoring a version with a picture: store.save_theme(data, svg, store.version_backdrop(id, version)).
+        """
+        data, _ = self.read_version(theme_id, version)
+        name = _backdrop_name(data)
+        if not name:
+            return None
+        try:
+            payload = json.loads((self.history_dir / theme_id / f"{version}.tempest-theme").read_text(encoding="utf-8"))
+            kept = payload.get("backdropPicture")
+            if not isinstance(kept, str) or not _PICTURE_NAME.match(kept):
+                raise ThemeError("the background picture of this saved version is missing")
+            raw = read_picture(self.history_dir / theme_id / "pictures" / kept)
+            check_picture(raw, name)
+        except (OSError, ValueError, AttributeError) as exc:
+            raise ThemeError("the background picture of this saved version cannot be read") from exc
+        return raw
 
     def _free_id(self, wanted: str) -> str:
         """Imported themes never replace an existing theme: add -2, -3... instead."""
@@ -590,8 +718,9 @@ class ConfigWatcher:
         cfg = self.store.read_config()
         wanted, _ = assigned_theme_id(cfg, self.store.app_id)
         parts = []
-        for p in (self.store.config_path, self.store.themes_dir / wanted / "theme.json",
-                  self.store.themes_dir / wanted / "motif.svg"):
+        folder = self.store.themes_dir / wanted
+        for p in (self.store.config_path, folder / "theme.json", folder / "motif.svg",
+                  *(folder / name for name in BACKDROP_FILES)):
             try:
                 st = p.stat()
                 parts.append((str(p), st.st_mtime_ns, st.st_size))

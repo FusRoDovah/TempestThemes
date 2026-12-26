@@ -13,6 +13,8 @@ from pathlib import Path
 from . import colors as C
 from .motif import MotifError, check_motif, load_allowlist
 from .paths import data_dir
+from .picture import FILES as BACKDROP_FILES
+from .picture import MAX_BACKDROP_BYTES, PictureError, check_picture
 
 SCHEMA_VERSION = 1
 MAX_THEME_BYTES = 64 * 1024
@@ -23,6 +25,10 @@ COLOR_KEYS = (
 )
 _ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 _SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
+BACKDROP_FITS = ("cover", "contain")
+BACKDROP_POSITIONS = ("center", "top", "bottom", "left", "right", "top left", "top right", "bottom left", "bottom right")
+MAX_BACKDROP_BLUR = 40
+HEADER_BYTES = 256 * 1024
 
 
 class ThemeError(ValueError):
@@ -114,7 +120,51 @@ def validate_theme(data: object, folder: Path | None = None) -> list[str]:
                 animations = check_motif(svg.read_text(encoding="utf-8"), allow)
             except MotifError as exc:
                 raise ThemeError(str(exc)) from exc
+    _check_backdrop(data.get("backdrop"), folder)
     return animations
+
+
+def _fraction(value: object) -> bool:
+    return not isinstance(value, bool) and isinstance(value, (int, float)) and 0 <= value <= 1
+
+
+def _check_backdrop(backdrop: object, folder: Path | None) -> None:
+    """The optional background picture: drawn under the motif, with its own opacity, blur and darkening."""
+    if backdrop is None:
+        return
+    if not isinstance(backdrop, dict) or backdrop.get("file") not in BACKDROP_FILES:
+        raise ThemeError("backdrop.file must be backdrop.png, backdrop.jpg or backdrop.webp")
+    if set(backdrop) - {"file", "label", "opacity", "blur", "dim", "fit", "position"}:
+        raise ThemeError("backdrop has unknown properties")
+    if "label" in backdrop and (not isinstance(backdrop["label"], str) or len(backdrop["label"]) > 120):
+        raise ThemeError("backdrop.label must be text of at most 120 characters")
+    for key in ("opacity", "dim"):
+        if key in backdrop and not _fraction(backdrop[key]):
+            raise ThemeError(f"backdrop.{key} must be between 0 and 1")
+    if "blur" in backdrop and (type(backdrop["blur"]) is not int or not 0 <= backdrop["blur"] <= MAX_BACKDROP_BLUR):
+        raise ThemeError(f"backdrop.blur must be a whole number 0-{MAX_BACKDROP_BLUR}")
+    if "fit" in backdrop and backdrop["fit"] not in BACKDROP_FITS:
+        raise ThemeError("backdrop.fit must be 'cover' or 'contain'")
+    if "position" in backdrop and backdrop["position"] not in BACKDROP_POSITIONS:
+        raise ThemeError(f"backdrop.position must be one of {', '.join(BACKDROP_POSITIONS)}")
+    if folder is not None:
+        picture = folder / backdrop["file"]
+        if not picture.is_file():
+            raise ThemeError(f"{backdrop['file']} is missing")
+        if picture.stat().st_size > MAX_BACKDROP_BYTES:
+            raise ThemeError("the background picture is larger than allowed")
+        with picture.open("rb") as fh:  # the header is enough, and themes are listed often
+            head = fh.read(HEADER_BYTES)
+            try:
+                check_picture(head, backdrop["file"])
+            except PictureError as exc:
+                rest = fh.read()
+                if not rest:
+                    raise ThemeError(str(exc)) from exc
+                try:  # a JPEG with much metadata gives its size later
+                    check_picture(head + rest, backdrop["file"])
+                except PictureError as exc2:
+                    raise ThemeError(str(exc2)) from exc2
 
 
 def load_theme(folder: Path) -> Theme:

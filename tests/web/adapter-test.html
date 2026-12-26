@@ -50,6 +50,48 @@
   check("problems are reported", res.problems.length >= 2);
   check("nothing executed", !window.PWNED);
 
+  // Background pictures
+  var PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+  var stage = document.createElement("div");
+  var layer = TempestTheme.showBackdrop(stage, PNG, { opacity: 0.3, blur: 10, dim: 0.5, fit: "contain", position: "top left" });
+  var img = layer && layer.querySelector("img");
+  check("backdrop drawn as an <img>", !!img && img.getAttribute("src") === PNG);
+  check("backdrop settings applied", img && img.style.opacity === "0.3" && img.style.filter === "blur(10px)" &&
+        img.style.objectFit === "contain" && img.style.objectPosition === "left top");
+  check("backdrop darkening applied", layer && layer.querySelector(".t-backdrop-dim").style.opacity === "0.5");
+  var weird = TempestTheme.backdropSettings({ opacity: 7, blur: "9", dim: null, fit: "stretch", position: "url(x)" });
+  check("invalid backdrop settings take defaults", weird.opacity === 0.6 && weird.blur === 0 && weird.dim === 0.35 &&
+        weird.fit === "cover" && weird.position === "center");
+  ["javascript:alert(1)", "data:text/html;base64,PHNjcmlwdD4=", "data:image/svg+xml;base64,PHN2Zz4=",
+   "file:///C:/x.png", "vbscript:x", "", 5, "data:image/png;base64,abc\"onerror=\"x"].forEach(function (bad) {
+    check("refuses picture " + String(bad).slice(0, 24), TempestTheme.showBackdrop(stage, bad, {}) === null && !stage.querySelector(".t-backdrop"));
+  });
+  check("allows http, blob and relative pictures", ["https://example.invalid/a.webp", "blob:https://x/1", "art/banner.jpg"]
+        .every(function (ok) { return TempestTheme.showBackdrop(stage, ok, {}) !== null; }));
+  check("one picture at a time", stage.querySelectorAll(".t-backdrop").length === 1);
+
+  var mhost = document.createElement("div"), mroot = document.createElement("div");
+  var withPicture = { id: "p", mode: "dark", colors: {}, shape: {}, typography: {}, motif: {}, backdrop: { file: "backdrop.png", opacity: 0.4 } };
+  TempestTheme.apply(withPicture, { root: mroot, motifHost: mhost, motifSvg: good, backdropSrc: PNG });
+  check("theme picture drawn under the motif", mhost.firstChild && mhost.firstChild.className === "t-backdrop" &&
+        mhost.lastChild.tagName.toLowerCase() === "svg");
+  var r2 = TempestTheme.apply(withPicture, { root: mroot, motifHost: mhost, motifSvg: good });
+  check("missing picture is reported, not drawn", !mhost.querySelector(".t-backdrop") && r2.problems.length === 1);
+  TempestTheme.apply({ id: "q", mode: "dark", colors: {}, shape: {}, typography: {} }, { root: mroot, motifHost: mhost, backdropSrc: PNG });
+  check("theme without a picture draws none", !mhost.querySelector(".t-backdrop"));
+
+  // Colors from a picture
+  var tinted = TempestTheme.tint({ mode: "dark", colors: {} }, "#7A5CFF").colors;
+  check("tint matches Python", tinted.primary === "#7A5CFF" && tinted.onPrimary === "#000000" && tinted.secondary === "#A397D8" &&
+        tinted.onSecondary === "#130C31" && tinted.accent === "#D0C7FA");
+  check("tint matches Python (dark seed)", TempestTheme.tint({ mode: "dark", colors: {} }, "#0A1A10").colors.primary === "#59BF80");
+  check("tint ignores invalid colors", TempestTheme.tint(withPicture, "red") === withPicture);
+  var canvas = document.createElement("canvas"); canvas.width = 10; canvas.height = 10;
+  var ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#E83F6F"; ctx.fillRect(0, 0, 10, 7); ctx.fillStyle = "#1E90FF"; ctx.fillRect(0, 7, 10, 3);
+  var found = TempestTheme.colorsFromImage(canvas, 3);
+  check("colors from a picture, biggest first", found.length >= 2 && found[0] === "#E83F6F" && found[1] === "#1E90FF");
+
   document.getElementById("out").textContent = results.join("\n") + "\n" + (fail ? "RESULT: " + fail + " FAILED" : "RESULT: ALL PASSED");
 })();
 </script>

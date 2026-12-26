@@ -11,7 +11,7 @@ TempestHome adds the Theme Creator and lets you theme every app from one place, 
 
 | Folder | Contents |
 |---|---|
-| `themes/<id>/` | Built-in themes: `theme.json` (colors, shape, fonts) + `motif.svg` (animated background art) |
+| `themes/<id>/` | Built-in themes: `theme.json` (colors, shape, fonts) + `motif.svg` (animated background art), and in custom themes optionally `backdrop.png/.jpg/.webp` (background picture) |
 | `schema/` | `tempest-theme.v1.schema.json` (theme format) and `motif-allowlist.json` (what background art may contain) |
 | `fonts/` | Every font a theme may use, bundled locally (no Google Fonts requests). `fonts.json` lists them |
 | `motifs/animations.css` | The fixed library of background animations (`tm-spin`, `tm-slime`, …) |
@@ -30,6 +30,9 @@ A theme controls:
 - **Shape**: `roundness` (base corner radius, 0–20 px) and `borderWidth` (1 or 2 px).
 - **Typography**: a `heading` and a `body` font, each an id from `fonts/fonts.json`.
 - **Motif** (optional): animated SVG background art and its opacity.
+- **Backdrop** (optional): a background picture under the motif, with its opacity, blur (0–40 px),
+  darkening (`dim`), `fit` (`cover` or `contain`) and `position` (`center`, `top`, `bottom left`, …).
+  Apps that do not support it ignore it and still show the rest of the theme.
 
 Not part of a theme, on purpose: the monospace font, font sizes, spacing and density.
 Those stay fixed or belong in each app's own settings, so a theme can never break a layout.
@@ -44,6 +47,11 @@ Themes are data and are never executed.
   `schema/motif-allowlist.json`. No scripts, styles, event handlers, images,
   `<use>`, `<foreignObject>` or external references. The web adapter rebuilds the SVG from that
   allowlist and gives its ids a unique prefix.
+- The background picture is a separate file, never part of the motif. It must be a PNG, JPEG or
+  WebP file of the type its name says, at most 6 MB, 10000 px a side and 40 megapixels (read from its
+  header, so a small file cannot unpack into a huge picture). The web adapter only sets it as an
+  `<img>` source, never in CSS, and accepts only PNG/JPEG/WebP `data:` URLs, `blob:`, `http(s):` and
+  relative addresses.
 - Invalid values fall back to the Default theme's values in the web adapter. The validator
   rejects the whole theme on import.
 
@@ -73,7 +81,18 @@ data["id"] = store.new_theme_id("My theme")     # a free id for a new theme
 store.save_theme(data, motif_svg)                # new theme, or a new version of a custom one
 store.theme_history("my-theme")                  # earlier saved versions (the newest 20)
 old, svg = store.read_version("my-theme", version)
-store.save_theme(old, svg)                       # restoring is saving an old version again
+store.save_theme(old, svg, store.version_backdrop("my-theme", version))   # restoring is saving an old version again
+```
+
+A theme with a background picture is saved with the picture as bytes or a file path. Its file name
+is set from its type. Saving again without a picture keeps the one the theme has, so changing only
+its opacity does not resend it. History keeps each picture once, however many versions use it.
+A `.tempest-theme` file carries the picture as base64 in `backdropImage`.
+
+```python
+data["backdrop"] = {"file": "backdrop.png", "opacity": 0.6, "blur": 8, "dim": 0.35}
+store.save_theme(data, motif_svg, r"C:\Pictures\iroha.webp")   # saved as backdrop.webp
+resolved.backdrop_data_url()                                    # "data:image/webp;base64,..." or None
 ```
 
 ## Using it in an app
@@ -100,8 +119,25 @@ In the page:
 <script src="web/tempest-theme.data.js"></script>
 <script src="web/tempest-theme.js"></script>
 <div class="t-motif" id="motif"></div>
-<script>TempestTheme.apply(themeJson, { motifSvg: motifText, motifHost: document.getElementById("motif") });</script>
+<script>TempestTheme.apply(themeJson, { motifSvg: motifText, motifHost: document.getElementById("motif"),
+                                     backdropSrc: backdropDataUrl });</script>
 ```
+
+`backdropSrc` is the theme's picture (from `resolved.backdrop_data_url()`, or an address the app
+serves it at). It is drawn in the motif host, under the motif.
+
+Apps can also show pictures of their own and take colors from them, for example a title's banner
+in TempestTrack:
+
+```js
+TempestTheme.showBackdrop(host, bannerUrl, { opacity: 0.5, blur: 12, dim: 0.4, position: "top" });
+var colors = TempestTheme.colorsFromImage(loadedImg, 5);   // main colors, most striking first
+TempestTheme.apply(TempestTheme.tint(theme, colors[0]), { ... });   // accents from the picture
+```
+
+`tint` (and `tint_colors` in Python, which gives the same result) changes only primary, secondary,
+accent and their text colors, and keeps 3:1 contrast for accents on cards and 4.5:1 for button text.
+`colorsFromImage` returns `[]` for a picture from another site the page may not read (no CORS).
 
 The adapter sets CSS variables such as `--t-primary`, `--t-surface`, `--t-on-surface`,
 `--t-radius`, `--t-border-width`, `--t-font-heading` and `--t-font-body`. Each color also has an
@@ -132,6 +168,7 @@ To release, raise the version in `pyproject.toml` and `python/tempest_themes/__i
 - [x] Schema v1, 12 built-in themes, bundled fonts, web adapter, validation, gallery, tests
 - [x] Shared theme folder (`%APPDATA%\Tempest\`) and `theme-config.json`: global, individual and global-with-overrides modes, last-good fallback, import/export, live change watcher, compatibility report
 - [x] TempestPlayer support (Qt loader in the Player repo)
+- [x] Background pictures in themes, and colors from a picture (0.3.0). No app lists the `backdrop` capability in `schema/apps.json` yet; add it there when an app shows them
 - [ ] Light-mode themes (the schema supports them; none are built in yet)
 
 ## License

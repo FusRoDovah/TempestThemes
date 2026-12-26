@@ -49,6 +49,21 @@
         "label": { "type": "string", "maxLength": 120 },
         "opacity": { "type": "number", "minimum": 0, "maximum": 1 }
       }
+    },
+    "backdrop": {
+      "description": "Optional background picture, drawn under the motif. The file sits next to theme.json; in a .tempest-theme file it is carried as base64 in backdropImage. PNG, JPEG or WebP, at most 6 MB, 10000 px a side and 40 megapixels. Apps that do not support it ignore it.",
+      "type": "object",
+      "required": ["file"],
+      "additionalProperties": false,
+      "properties": {
+        "file": { "enum": ["backdrop.png", "backdrop.jpg", "backdrop.webp"], "description": "Must match the picture's type." },
+        "label": { "type": "string", "maxLength": 120 },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.6 },
+        "blur": { "type": "integer", "minimum": 0, "maximum": 40, "default": 0, "description": "Blur in pixels." },
+        "dim": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.35, "description": "How much the theme's background color covers the picture." },
+        "fit": { "enum": ["cover", "contain"], "default": "cover" },
+        "position": { "enum": ["center", "top", "bottom", "left", "right", "top left", "top right", "bottom left", "bottom right"], "default": "center" }
+      }
     }
   },
   "$defs": {

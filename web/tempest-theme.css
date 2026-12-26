@@ -16,6 +16,11 @@
 }
 .t-motif > svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--t-motif-opacity); }
 
+/* Background picture (TempestTheme.showBackdrop): under the motif, darkened with the background color. */
+.t-backdrop { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.t-backdrop-img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
+.t-backdrop-dim { position: absolute; inset: 0; background: var(--t-background); }
+
 .t-card, .t-card-low {
   border: var(--t-border-width) solid var(--t-border);
   border-radius: var(--t-radius-lg);

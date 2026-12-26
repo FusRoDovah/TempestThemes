@@ -15,6 +15,7 @@ FEATURES = {
     "motif": "Background art",
     "motif-animation": "Animated background art",
     "transparency": "Translucent surfaces",
+    "backdrop": "Background picture",
 }
 
 
@@ -26,6 +27,8 @@ def features_of(theme_data: dict, animations: list[str] | None = None) -> list[s
             used.append("motif-animation")
     if any(C.parse(v).a < 1 for v in theme_data["colors"].values()):
         used.append("transparency")
+    if theme_data.get("backdrop"):
+        used.append("backdrop")
     return used
 
 
