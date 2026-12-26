@@ -107,7 +107,8 @@ class Validation(unittest.TestCase):
             data = self.theme()
             (folder / "theme.json").write_text(json.dumps(data), encoding="utf-8")
             with self.assertRaises(ThemeError):
-                load_theme(folder)                                  # missing
+                validate_theme(data, folder)                        # missing: refused when saving or importing
+            self.assertNotIn("backdrop", load_theme(folder).data)   # but a stored theme stays usable
             (folder / "backdrop.png").write_bytes(jpeg())
             with self.assertRaises(ThemeError):
                 load_theme(folder)                                  # a JPEG called .png
@@ -272,6 +273,24 @@ class Store(unittest.TestCase):
         (self.tmp / "themes" / "iroha" / "backdrop.jpg").write_bytes(b"broken")
         resolved = self.track.resolve()
         self.assertEqual((resolved.source, resolved.backdrop_file.read_bytes()), ("last-good", jpeg()))
+
+    def test_theme_saved_by_an_older_app_stays_usable(self):
+        """Before 0.3.0, saving kept the backdrop entry in theme.json and in history but not the picture."""
+        self.home.save_theme(self.data, self.motif, png())
+        self.home.save_theme(dict(self.data, name="Iroha 2"), self.motif)
+        self.track.set_app_theme("iroha")
+        (self.tmp / "themes" / "iroha" / "backdrop.png").unlink()
+        version = self.home.theme_history("iroha")[0]["version"]
+        file = self.tmp / "history" / "iroha" / f"{version}.tempest-theme"
+        payload = json.loads(file.read_text(encoding="utf-8"))
+        del payload["backdropPicture"]
+        file.write_text(json.dumps(payload), encoding="utf-8")
+        self.assertIn("iroha", [t.id for t in self.home.list_themes()])
+        resolved = self.track.resolve()
+        self.assertEqual((resolved.source, resolved.theme.data["name"]), ("store", "Iroha 2"))
+        self.assertIsNone(resolved.backdrop_file)
+        self.assertNotIn("backdrop", self.home.read_version("iroha", version)[0])
+        self.assertIsNone(self.home.version_backdrop("iroha", version))
 
     def test_watcher_notices_a_new_picture(self):
         self.home.save_theme(self.data, self.motif, png())

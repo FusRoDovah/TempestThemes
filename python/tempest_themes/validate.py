@@ -167,6 +167,20 @@ def _check_backdrop(backdrop: object, folder: Path | None) -> None:
                     raise ThemeError(str(exc2)) from exc2
 
 
+def without_lost_picture(data: object, folder: Path) -> object:
+    """The theme without its backdrop if the picture file is gone.
+
+    Apps with tempest-themes before 0.3.0 share the folder. When they save a theme that has a
+    picture, they keep the entry but not the file; the rest of the theme must stay usable.
+    """
+    if isinstance(data, dict):
+        backdrop = data.get("backdrop")
+        file = backdrop.get("file") if isinstance(backdrop, dict) else None
+        if file in BACKDROP_FILES and not (folder / file).exists():
+            return {k: v for k, v in data.items() if k != "backdrop"}
+    return data
+
+
 def load_theme(folder: Path) -> Theme:
     path = folder / "theme.json"
     raw = path.read_bytes()
@@ -176,6 +190,7 @@ def load_theme(folder: Path) -> Theme:
         data = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise ThemeError(f"theme.json is not valid JSON: {exc}") from exc
+    data = without_lost_picture(data, folder)
     animations = validate_theme(data, folder)
     if folder.name != data["id"]:
         raise ThemeError(f"folder name {folder.name!r} must equal theme id {data['id']!r}")

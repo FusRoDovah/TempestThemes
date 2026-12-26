@@ -89,6 +89,9 @@ is set from its type. Saving again without a picture keeps the one the theme has
 its opacity does not resend it. History keeps each picture once, however many versions use it.
 A `.tempest-theme` file carries the picture as base64 in `backdropImage`.
 
+Apps with a version before 0.3.0 ignore the picture. If one of them saves changes to such a theme,
+the picture is lost, and newer versions then show the theme without it.
+
 ```python
 data["backdrop"] = {"file": "backdrop.png", "opacity": 0.6, "blur": 8, "dim": 0.35}
 store.save_theme(data, motif_svg, r"C:\Pictures\iroha.webp")   # saved as backdrop.webp

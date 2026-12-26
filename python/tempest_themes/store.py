@@ -35,7 +35,7 @@ from .motif import MotifError, check_motif, load_allowlist
 from .paths import data_dir
 from .picture import FILES as BACKDROP_FILES
 from .picture import MAX_BACKDROP_BYTES, PictureError, check_picture, data_url, read_picture
-from .validate import Theme, ThemeError, load_theme, validate_theme
+from .validate import Theme, ThemeError, load_theme, validate_theme, without_lost_picture
 
 CONFIG_VERSION = 1
 MODES = ("global-with-overrides", "global", "individual")
@@ -380,7 +380,7 @@ class ThemeStore:
 
     @staticmethod
     def _load_last_good(folder: Path) -> Theme:
-        data = json.loads((folder / "theme.json").read_text(encoding="utf-8"))
+        data = without_lost_picture(json.loads((folder / "theme.json").read_text(encoding="utf-8")), folder)
         animations = validate_theme(data, folder)
         return Theme(data=data, folder=folder, animations=animations)
 
@@ -509,7 +509,7 @@ class ThemeStore:
         if data.get("motif"):
             if not isinstance(motif_svg, str):
                 raise ThemeError("theme names a motif but none was given")
-            if len(motif_svg.encode("utf-8")) > MAX_IMPORT_BYTES:
+            if len(motif_svg.encode("utf-8")) > MAX_THEME_FILE_BYTES:
                 raise ThemeError("motif is larger than allowed")
             try:
                 check_motif(motif_svg, load_allowlist(str(data_dir() / "schema" / "motif-allowlist.json")))
@@ -642,6 +642,8 @@ class ThemeStore:
             raise ThemeError("this saved version cannot be read") from exc
         motif_svg = data.pop("motifSvg", None)
         data["builtIn"] = False
+        if "backdropPicture" not in payload:
+            data.pop("backdrop", None)  # saved by an older app, which did not keep the picture
         validate_theme(data)
         if data["id"] != theme_id:
             raise ThemeError("this saved version belongs to another theme")
